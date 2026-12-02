@@ -9,10 +9,13 @@ import ResultStep from '@/components/ResultStep';
 import UploadStep from '@/components/UploadStep';
 import { assignCluster, computeStats, sanitizeResult } from '@/lib/aggregate';
 import { AGE_BANDS, REGIONS } from '@/lib/data';
+import { mockCluster, mockSummary } from '@/lib/mock';
 import { buildPanel, samplePersonas } from '@/lib/personas';
 import type { Assignment, Cluster, ClusterResult, ContentVersion, Persona, Stats, Summary, Target } from '@/lib/types';
 
 const CONCURRENCY = 4;
+/** true saat dibangun untuk GitHub Pages: tidak ada server, simulasi jalan di browser. */
+const STATIC = process.env.NEXT_PUBLIC_STATIC === '1';
 
 const DEMO_VERSIONS: ContentVersion[] = [
   { id: 'A', caption: 'Sambal bawang homemade, pedasnya nampol!', price: 25000 },
@@ -34,6 +37,7 @@ export default function Home() {
   const seed = useRef(2026);
 
   useEffect(() => {
+    if (STATIC) return;
     fetch('/api/summary')
       .then((r) => r.json())
       .then((j) => setProvider(j.provider ?? 'mock'))
@@ -68,6 +72,9 @@ export default function Home() {
         const started = Date.now();
         let result: ClusterResult;
         try {
+          if (STATIC) {
+            result = mockCluster(cluster, samplePersonas(panel.personas, cluster.id), versions);
+          } else {
           const res = await fetch('/api/simulate', {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
@@ -75,6 +82,7 @@ export default function Home() {
           });
           if (!res.ok) throw new Error(await res.text());
           result = sanitizeResult(await res.json(), ids);
+          }
         } catch (e) {
           console.error(e);
           continue;
@@ -97,6 +105,10 @@ export default function Home() {
     ids.forEach((id) => {
       reasons[id] = allResults.map((r) => r.reasons[id]).filter((x): x is string => Boolean(x));
     });
+    if (STATIC) {
+      if (runId.current === myRun) setSummary(mockSummary(s, versions));
+      return;
+    }
     try {
       const res = await fetch('/api/summary', {
         method: 'POST',

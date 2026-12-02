@@ -63,7 +63,19 @@ Ganti model lewat `LLM_MODEL` jika nama model berubah.
 
 ## Deploy
 
-Push ke GitHub, lalu import di [vercel.com](https://vercel.com). Isi environment variables yang sama dengan `.env.local`.
+### GitHub Pages (mode offline, gratis)
+
+1. Push repo ke GitHub (repo harus **public** untuk akun gratis).
+2. Buka **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Setiap push ke `main`, workflow `.github/workflows/pages.yml` membangun situs statis.
+4. Link: `https://<username>.github.io/testimoney/`
+
+Di GitHub Pages tidak ada server, jadi simulasi berjalan di browser memakai mode offline (`lib/mock.ts`).
+Coba lokal: `NEXT_PUBLIC_BASE_PATH=/testimoney npm run build:pages` → hasil di folder `out/`.
+
+### Vercel / server (mode AI)
+
+Import repo di [vercel.com](https://vercel.com), isi environment variables yang sama dengan `.env.local`.
 
 ## Batasan (jujur)
 
