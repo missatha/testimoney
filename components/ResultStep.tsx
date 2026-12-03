@@ -181,7 +181,7 @@ export default function ResultStep(props: Props) {
               Strategy Lab
             </span>
             <h2 style={{ fontSize: 22, fontWeight: 800 }}>
-              {t('You know the content. Now: price, competitors, ad budget.', 'Udah tahu kontennya. Sekarang: harga, kompetitor, budget iklan.')}
+              {t('You know the content. Now: price, competitors, regions, launch.', 'Udah tahu kontennya. Sekarang: harga, kompetitor, wilayah, peluncuran.')}
             </h2>
             <span style={{ color: '#D6D3D1', fontSize: 14 }}>
               Dynamic pricing · Competitor war · Viral & launch · Regional · Crisis · Packaging · Trend radar · Autopilot

@@ -16,11 +16,19 @@ A prototype for *Innovation in AIction 2026*. Testimoney tests marketing materia
 
 ## 1. Background
 
-The Ministry of MSMEs reports that about 25 million of Indonesia's 64.2 million MSMEs have entered the e-commerce ecosystem (Ministry of MSMEs, 2025). The government has also raised concerns that digital platform fee policies can burden MSMEs (Ministry of Communication and Digital Affairs, 2026). With limited margins, sellers still decide on promotional materials and pricing largely by intuition. Conventional market research such as surveys and focus group discussions takes weeks and is relatively costly, which puts it out of reach for most small businesses.
+The Ministry of MSMEs reports that about 25 million of Indonesia's 64.2 million MSMEs have entered the e-commerce ecosystem (Ministry of MSMEs, 2025). Sellers decide on photos, captions, prices, and packaging largely by intuition, and they only learn whether a choice works after it reaches the real market. By then, the cost of a wrong choice has already been paid in production capital, unsold stock, time, and missed shopping moments.
+
+Three conditions keep this cycle going:
+
+1. **Biased feedback.** Before launch, sellers usually ask friends and family, whose opinions do not represent actual buyers.
+2. **Testing only in the real market.** There is no step between "decide" and "launch" where a choice can be tested without consequences.
+3. **Inaccessible market research.** Surveys and focus group discussions take weeks and are costly, which puts them out of reach for most small businesses.
+
+Testimoney adds that missing step: a simulated market in which content, prices, and strategies are tested before they reach real buyers.
 
 ## 2. Objectives
 
-1. Provide fast, low-cost testing of marketing materials before a campaign goes live.
+1. Provide fast, low-cost testing of marketing materials and prices before they reach the real market.
 2. Represent the heterogeneity of Indonesian consumers across regions, age groups, and income levels.
 3. Turn test results into actionable recommendations on materials, price, target segments, and ad budget allocation.
 

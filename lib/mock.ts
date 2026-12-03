@@ -130,7 +130,7 @@ const PHRASES = {
     say: {
       win: ['Ini sih langsung masuk keranjang.', 'Captionnya kena banget, jadi pengin coba.', 'Harga segini masih masuk akal buatku.'],
       pick: ['Lumayan menarik, tapi mau lihat ulasan dulu.', 'Aku lebih tertarik yang ini, tapi belum yakin beli.', 'Simpan dulu di wishlist.'],
-      skip: ['Lewat dulu, belum butuh.', 'Kemahalan buat aku.', 'Ongkirnya pasti mahal ke tempatku.', 'Nanti aja deh, nunggu 12.12.'],
+      skip: ['Skip dulu, belum butuh.', 'Kemahalan buat aku.', 'Ongkirnya pasti mahal ke tempatku.', 'Nanti aja deh, nunggu 12.12.'],
     } as Record<string, string[]>,
   },
   en: {
@@ -250,7 +250,7 @@ export function mockSummary(stats: Stats, versions: ContentVersion[]): Summary {
   const losingNames = losingRegions.map((r) => regionName({ id: r.regionId, name: r.regionName })).join(', ');
   const x = num(stats.multiplier, 1);
   return {
-    headline: tr(`Version ${stats.winner} sells ${x}× more. This one is worth putting ads behind.`, `Versi ${stats.winner} ${x}× lebih laku. Yang ini layak dipasang iklan.`),
+    headline: tr(`Version ${stats.winner} sells ${x}× more. This is the one to post.`, `Versi ${stats.winner} ${x}× lebih laku. Yang ini layak diposting.`),
     reasons: [
       reasonFor(f, 0, true),
       f.visual

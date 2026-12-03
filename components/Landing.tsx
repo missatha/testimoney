@@ -5,20 +5,55 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { META, REGIONS, formatRupiah, regionPopulation } from '@/lib/data';
 import { buildPanel } from '@/lib/personas';
 import type { Persona } from '@/lib/types';
-import { useT } from '@/lib/i18n';
+import { num, useT } from '@/lib/i18n';
 import { flavorOf, occLabel, regionName, tierLabel } from '@/lib/labels';
 import { Portrait } from './Faces';
 import HowStory from './HowStory';
 import IndonesiaMap from './IndonesiaMap';
 import Loader from './Loader';
+import { CountUp, useReveal } from './Motion';
 import SiteFooter from './SiteFooter';
 import SiteNav from './SiteNav';
 
 const HERO_COLORS = ['#1E3A8A', '#F59E0B', '#D6D3D1', '#F59E0B', '#1E3A8A', '#F59E0B', '#D6D3D1', '#F59E0B'];
+const ROOTS = [
+  {
+    en: ['Feedback comes from people who love you', 'Friends, family, or a partner will say it looks great. The real buyers are strangers.'],
+    id: ['Pendapatnya dari orang dekat', 'Teman, keluarga, atau pacar pasti bilang bagus. Padahal yang beli nanti orang asing.'],
+  },
+  {
+    en: ['The only test is the real market', 'You find out after it is posted and produced. If it misses, the capital, stock, time, and moment are already gone.'],
+    id: ['Tesnya langsung di pasar beneran', 'Baru ketahuan setelah diposting dan diproduksi. Kalau meleset, modal, stok, waktu, dan momennya sudah terlanjur hilang.'],
+  },
+  {
+    en: ['Market research is out of reach', 'Surveys and focus groups take weeks and cost a lot. They were not built for small businesses.'],
+    id: ['Riset pasar nggak kejangkau', 'Survei dan focus group butuh waktu berminggu-minggu dan biaya besar. Bukan dibuat buat UMKM.'],
+  },
+];
+
+const WHY = [
+  { k: ['Feedback from', 'Pendapat dari'], old: ['Friends and family (biased)', 'Teman dan keluarga (bias)'], neu: ['1,000 shoppers across 34 provinces', '1.000 calon pembeli dari 34 provinsi'] },
+  { k: ['You find out', 'Tahu hasilnya'], old: ['After posting and producing', 'Setelah posting dan produksi'], neu: ['Before anything goes out', 'Sebelum apa pun keluar'] },
+  { k: ['Time', 'Waktu'], old: ['Weeks', 'Berminggu-minggu'], neu: ['Minutes', 'Beberapa menit'] },
+  { k: ['Cost of a miss', 'Kalau meleset'], old: ['Capital, stock, and the moment', 'Modal, stok, dan momen hilang'], neu: ['Edit and retest', 'Tinggal revisi dan tes ulang'] },
+  { k: ['Output', 'Hasilnya'], old: ['"It sold" or "it didn\'t"', '"Laku" atau "nggak"'], neu: ['Reasons by segment + a better version', 'Alasan per segmen + versi perbaikan'] },
+];
+
+const VOICES = [
+  { en: 'If the photo is dark, I scroll right past.', id: 'Kalau fotonya gelap, langsung aku scroll.', who: 'Nadia, 22 · Medan' },
+  { en: 'I check the price first, then the reviews.', id: 'Aku lihat harga dulu, baru ulasan.', who: 'Bambang, 47 · Semarang' },
+  { en: 'Free shipping matters more to me than a discount.', id: 'Gratis ongkir lebih penting buatku daripada diskon.', who: 'Maria, 35 · Kupang' },
+  { en: 'Funny captions make me stop and read.', id: 'Caption lucu bikin aku berhenti dan baca.', who: 'Rizky, 19 · Depok' },
+  { en: 'Seeing ‘no preservatives’ makes me trust it more.', id: 'Ada tulisan ‘tanpa pengawet’ bikin aku lebih percaya.', who: 'Siti, 41 · Makassar' },
+  { en: 'Shipping to Papua takes long, so it has to last.', id: 'Kirim ke Papua lama, jadi harus awet.', who: 'Yohanes, 38 · Jayapura' },
+];
+
+const STRIP = ['BPS 2026', 'Susenas', 'APJII 2025', 'Multinomial Logit', 'Bootstrap 300×', 'Bass Diffusion', 'Claude · GPT · Gemini Vision', 'BPOM 31/2018', '34 provinsi', '1.000 warga sintetis'];
+
 const HERO_BUBBLES = [
   { en: 'That photo makes me hungry. Checking out.', id: 'Fotonya bikin ngiler, checkout ah.', who: 'Putri, 19 · Bandung', side: 'left' },
   { en: 'Rp29k? Still reasonable.', id: 'Rp29 ribu? Masih masuk akal.', who: 'Rina, 31 · Surabaya', side: 'right' },
-  { en: 'Skip for now, shipping here is pricey.', id: 'Lewat dulu, ongkir ke sini mahal.', who: 'Yohanes, 38 · Jayapura', side: 'left' },
+  { en: 'Skip for now, shipping here is pricey.', id: 'Skip dulu, ongkir ke sini mahal.', who: 'Yohanes, 38 · Jayapura', side: 'left' },
 ];
 
 
@@ -27,6 +62,12 @@ export default function Landing() {
   const [loading, setLoading] = useState(true);
   const [hover, setHover] = useState<string | null>(null);
   const [flipped, setFlipped] = useState<number | null>(null);
+  const [voice, setVoice] = useState(0);
+  useReveal('.lsec > *, .roots li, .why-row, .pcard, .stats4 > div', [loading]);
+  useEffect(() => {
+    const id = setInterval(() => setVoice((v) => (v + 1) % VOICES.length), 4200);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     try {
@@ -76,6 +117,10 @@ export default function Landing() {
       {/* HERO */}
       <header className="hero">
         <div className="hero-copy">
+          <span className="live">
+            <i />
+            {t('Simulation running · 1,000 shoppers online', 'Simulasi berjalan · 1.000 warga online')}
+          </span>
           <span className="eyebrow">{t('For sellers tired of guessing', 'Buat seller yang capek nebak')}</span>
           <h1 className="hero-title">
             {t('Less guessing,', 'Biar nggak zonk,')}
@@ -84,8 +129,8 @@ export default function Landing() {
           </h1>
           <p className="hero-sub">
             {t(
-              'Test your photo, caption, and price on 1,000 synthetic shoppers modeled on BPS population data, from Aceh to Papua, before you spend on ads.',
-              'Uji foto, caption, dan harga ke 1.000 warga sintetis berbasis data BPS, dari Aceh sampai Papua, sebelum keluar biaya iklan.'
+              'Test your photo, caption, and price on 1,000 shoppers from Aceh to Papua before real buyers ever see it.',
+              'Uji foto, caption, dan harga ke 1.000 calon pembeli dari Aceh sampai Papua, sebelum dilihat pembeli beneran.'
             )}
           </p>
           <div className="hero-cta">
@@ -116,56 +161,104 @@ export default function Landing() {
         </div>
       </header>
 
+      <div className="strip" aria-label={t('Data and methods', 'Data dan metode')}>
+        <div className="strip-track">
+          {[...STRIP, ...STRIP].map((x, i) => (
+            <span key={i} aria-hidden={i >= STRIP.length}>
+              {x}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="stats4">
+        {[
+          { n: 1000, k: t('synthetic shoppers', 'warga sintetis') },
+          { n: 34, k: t('provinces', 'provinsi') },
+          { n: 12, k: t('market simulators', 'simulator pasar') },
+          { n: 300, k: t('bootstrap resamples per test', 'resampling bootstrap per tes') },
+        ].map((x) => (
+          <div key={x.k}>
+            <strong>
+              <CountUp to={x.n} format={(v) => num(v)} />
+            </strong>
+            <span>{x.k}</span>
+          </div>
+        ))}
+      </div>
+
       {/* MASALAH */}
-      <section id="masalah" className="lsec">
+      <section id="masalah" className="lsec band-white">
         <span className="eyebrow">{t('The seller struggle', 'Drama seller')}</span>
-        <h2 className="lh2">{t('Ad spend shouldn’t run on intuition.', 'Posting, bakar iklan, terus… sepi.')}</h2>
+        <h2 className="lh2">{t('Posted. Waited. Then… nothing.', 'Udah posting, udah nunggu, terus… sepi.')}</h2>
         <p className="lsub">
           {t(
-            'Which photo, which caption, what price? Most small sellers decide by intuition, and when it is wrong, the ad budget absorbs the cost.',
-            'Foto yang mana? Caption apa? Harga berapa? Biasanya diputusin pakai feeling. Kalau feeling-nya meleset, saldo iklan yang jadi korban.'
+            'The product is rarely the problem. Sellers have no quick, cheap way to know what will sell before it goes out to the market.',
+            'Masalahnya jarang di produk. Seller nggak punya cara cepat dan murah buat tahu apa yang bakal laku sebelum dilempar ke pasar.'
           )}
         </p>
-        <div className="grid3" style={{ marginTop: 24 }}>
-          <Stat
-            big={t('25 million', '25 juta')}
-            label={t('MSMEs already sell online. The competition is huge.', 'UMKM udah jualan online. Saingannya banyak banget.')}
-            src={t('Ministry of MSMEs, Nov 2025', 'Kementerian UMKM, Nov 2025')}
-          />
-          <Stat
-            big={t('Platform fees', 'Biaya platform')}
-            label={t('can squeeze thin margins. One wrong move and you lose money.', 'bisa menggerus margin tipis. Salah langkah dikit, tekor.')}
-            src={t('Kemkomdigi press release, May 2026', 'Siaran pers Kemkomdigi, Mei 2026')}
-          />
-          <Stat
-            big={t('Weeks', 'Berminggu-minggu')}
-            label={t('for traditional market research. The trend is gone by then.', 'lamanya riset pasar cara lama. Keburu trennya lewat.')}
-            src={t('Surveys & focus groups', 'Survei & focus group')}
-          />
-        </div>
-        <div className="duel">
-          <div className="post">
-            <div className="post-img" style={{ background: '#E8EDF7' }}>{t('Dark photo', 'Foto gelap')}</div>
-            <p>&ldquo;{t('Tasty sambal, please buy', 'Sambal enak, beli ya kak')}&rdquo;</p>
-            <span className="post-meta bad">{t('0 sold · Rp500k ads gone', '0 terjual · iklan Rp500 rb habis')}</span>
+        <div className="prob-grid">
+          <ol className="roots">
+            {ROOTS.map((r, i) => (
+              <li key={i}>
+                <span className="root-n">0{i + 1}</span>
+                <div>
+                  <strong>{t(r.en[0], r.id[0])}</strong>
+                  <p>{t(r.en[1], r.id[1])}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="duel-card">
+            <div className="duel">
+              <div className="post">
+                <div className="post-img" style={{ background: '#E8EDF7' }}>{t('Dark photo', 'Foto gelap')}</div>
+                <p>&ldquo;{t('Tasty sambal, please buy', 'Sambal enak, beli ya kak')}&rdquo;</p>
+                <span className="post-meta bad">{t('0 sold · 2 weeks of waiting', '0 terjual · 2 minggu nunggu')}</span>
+              </div>
+              <div className="duel-vs">vs</div>
+              <div className="post">
+                <div className="post-img" style={{ background: '#FDF0D9' }}>{t('Bright close-up photo', 'Foto terang, close-up')}</div>
+                <p>&ldquo;{t('3 spoons, a whole pot of rice gone', '3 sendok, nasi sebakul habis')}&rdquo;</p>
+                <span className="post-meta good">{t('48 sold · same product', '48 terjual · produk sama')}</span>
+              </div>
+            </div>
+            <p className="small" style={{ textAlign: 'center' }}>
+              {t('Illustration. Often the only difference is the photo and one sentence.', 'Ilustrasi. Bedanya sering cuma di foto dan satu kalimat.')}
+            </p>
           </div>
-          <div className="duel-vs">vs</div>
-          <div className="post">
-            <div className="post-img" style={{ background: '#FDF0D9' }}>{t('Bright close-up photo', 'Foto terang, close-up')}</div>
-            <p>&ldquo;{t('3 spoons, a whole pot of rice gone', '3 sendok, nasi sebakul habis')}&rdquo;</p>
-            <span className="post-meta good">{t('48 sold · same ads', '48 terjual · iklan sama')}</span>
-          </div>
         </div>
-        <p className="small" style={{ textAlign: 'center' }}>
-          {t('Illustration. Often the only difference is the photo and one sentence.', 'Ilustrasi. Bedanya sering cuma di foto dan satu kalimat.')}
-        </p>
-        <blockquote className="quote">
-          {t('Get rejected by 1,000 fake shoppers, not one real one.', 'Lebih baik ditolak 1.000 pembeli palsu daripada 1 pembeli asli.')}
-        </blockquote>
+        <div className="statline">
+          <strong>{t('25 million', '25 juta')}</strong>
+          <span>
+            {t('MSMEs are already selling online, all competing for the same screen.', 'UMKM sudah masuk e-commerce, semuanya rebutan perhatian di layar yang sama.')}
+          </span>
+          <span className="small">{t('Ministry of MSMEs, 2025', 'Kementerian UMKM, 2025')}</span>
+        </div>
+      </section>
+
+      {/* KENAPA TESTIMONEY */}
+      <section id="kenapa" className="lsec band-sand">
+        <span className="eyebrow">{t('Why Testimoney', 'Kenapa Testimoney')}</span>
+        <h2 className="lh2">{t('Test in a simulated market before the real one.', 'Uji di pasar simulasi, sebelum ke pasar beneran.')}</h2>
+        <div className="why">
+          <div className="why-row why-head">
+            <span />
+            <span>{t('The usual way', 'Cara biasa')}</span>
+            <span>Testimoney</span>
+          </div>
+          {WHY.map((w, i) => (
+            <div key={i} className="why-row">
+              <span className="why-k">{t(w.k[0], w.k[1])}</span>
+              <span className="why-old">{t(w.old[0], w.old[1])}</span>
+              <span className="why-new">{t(w.neu[0], w.neu[1])}</span>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* WARGA SINTETIS */}
-      <section id="warga" className="lsec alt">
+      <section id="warga" className="lsec band-white">
         <span className="eyebrow">{t('Meet them', 'Kenalan dulu')}</span>
         <h2 className="lh2">{t('Synthetic shoppers. Real data.', 'Ini warga kami. Orangnya nggak nyata, datanya nyata.')}</h2>
         <p className="lsub">
@@ -207,8 +300,27 @@ export default function Landing() {
             );
           })}
         </div>
+        <div className="voices" aria-live="polite">
+          <button className="vbtn" aria-label={t('Previous', 'Sebelumnya')} onClick={() => setVoice((voice + VOICES.length - 1) % VOICES.length)}>
+            ←
+          </button>
+          <div className="voice-track">
+            {VOICES.map((v, i) => {
+              const off = (i - voice + VOICES.length) % VOICES.length;
+              return (
+                <figure key={i} className={`voice ${off === 0 ? 'on' : ''}`} style={{ ['--o' as string]: off }} aria-hidden={off > 2}>
+                  <blockquote>&ldquo;{t(v.en, v.id)}&rdquo;</blockquote>
+                  <figcaption>{v.who}</figcaption>
+                </figure>
+              );
+            })}
+          </div>
+          <button className="vbtn" aria-label={t('Next', 'Berikutnya')} onClick={() => setVoice((voice + 1) % VOICES.length)}>
+            →
+          </button>
+        </div>
         <div className="sources">
-          <span>{t('Built from:', 'Racikannya dari:')}</span>
+          <span>{t('Data sources:', 'Sumber data:')}</span>
           <span className="src">{t('BPS · Population by age & sex 2026', 'BPS · Penduduk menurut umur & jenis kelamin 2026')}</span>
           <span className="src">{t('BPS · Susenas spending by province', 'BPS · Susenas pengeluaran per provinsi')}</span>
           <span className="src">{t('BPS · E-Commerce Statistics', 'BPS · Statistik E-Commerce')}</span>
@@ -220,14 +332,14 @@ export default function Landing() {
       </section>
 
       {/* SEBARAN */}
-      <section id="sebaran" className="lsec">
+      <section id="sebaran" className="lsec band-sand">
         <span className="eyebrow">{t('Shopper map', 'Peta pembeli')}</span>
         <h2 className="lh2">{t('From Aceh to Papua, everyone gets a vote.', 'Dari Aceh sampai Papua, semua ikut nilai.')}</h2>
         <p className="lsub">
           {t('Most live in Java, just like real life. Hover over the map to peek inside.', 'Paling banyak dari Jawa, sama kayak dunia nyata. Arahkan kursor ke peta buat intip isinya.')}
         </p>
         <div className="row" style={{ marginTop: 20 }}>
-          <div className="card" style={{ flex: '999 1 560px', minWidth: 0, alignSelf: 'flex-start' }}>
+          <div className="card" style={{ flex: '999 1 560px', minWidth: 0, justifyContent: 'center' }}>
             <IndonesiaMap fills={mapFills} onHover={(h) => setHover(h?.region ?? null)} ariaLabel={t('Map of the shopper panel by region', 'Peta sebaran panel pembeli per wilayah')} />
             <div className="legend">
               <span><span className="sw" style={{ background: '#B45309' }} />{t('Most', 'Paling banyak')}</span>
@@ -237,7 +349,7 @@ export default function Landing() {
             </div>
           </div>
           <aside className="side">
-            <div className="card dark" style={{ minHeight: 150 }}>
+            <div className="card dark" style={{ minHeight: 118 }}>
               {hovered ? (
                 <>
                   <span className="small" style={{ color: '#D6D3D1', fontWeight: 700 }}>
@@ -258,7 +370,7 @@ export default function Landing() {
                 </>
               )}
             </div>
-            <div className="card">
+            <div className="card rlist">
               {REGIONS.map((r) => (
                 <div key={r.id} className="rrow" onMouseEnter={() => setHover(r.id)} onMouseLeave={() => setHover(null)}>
                   <span>{regionName(r)}</span>
@@ -271,7 +383,7 @@ export default function Landing() {
       </section>
 
       {/* CARA KERJA */}
-      <section id="cara" className="lsec alt">
+      <section id="cara" className="lsec band-white">
         <span className="eyebrow">{t('How it works', 'Cara main')}</span>
         <h2 className="lh2">{t('Follow Bu Rini. Done before your coffee gets cold.', 'Ikutin cerita Bu Rini. Kelar sebelum kopimu dingin.')}</h2>
         <p className="lsub">{t('Scroll slowly. The card on the right changes with you.', 'Scroll pelan-pelan, kartu di kanan ikut berubah.')}</p>
@@ -279,7 +391,7 @@ export default function Landing() {
       </section>
 
       {/* CRITIC */}
-      <section className="lsec">
+      <section className="lsec band-sand">
         <span className="eyebrow">Critic Agent</span>
         <h2 className="lh2">{t('From feedback to a better version.', 'Nggak cuma nilai. Dia juga benerin.')}</h2>
         <p className="lsub">
@@ -294,7 +406,7 @@ export default function Landing() {
       </section>
 
       {/* JUJUR */}
-      <section id="jujur" className="lsec">
+      <section id="jujur" className="lsec band-white">
         <span className="eyebrow">{t('Honest talk', 'Jujur-jujuran')}</span>
         <h2 className="lh2">{t('A simulation, with stated uncertainty.', 'Ini simulasi, bukan dukun.')}</h2>
         <div className="grid3" style={{ marginTop: 24 }}>
@@ -349,16 +461,4 @@ function Arrow() {
   );
 }
 
-function Stat({ big, label, src }: { big: string; label: string; src: string }) {
-  const { t } = useT();
-  return (
-    <div className="card">
-      <strong style={{ fontSize: 36, letterSpacing: '-0.02em' }}>{big}</strong>
-      <span style={{ fontSize: 15, lineHeight: 1.45 }}>{label}</span>
-      <span className="small">
-        {t('Source', 'Sumber')}: {src}
-      </span>
-    </div>
-  );
-}
 

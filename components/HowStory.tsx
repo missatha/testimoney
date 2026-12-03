@@ -32,8 +32,8 @@ const STEPS_EN = [
   {
     tag: 'Retest',
     title: 'Version C climbs another 1.6×',
-    body: 'Bu Rini retests. Version C wins in almost every region. Only now does she spend on ads, and the money lands where it should.',
-    stamp: 'Passed · ready for ads',
+    body: 'Bu Rini retests. Version C wins in almost every region. Only now does she post it and stock up, knowing which version works.',
+    stamp: 'Passed · ready to post',
   },
 ];
 const STEPS_ID = [
@@ -64,8 +64,8 @@ const STEPS_ID = [
   {
     tag: 'Retest',
     title: 'Versi C naik lagi 1,6×',
-    body: 'Bu Rini tes ulang. Versi C menang di hampir semua daerah. Baru sekarang dia keluar duit buat iklan, dan duitnya nggak nyasar.',
-    stamp: 'Lolos uji · siap iklan',
+    body: 'Bu Rini tes ulang. Versi C menang di hampir semua daerah. Baru sekarang dia posting dan tambah stok, karena sudah tahu versi mana yang kena.',
+    stamp: 'Lolos uji · siap posting',
   },
 ];
 
