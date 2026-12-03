@@ -1,11 +1,19 @@
 export type VersionId = 'A' | 'B' | 'C';
 export type Choice = VersionId | 'skip';
+export type ContentKind = 'photo' | 'poster' | 'packaging' | 'video';
 
 export interface ContentVersion {
   id: VersionId;
+  kind: ContentKind;
   caption: string;
   price: number; // rupiah
-  image?: string; // data URL (JPEG, sudah diperkecil di browser)
+  image?: string; // gambar utama (data URL JPEG)
+  frames?: string[]; // potongan gambar video, berurutan
+  durationSec?: number;
+  fileName?: string;
+  /** Catatan visual dari Critic untuk versi buatan agen. */
+  visualTip?: string;
+  byCritic?: boolean;
 }
 
 export type IncomeTier = 'rendah' | 'menengah' | 'atas';
@@ -20,6 +28,7 @@ export interface Persona {
   province: string;
   city: string;
   incomeTier: IncomeTier;
+  occupation: string;
   clusterId: string;
 }
 
@@ -42,19 +51,20 @@ export interface Target {
   regionIds: string[]; // kosong = seluruh Indonesia
   ageBands: string[]; // kosong = semua usia
   total: number;
+  moments: string[];
 }
 
 export interface PersonaComment {
   personaId: number;
   choice: Choice;
   text: string;
+  /** Isi kepala 3 tahap: lihat → timbang → putuskan. */
+  thoughts?: string[];
 }
 
 export interface ClusterResult {
   clusterId: string;
-  /** Proporsi yang memilih tiap versi atau melewati. Jumlahnya 1. */
   choice: Partial<Record<Choice, number>>;
-  /** Dari yang memilih versi itu, berapa persen yang lanjut beli. */
   buy: Partial<Record<VersionId, number>>;
   reasons: Partial<Record<VersionId, string>>;
   comments: PersonaComment[];
@@ -80,7 +90,15 @@ export interface RegionStats {
   total: number;
   versions: VersionStats[];
   winner: VersionId | 'seri';
-  winnerShare: number; // porsi pembelian milik pemenang
+  winnerShare: number;
+}
+
+export interface Confidence {
+  /** Porsi simulasi ulang (bootstrap) yang pemenangnya sama. */
+  winRate: number;
+  /** Rentang 90% tingkat beli pemenang. */
+  low: number;
+  high: number;
 }
 
 export interface Stats {
@@ -90,11 +108,25 @@ export interface Stats {
   winner: VersionId;
   multiplier: number;
   regions: RegionStats[];
+  confidence?: Confidence;
 }
 
 export interface Summary {
   headline: string;
   reasons: string[];
   suggestions: string[];
+  source: 'ai' | 'mock';
+}
+
+export interface ClaimFlag {
+  versionId: VersionId;
+  phrase: string;
+  note: string;
+}
+
+export interface Critique {
+  notes: string[];
+  risks: ClaimFlag[];
+  versionC: { caption: string; price: number; visualTip: string };
   source: 'ai' | 'mock';
 }

@@ -1,7 +1,8 @@
 'use client';
 
 import type { Assignment, ClusterResult, ContentVersion, Persona } from '@/lib/types';
-import { SKIP_COLOR, VERSION_COLOR, VERSION_INK, choiceColor, choiceLabel } from '@/lib/ui';
+import { SKIP_COLOR, VERSION_COLOR, VERSION_INK, choiceLabel } from '@/lib/ui';
+import { Face } from './Faces';
 
 interface Props {
   personas: Persona[];
@@ -14,7 +15,7 @@ interface Props {
   onPersona: (id: number) => void;
 }
 
-const ICONS = 200;
+const ICONS = 180;
 
 export default function ArenaStep({ personas, assignments, results, versions, targetLabel, ready, onResult, onPersona }: Props) {
   const total = personas.length;
@@ -37,10 +38,7 @@ export default function ArenaStep({ personas, assignments, results, versions, ta
   assignments.forEach((a) => a.choice === 'skip' && skipped++);
 
   const byId = new Map(personas.map((p) => [p.id, p]));
-  const comments = results
-    .flatMap((r) => r.comments)
-    .slice(-6)
-    .reverse();
+  const comments = results.flatMap((r) => r.comments).slice(-5).reverse();
 
   return (
     <div className="page">
@@ -48,30 +46,28 @@ export default function ArenaStep({ personas, assignments, results, versions, ta
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
           <div className="stack" style={{ gap: 4, width: 'auto' }}>
             <h1 className="h1" style={{ fontSize: 30 }} aria-live="polite">
-              {judged.toLocaleString('id-ID')} dari {total.toLocaleString('id-ID')} pembeli sudah menilai
+              {judged.toLocaleString('id-ID')} dari {total.toLocaleString('id-ID')} warga sudah menilai
             </h1>
             <p className="small">{targetLabel}</p>
           </div>
-          {!ready && <span className="small" style={{ fontWeight: 700 }}>sedang berjalan…</span>}
+          {!ready && <span className="small" style={{ fontWeight: 700 }}>lagi pada mikir…</span>}
         </div>
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={judged}>
           <div style={{ width: `${(judged / Math.max(1, total)) * 100}%` }} />
         </div>
 
         <div className="card" style={{ gap: 16 }}>
-          <div className="crowd">
+          <div className="crowd faces">
             {icons.map((p) => {
               const a = assignments.get(p.id);
-              const color = choiceColor(a?.choice);
               return (
                 <button
                   key={p.id}
-                  className={`person ${a?.bought ? 'buy' : ''}`}
+                  className="face-btn"
                   onClick={() => onPersona(p.id)}
-                  aria-label={`${p.name}, ${p.age} tahun, ${p.city}${a ? `, ${choiceLabel(a.choice)}` : ''}`}
+                  aria-label={`${p.name}, ${p.age} tahun, ${p.city}${a ? `, ${choiceLabel(a.choice)}${a.bought ? ', membeli' : ''}` : ''}`}
                 >
-                  <span className="hd" style={{ background: color }} />
-                  <span className="bd" style={{ background: color }} />
+                  <Face assignment={a} />
                 </button>
               );
             })}
@@ -87,24 +83,23 @@ export default function ArenaStep({ personas, assignments, results, versions, ta
               <span className="dot" style={{ background: SKIP_COLOR }} />
               Lewati
             </span>
-            <span>
-              <span className="dot" style={{ background: '#fff', boxShadow: '0 0 0 1.5px #1C1917' }} />
-              Beli
-            </span>
+            <span>Senyum lebar = beli</span>
             <span className="small" style={{ fontWeight: 600 }}>
-              1 ikon = {perIcon} pembeli · klik ikon untuk lihat profil
+              1 wajah = {perIcon} warga · klik buat kenalan
             </span>
           </div>
         </div>
 
-        <div className={versions.length === 3 ? 'grid3' : 'grid3'} style={{ gridTemplateColumns: `repeat(${versions.length + 1}, minmax(0, 1fr))` }}>
+        <div className="grid3" style={{ gridTemplateColumns: `repeat(${versions.length + 1}, minmax(0, 1fr))` }}>
           {counts.map((c) => (
             <div key={c.id} className="score" style={{ borderColor: VERSION_COLOR[c.id] }}>
               <span className="vtag" style={{ color: VERSION_INK[c.id] }}>
                 VERSI {c.id}
               </span>
               <span className="n">{c.chosen.toLocaleString('id-ID')}</span>
-              <span className="small">memilih {c.id} · {c.bought.toLocaleString('id-ID')} beli</span>
+              <span className="small">
+                memilih {c.id} · {c.bought.toLocaleString('id-ID')} beli
+              </span>
             </div>
           ))}
           <div className="score">
@@ -118,23 +113,38 @@ export default function ArenaStep({ personas, assignments, results, versions, ta
       </section>
 
       <aside className="side">
-        <h2 className="h2">Komentar langsung</h2>
-        {comments.length === 0 && <p className="small">Menunggu kelompok pertama selesai menilai…</p>}
+        <h2 className="h2">Isi kepala warga</h2>
+        {comments.length === 0 && <p className="small">Bentar, warga pertama lagi lihat-lihat…</p>}
         {comments.map((c) => {
           const p = byId.get(c.personaId);
           if (!p) return null;
           const ink = c.choice === 'skip' ? '#57534E' : VERSION_INK[c.choice];
           return (
-            <button key={`${c.personaId}-${c.text}`} className="bubble" style={{ textAlign: 'left', cursor: 'pointer' }} onClick={() => onPersona(p.id)}>
-              <p>&ldquo;{c.text}&rdquo;</p>
-              <span className="who" style={{ color: ink }}>
-                {p.name}, {p.age} · {p.city} · {choiceLabel(c.choice)}
-              </span>
+            <button key={`${c.personaId}-${c.text}`} className="mind" onClick={() => onPersona(p.id)}>
+              <div className="mind-head">
+                <Face assignment={assignments.get(p.id)} size={30} />
+                <span className="who" style={{ color: ink }}>
+                  {p.name}, {p.age} · {p.occupation} · {p.city}
+                </span>
+              </div>
+              {c.thoughts && (
+                <ol className="thoughts">
+                  {c.thoughts.map((t, i) => (
+                    <li key={i} style={{ animationDelay: `${i * 0.45}s` }}>
+                      <span>{['Lihat', 'Timbang', 'Putuskan'][i]}</span>
+                      {t}
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <p className="said" style={{ animationDelay: `${(c.thoughts?.length ?? 0) * 0.45}s` }}>
+                &ldquo;{c.text}&rdquo;
+              </p>
             </button>
           );
         })}
         <button className="btn" onClick={onResult} disabled={!ready}>
-          {ready ? 'Lihat hasil' : 'Menyusun hasil…'}
+          {ready ? 'See results' : 'Lagi ngitung…'}
           {ready && (
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
@@ -142,7 +152,7 @@ export default function ArenaStep({ personas, assignments, results, versions, ta
           )}
         </button>
         <p className="small" style={{ textAlign: 'center' }}>
-          Simulasi untuk membantu keputusan, bukan ramalan pasti.
+          Ini simulasi, bukan dukun. Pakai buat bantu mutusin.
         </p>
       </aside>
     </div>

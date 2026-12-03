@@ -4,6 +4,18 @@ import type { Cluster, IncomeTier, Persona, Target } from './types';
 
 const TIERS: IncomeTier[] = ['rendah', 'menengah', 'atas'];
 
+/** Pekerjaan perkiraan, hanya untuk memberi warna pada persona (bukan data statistik). */
+function occupationFor(rng: () => number, age: number, gender: 'L' | 'P', regionId: string, tier: IncomeTier): string {
+  if (age <= 22 && rng() < 0.6) return 'mahasiswa';
+  if (age >= 58) return 'pensiunan';
+  const pool: string[] = ['karyawan swasta', 'pedagang', 'wirausaha kecil'];
+  if (tier !== 'atas') pool.push(gender === 'L' ? 'ojol' : 'ibu rumah tangga', 'buruh pabrik');
+  if (tier === 'atas') pool.push('PNS', 'pegawai kantoran');
+  if (regionId !== 'jawa') pool.push(rng() < 0.5 ? 'petani' : 'nelayan');
+  pool.push('guru');
+  return pool[Math.floor(rng() * pool.length)];
+}
+
 /** Komposisi pendapatan digeser sesuai rasio pengeluaran wilayah terhadap rata-rata nasional. */
 export function incomeMixFor(spending: number): Record<IncomeTier, number> {
   const ratio = spending / META.nationalSpendingPerCapita;
@@ -50,11 +62,13 @@ export function buildPanel(target: Target, seed = 2026): { personas: Persona[]; 
       cities.add(city);
       const tier = pickWeighted(rng, TIERS, TIERS.map((t) => incomeMix[t]));
       const names = NAMES[gender];
+      const age = band.min + Math.floor(rng() * (band.max - band.min + 1));
       personas.push({
         id: id++,
         name: names[Math.floor(rng() * names.length)],
         gender,
-        age: band.min + Math.floor(rng() * (band.max - band.min + 1)),
+        age,
+        occupation: occupationFor(rng, age, gender, region.id, tier),
         ageBand: band.id,
         regionId: region.id,
         province: prov.name,

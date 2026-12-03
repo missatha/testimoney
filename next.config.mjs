@@ -17,6 +17,7 @@ const nextConfig = {
   }),
   env: {
     NEXT_PUBLIC_STATIC: isPages ? '1' : '0',
+    NEXT_PUBLIC_BASE_PATH: basePath,
   },
 };
 

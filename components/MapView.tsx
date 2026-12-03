@@ -24,7 +24,6 @@ export default function MapView({ stats, versions, onBack }: Props) {
     }
   });
   const tested = new Set(stats.regions.map((r) => r.regionId));
-  const names = Object.fromEntries(REGIONS.map((r) => [r.id, r.name]));
   const winnersA = stats.regions.filter((r) => r.winner !== 'seri' && r.winner !== stats.winner).map((r) => r.regionName);
   const winnerRegions = stats.regions.filter((r) => r.winner === stats.winner).map((r) => r.regionName);
 
@@ -37,12 +36,12 @@ export default function MapView({ stats, versions, onBack }: Props) {
           </svg>
         </button>
         <h1 className="h1" style={{ fontSize: 28 }}>
-          Versi mana yang menang di tiap wilayah?
+          Tiap daerah, beda selera.
         </h1>
       </div>
       <div className="row">
-        <section className="card" style={{ flex: '999 1 560px', minWidth: 0, padding: 24 }}>
-          <IndonesiaMap fills={fills} labels={labels} names={names} ariaLabel={`Peta pemenang per wilayah. ${Object.values(labels).join('. ')}`} />
+        <section className="card" style={{ flex: '999 1 560px', minWidth: 0, padding: 24, alignSelf: 'flex-start' }}>
+          <IndonesiaMap fills={fills} labels={labels} ariaLabel={`Peta pemenang per wilayah. ${Object.values(labels).join('. ')}`} />
           <div className="legend">
             {versions.map((v) => (
               <span key={v.id} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -55,7 +54,7 @@ export default function MapView({ stats, versions, onBack }: Props) {
               <span style={{ width: 36, height: 12, borderRadius: 4, background: SKIP_COLOR }} />
               Seri
             </span>
-            {tested.size < REGIONS.length && <span className="small">Wilayah pucat = tidak diuji</span>}
+            {tested.size < REGIONS.length && <span className="small">Yang pucat = nggak ikut dites</span>}
           </div>
         </section>
         <aside className="side">

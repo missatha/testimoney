@@ -1,6 +1,6 @@
 import { REGIONS } from './data';
-import { apportion, hashString } from './rng';
-import type { Assignment, Choice, ClusterResult, Persona, RegionStats, Stats, VersionId, VersionStats } from './types';
+import { apportion, hashString, makeRng } from './rng';
+import type { Assignment, Choice, ClusterResult, Confidence, Persona, RegionStats, Stats, VersionId, VersionStats } from './types';
 
 /** Normalisasi hasil AI supaya porsi pilihan selalu berjumlah 1 dan angka beli di rentang 0–1. */
 export function sanitizeResult(r: ClusterResult, ids: VersionId[]): ClusterResult {
@@ -84,5 +84,40 @@ export function computeStats(personas: Persona[], assignments: Map<number, Assig
     };
   }).filter((r) => r.total > 0);
 
-  return { total: all.length, versions, skipped: all.filter((a) => a.choice === 'skip').length, winner, multiplier, regions };
+  return {
+    total: all.length,
+    versions,
+    skipped: all.filter((a) => a.choice === 'skip').length,
+    winner,
+    multiplier,
+    regions,
+    confidence: bootstrap(all, ids, winner),
+  };
+}
+
+/**
+ * Rentang keyakinan dengan bootstrap: ambil ulang panel secara acak 300 kali,
+ * lalu hitung seberapa sering pemenangnya tetap sama dan rentang 90% tingkat belinya.
+ */
+export function bootstrap(all: Assignment[], ids: VersionId[], winner: VersionId, rounds = 300): Confidence {
+  const n = all.length;
+  if (!n) return { winRate: 0, low: 0, high: 0 };
+  const rng = makeRng(n * 31 + ids.length);
+  let same = 0;
+  const rates: number[] = [];
+  for (let r = 0; r < rounds; r++) {
+    const bought: Record<string, number> = {};
+    for (let k = 0; k < n; k++) {
+      const a = all[Math.floor(rng() * n)];
+      if (a.bought && a.choice !== 'skip') bought[a.choice] = (bought[a.choice] ?? 0) + 1;
+    }
+    let top: string = ids[0];
+    ids.forEach((id) => {
+      if ((bought[id] ?? 0) > (bought[top] ?? 0)) top = id;
+    });
+    if (top === winner) same++;
+    rates.push((bought[winner] ?? 0) / n);
+  }
+  rates.sort((a, b) => a - b);
+  return { winRate: same / rounds, low: rates[Math.floor(rounds * 0.05)], high: rates[Math.floor(rounds * 0.95)] };
 }

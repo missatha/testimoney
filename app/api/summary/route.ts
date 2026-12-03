@@ -16,7 +16,7 @@ interface Body {
 export async function POST(req: Request) {
   const { stats, versions, reasons } = (await req.json()) as Body;
   // Ringkasan tidak perlu gambar: cukup teks supaya cepat dan murah.
-  const textOnly = versions.map(({ image: _image, ...v }) => v);
+  const textOnly = versions.map(({ image: _image, frames: _frames, ...v }) => v);
 
   if (activeProvider() === 'mock') return NextResponse.json(mockSummary(stats, versions));
 
