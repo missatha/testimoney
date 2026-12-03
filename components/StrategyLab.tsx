@@ -24,15 +24,15 @@ import { num, tr, useT } from '@/lib/i18n';
 import { regionName } from '@/lib/labels';
 
 type Tab = 'trend' | 'price' | 'war' | 'viral' | 'region' | 'crisis' | 'auto' | 'pack';
-const TABS: { id: Tab; label: string }[] = [
-  { id: 'auto', label: 'Autopilot' },
-  { id: 'price', label: 'Dynamic Pricing' },
-  { id: 'war', label: 'Competitor War' },
-  { id: 'viral', label: 'Viral & Launch' },
-  { id: 'region', label: 'Regional' },
-  { id: 'crisis', label: 'Crisis' },
-  { id: 'pack', label: 'Packaging' },
-  { id: 'trend', label: 'Trend Radar' },
+const TABS: { id: Tab; label: string; idn: string }[] = [
+  { id: 'auto', label: 'Autopilot', idn: 'Rekomendasi' },
+  { id: 'price', label: 'Dynamic Pricing', idn: 'Harga Dinamis' },
+  { id: 'war', label: 'Competitor War', idn: 'Perang Kompetitor' },
+  { id: 'viral', label: 'Viral & Launch', idn: 'Viral & Peluncuran' },
+  { id: 'region', label: 'Regional', idn: 'Wilayah' },
+  { id: 'crisis', label: 'Crisis', idn: 'Krisis' },
+  { id: 'pack', label: 'Packaging', idn: 'Kemasan' },
+  { id: 'trend', label: 'Trend Radar', idn: 'Radar Tren' },
 ];
 
 interface Props {
@@ -80,7 +80,7 @@ export default function StrategyLab({ stats, versions, clusters, personas, assig
           </button>
           <div>
             <span className="eyebrow" style={{ marginBottom: 2 }}>
-              Strategy Lab
+              {t('Strategy Lab', 'Lab Strategi')}
             </span>
             <h1 className="h1" style={{ fontSize: 28 }}>
               {t('From test results to sales decisions', 'Dari hasil uji ke keputusan jualan')}
@@ -98,7 +98,7 @@ export default function StrategyLab({ stats, versions, clusters, personas, assig
       <div className="lab-tabs" role="tablist">
         {TABS.map((x) => (
           <button key={x.id} role="tab" aria-selected={tab === x.id} className={`stab ${tab === x.id ? 'on' : ''}`} onClick={() => setTab(x.id)}>
-            {x.label}
+            {t(x.label, x.idn)}
           </button>
         ))}
       </div>
@@ -172,7 +172,7 @@ function AutopilotTab(props: {
           <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
             <h2 className="h2">{t('Ad budget allocation', 'Alokasi anggaran iklan')}</h2>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <Num label="Budget" value={budget} onChange={setBudget} step={100000} />
+              <Num label={t('Budget', 'Anggaran')} value={budget} onChange={setBudget} step={100000} />
               <Num label={t('Cost / 1,000 views', 'Biaya / 1.000 tayangan')} value={cpm} onChange={setCpm} step={1000} />
             </div>
           </div>

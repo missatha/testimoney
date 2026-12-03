@@ -43,7 +43,7 @@ export default function UploadStep({ versions, setVersions, target, setTarget, o
           <p className="lead">
             {t(
               'Upload 2–3 versions: product photos, flyers, packaging designs, or short videos. Thousands of our shoppers will judge them.',
-              'Upload 2–3 versi konten: foto produk, pamflet, desain kemasan, atau video pendek. Nanti ribuan warga kami yang nilai.'
+              'Unggah 2–3 versi konten: foto produk, pamflet, desain kemasan, atau video pendek. Nanti ribuan warga kami yang nilai.'
             )}
           </p>
         </div>
@@ -61,7 +61,7 @@ export default function UploadStep({ versions, setVersions, target, setTarget, o
               <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 <path d="M12 5v14M5 12h14" />
               </svg>
-              Add version C
+              {t('Add version C', 'Tambah versi C')}
               <span className="small">{t('optional', 'opsional')}</span>
             </button>
           )}
@@ -143,7 +143,7 @@ export default function UploadStep({ versions, setVersions, target, setTarget, o
           />
         </section>
         <button className="btn" onClick={onStart} disabled={!ready}>
-          Run test · {num(target.total)} {t('shoppers', 'warga')}
+          {t('Run test', 'Mulai uji')} · {num(target.total)} {t('shoppers', 'warga')}
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
@@ -179,11 +179,11 @@ function VersionCard({ v, onChange, onRemove }: { v: ContentVersion; onChange: (
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
         <span className="vtag" style={{ color: VERSION_INK[v.id] }}>
           {t('VERSION', 'VERSI')} {v.id}
-          {v.byCritic && <span className="critic-tag">{t('by Critic', 'dari Critic')}</span>}
+          {v.byCritic && <span className="critic-tag">{t('by Critic', 'dari Agen Kritik')}</span>}
         </span>
         {onRemove && (
           <button className="linkbtn" onClick={onRemove}>
-            Remove
+            {t('Remove', 'Hapus')}
           </button>
         )}
       </div>
@@ -212,7 +212,7 @@ function VersionCard({ v, onChange, onRemove }: { v: ContentVersion; onChange: (
           </>
         ) : (
           <span style={{ padding: 10 }}>
-            <strong>Upload</strong>
+            <strong>{t('Upload', 'Unggah')}</strong>
             <br />
             {t('photo, flyer (JPG/PDF), or video', 'foto, pamflet (JPG/PDF), atau video')}
             <br />
@@ -228,7 +228,7 @@ function VersionCard({ v, onChange, onRemove }: { v: ContentVersion; onChange: (
           ))}
         </div>
       )}
-      {v.visualTip && !hasVisual && <p className="small" style={{ lineHeight: 1.4 }}>{t('Critic visual direction', 'Arahan visual dari Critic')}: {v.visualTip}</p>}
+      {v.visualTip && !hasVisual && <p className="small" style={{ lineHeight: 1.4 }}>{t('Critic visual direction', 'Arahan visual dari Agen Kritik')}: {v.visualTip}</p>}
       <input ref={fileRef} type="file" accept="image/*,video/*,application/pdf" hidden onChange={(e) => pick(e.target.files?.[0])} />
       {hasVisual && (
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -242,7 +242,7 @@ function VersionCard({ v, onChange, onRemove }: { v: ContentVersion; onChange: (
             </div>
           )}
           <button className="linkbtn" onClick={() => onChange({ image: undefined, frames: undefined, durationSec: undefined, kind: 'photo' })}>
-            Remove visual
+            {t('Remove visual', 'Hapus visual')}
           </button>
         </div>
       )}

@@ -49,7 +49,7 @@ export default function ResultStep(props: Props) {
             <div className="stack" style={{ flex: '1 1 240px', gap: 10, width: 'auto' }}>
               <span className="pill" style={{ background: VERSION_COLOR[w], color: w === 'B' ? '#1C1917' : '#fff' }}>
                 {t('WINNER · VERSION', 'PEMENANG · VERSI')} {w}
-                {cWon ? t(' · BY CRITIC', ' · RACIKAN CRITIC') : ''}
+                {cWon ? t(' · BY CRITIC', ' · RACIKAN AGEN KRITIK') : ''}
               </span>
               <div className="big">
                 {num(stats.multiplier, 1)}
@@ -113,13 +113,13 @@ export default function ResultStep(props: Props) {
             </div>
             <div className="stack" style={{ gap: 2, flex: 1 }}>
               <h2 className="h2" style={{ fontSize: 18 }}>
-                Critic Agent
+                {t('Critic Agent', 'Agen Kritik')}
               </h2>
               <span className="small">{t('Reads every shopper comment, gives honest critique, then writes Version C.', 'Baca semua komentar warga, kasih kritik jujur, lalu racik Versi C.')}</span>
             </div>
             {!critique && (
               <button className="btn sm" onClick={onCritic} disabled={criticBusy} style={{ background: '#F59E0B', borderColor: '#F59E0B', color: '#1C1917' }}>
-                {criticBusy ? t('Critic is reading…', 'Critic lagi baca…') : 'Ask the Critic'}
+                {criticBusy ? t('Critic is reading…', 'Agen Kritik lagi baca…') : t('Ask the Critic', 'Minta kritik')}
               </button>
             )}
           </div>
@@ -127,7 +127,7 @@ export default function ResultStep(props: Props) {
             <div className="critic-body">
               <div className="stack" style={{ gap: 10, flex: '1 1 320px' }}>
                 <h3 className="h2" style={{ fontSize: 15 }}>
-                  {t('Critic notes', 'Catatan Critic')}
+                  {t('Critic notes', 'Catatan Agen Kritik')}
                 </h3>
                 <ol className="critic-notes">
                   {critique.notes.map((n, i) => (
@@ -151,7 +151,7 @@ export default function ResultStep(props: Props) {
               </div>
               <div className="versionc">
                 <span className="vtag" style={{ color: VERSION_INK.C }}>
-                  {t('VERSION C · BY CRITIC', 'VERSI C · RACIKAN CRITIC')}
+                  {t('VERSION C · BY CRITIC', 'VERSI C · RACIKAN AGEN KRITIK')}
                 </span>
                 <p style={{ fontSize: 16, lineHeight: 1.45, fontWeight: 600 }}>&ldquo;{critique.versionC.caption}&rdquo;</p>
                 <div className="rrow">
@@ -162,12 +162,12 @@ export default function ResultStep(props: Props) {
                   {t('Visual direction', 'Arahan visual')}: {critique.versionC.visualTip}
                 </p>
                 <button className="btn sm" onClick={onRetestC}>
-                  Retest with Version C
+                  {t('Retest with Version C', 'Uji ulang dengan Versi C')}
                 </button>
                 <span className="small">
                   {t(
                     `Uses Version ${w}'s visual for now. Swap it in the Upload step once you have a new photo.`,
-                    `Visual sementara pakai punya Versi ${w}. Ganti di langkah Upload kalau sudah ada foto baru.`
+                    `Visual sementara pakai punya Versi ${w}. Ganti di langkah Unggah kalau sudah ada foto baru.`
                   )}
                 </span>
               </div>
@@ -178,17 +178,20 @@ export default function ResultStep(props: Props) {
         <section className="lab-banner">
           <div className="stack" style={{ gap: 4, flex: '1 1 360px' }}>
             <span className="eyebrow" style={{ color: '#FBD38D', marginBottom: 0 }}>
-              Strategy Lab
+              {t('Strategy Lab', 'Lab Strategi')}
             </span>
             <h2 style={{ fontSize: 22, fontWeight: 800 }}>
               {t('You know the content. Now: price, competitors, regions, launch.', 'Udah tahu kontennya. Sekarang: harga, kompetitor, wilayah, peluncuran.')}
             </h2>
             <span style={{ color: '#D6D3D1', fontSize: 14 }}>
-              Dynamic pricing · Competitor war · Viral & launch · Regional · Crisis · Packaging · Trend radar · Autopilot
+              {t(
+                'Dynamic pricing · Competitor war · Viral & launch · Regional · Crisis · Packaging · Trend radar · Autopilot',
+                'Harga dinamis · Perang kompetitor · Viral & peluncuran · Wilayah · Krisis · Kemasan · Radar tren · Rekomendasi'
+              )}
             </span>
           </div>
           <button className="btn cta-amber" onClick={onLab}>
-            Open Strategy Lab
+            {t('Open Strategy Lab', 'Buka Lab Strategi')}
           </button>
         </section>
 
@@ -222,7 +225,7 @@ export default function ResultStep(props: Props) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
               <h2 className="h2">{t('By region', 'Tiap daerah')}</h2>
               <button className="linkbtn" style={{ color: '#92400E' }} onClick={onMap}>
-                Open map
+                {t('Open map', 'Buka peta')}
               </button>
             </div>
             {regions.map((r) => (
@@ -262,14 +265,14 @@ export default function ResultStep(props: Props) {
             </div>
             <span className="small">{t("Hasn't learned from your sales data yet.", 'Belum belajar dari data penjualanmu.')}</span>
             <button className="btn ghost sm" onClick={onRerun}>
-              Rerun with new crowd
+              {t('Rerun with new crowd', 'Ulangi dengan warga baru')}
             </button>
             <div style={{ display: 'flex', gap: 10 }}>
               <button className="btn ghost sm" style={{ flex: 1 }} onClick={onRestart}>
-                Edit content
+                {t('Edit content', 'Ubah konten')}
               </button>
               <button className="btn sm" style={{ flex: 1 }} onClick={onMap}>
-                Open map
+                {t('Open map', 'Buka peta')}
               </button>
             </div>
           </section>

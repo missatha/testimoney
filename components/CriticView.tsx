@@ -25,12 +25,12 @@ export default function CriticView() {
     <>
       <SiteNav active="critic" />
       <section className="lsec" style={{ paddingTop: 40 }}>
-        <span className="eyebrow">Critic Agent</span>
+        <span className="eyebrow">{t('Critic Agent', 'Agen Kritik')}</span>
         <h1 className="lh2">{t('From feedback to a better version.', 'Nggak cuma nilai. Dia juga benerin.')}</h1>
         <p className="lsub">
           {t(
             'Most research tools stop at a report. The Critic goes one step further: it reads the results, gives honest critique, then writes a stronger version to retest.',
-            'Kebanyakan alat riset berhenti di laporan. Critic lanjut satu langkah: baca hasil uji, kasih kritik jujur, terus nulis versi yang lebih kuat buat dites ulang.'
+            'Kebanyakan alat riset berhenti di laporan. Agen Kritik lanjut satu langkah: baca hasil uji, kasih kritik jujur, terus nulis versi yang lebih kuat buat dites ulang.'
           )}
         </p>
         <div className="row" style={{ marginTop: 28, alignItems: 'flex-start' }}>
@@ -49,7 +49,7 @@ export default function CriticView() {
           </div>
           <aside className="side">
             <div className="critic" style={{ margin: 0 }}>
-              <div className="sc-label">{t('SAMPLE CRITIC NOTES', 'CONTOH CATATAN CRITIC')}</div>
+              <div className="sc-label">{t('SAMPLE CRITIC NOTES', 'CONTOH CATATAN AGEN KRITIK')}</div>
               <ol className="critic-notes">
                 <li>{t('24% of shoppers scrolled right past. The first photo needs more punch.', '24% warga langsung scroll lewat. Foto pertama harus lebih nendang.')}</li>
                 <li>{t('“A whole pot of rice, gone” is strong. Keep it.', '“Nasi sebakul habis” itu kuat, pertahankan.')}</li>
@@ -57,7 +57,7 @@ export default function CriticView() {
               </ol>
               <div className="versionc">
                 <span className="vtag" style={{ color: '#9D174D' }}>
-                  {t('VERSION C · BY CRITIC', 'VERSI C · RACIKAN CRITIC')}
+                  {t('VERSION C · BY CRITIC', 'VERSI C · RACIKAN AGEN KRITIK')}
                 </span>
                 <p style={{ fontWeight: 600, lineHeight: 1.45 }}>
                   &ldquo;{t('3 spoons, a whole pot of rice gone. No preservatives, seriously spicy.', '3 sendok, nasi sebakul habis. Tanpa pengawet, pedasnya nampol.')}&rdquo;
@@ -66,7 +66,7 @@ export default function CriticView() {
               </div>
             </div>
             <Link href="/uji" className="btn">
-              Try the Critic
+              {t('Try the Critic', 'Coba Agen Kritik')}
             </Link>
           </aside>
         </div>

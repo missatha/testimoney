@@ -55,7 +55,7 @@ const LAYERS_ID: Layer[] = [
     name: 'AI Business Decision Engine',
     desc: 'Mengubah hasil riset jadi keputusan.',
     parts: [
-      { t: 'Critic Agent + Versi C otomatis', s: 'live' },
+      { t: 'Agen Kritik + Versi C otomatis', s: 'live' },
       { t: 'Cek klaim berisiko', s: 'live' },
       { t: 'Autopilot: rekomendasi kanal & anggaran iklan', s: 'live' },
       { t: 'Product-Market Fit Finder', s: 'live' },
@@ -116,7 +116,7 @@ const LAYERS_EN: Layer[] = [
     ],
   },
 ];
-const LABEL: Record<Status, string> = { live: 'Live', next: 'Next', roadmap: 'Roadmap' };
+const LABEL: Record<Status, [string, string]> = { live: ['Live', 'Sudah jalan'], next: ['Next', 'Berikutnya'], roadmap: ['Roadmap', 'Rencana'] };
 
 export default function HowView() {
   const { t, lang } = useT();
@@ -125,7 +125,7 @@ export default function HowView() {
     <>
       <SiteNav active="how" />
       <section className="lsec" style={{ paddingTop: 40 }}>
-        <span className="eyebrow">How it works</span>
+        <span className="eyebrow">{t('How it works', 'Cara kerja')}</span>
         <h1 className="lh2">{t("Follow Bu Rini's story, from confused to confident.", 'Ikutin cerita Bu Rini, dari bingung sampai yakin.')}</h1>
         <p className="lsub">{t('Keep scrolling. Each step slides over the last.', 'Terus scroll. Tiap langkah bakal menimpa langkah sebelumnya.')}</p>
       </section>
@@ -148,7 +148,7 @@ export default function HowView() {
               <div className="arch-parts">
                 {l.parts.map((p) => (
                   <span key={p.t} className={`arch-part ${p.s}`}>
-                    <b>{LABEL[p.s]}</b>
+                    <b>{t(LABEL[p.s][0], LABEL[p.s][1])}</b>
                     {p.t}
                   </span>
                 ))}
@@ -183,7 +183,7 @@ export default function HowView() {
         </div>
         <div style={{ textAlign: 'center', marginTop: 36 }}>
           <Link href="/uji" className="btn">
-            Test my content
+            {t('Test my content', 'Tes kontenku')}
           </Link>
         </div>
       </section>

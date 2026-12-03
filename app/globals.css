@@ -537,3 +537,17 @@ html { scroll-behavior: smooth; }
 @keyframes coinRoll { 0% { transform: translate(0, 0); } 15% { transform: translate(-10px, 0); } 100% { transform: translate(75vw, 0); } }
 @keyframes coinSpin { to { transform: rotate(720deg); } }
 @media (prefers-reduced-motion: reduce) { .ld-coin.flip .ld-coin-face, .ld-coin.roll, .ld-coin.roll .ld-coin-face { animation: none; } }
+
+/* Why 1,000 shoppers */
+.n1000 { max-width: 1216px; margin: 0 auto 8px; padding: 0 32px 40px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 28px; align-items: center; }
+.n1000 h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; }
+.n1000 p { font-size: 15px; line-height: 1.65; color: var(--ink-2); margin-bottom: 8px; }
+.moe { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.moe > div { display: grid; grid-template-columns: 96px minmax(0, 1fr) 56px; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+.moe > div.on { color: var(--ink); font-weight: 700; }
+.moe-bar { height: 10px; border-radius: 999px; background: #F1ECE4; overflow: hidden; }
+.moe-bar i { display: block; height: 100%; border-radius: 999px; background: #D6D3D1; }
+.moe > div.on .moe-bar i { background: #F59E0B; }
+.moe strong { text-align: right; }
+@media (max-width: 820px) { .n1000 { grid-template-columns: 1fr; padding: 0 16px 28px; } }
+.post-img.dark, .post-img.bright { padding: 0; overflow: hidden; }

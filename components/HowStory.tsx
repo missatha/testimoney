@@ -38,7 +38,7 @@ export const STEPS_EN = [
 ];
 export const STEPS_ID = [
   {
-    tag: 'Upload',
+    tag: 'Unggah',
     title: 'Bu Rini bingung pilih caption',
     body: 'Bu Rini jualan sambal bawang di Bandung. Dia punya dua caption dan dua harga, tapi nggak tahu mana yang bakal laku. Dia upload dua-duanya, bisa foto, pamflet, atau video.',
     stamp: 'Siap dites',
@@ -50,19 +50,19 @@ export const STEPS_ID = [
     stamp: 'Dinilai 1.000 warga',
   },
   {
-    tag: 'Results',
+    tag: 'Hasil',
     title: 'Versi B menang 2,1×',
     body: 'Ketahuan juga kenapa: caption B bikin orang kebayang rasanya. Tapi di Sulawesi, versi A justru lebih disukai.',
     stamp: 'Pemenang: B',
   },
   {
-    tag: 'Critic',
-    title: 'Si Critic turun tangan',
-    body: 'Agen Critic baca semua komentar, cek klaim yang berisiko, kasih catatan jujur, lalu langsung nulis versi baru: Versi C.',
-    stamp: 'Direvisi Critic',
+    tag: 'Kritik',
+    title: 'Agen Kritik turun tangan',
+    body: 'Agen Kritik baca semua komentar, cek klaim yang berisiko, kasih catatan jujur, lalu langsung nulis versi baru: Versi C.',
+    stamp: 'Direvisi Agen Kritik',
   },
   {
-    tag: 'Retest',
+    tag: 'Uji ulang',
     title: 'Versi C naik lagi 1,6×',
     body: 'Bu Rini tes ulang. Versi C menang di hampir semua daerah. Baru sekarang dia posting dan tambah stok, karena sudah tahu versi mana yang kena.',
     stamp: 'Lolos uji · siap posting',
@@ -135,7 +135,7 @@ export function StoryCard({ i }: { i: number }) {
   if (i === 1)
     return (
       <>
-        <div className="sc-label">ARENA · LIVE</div>
+        <div className="sc-label">{t('ARENA · LIVE', 'ARENA · LANGSUNG')}</div>
         <div className="sc-crowd">
           {Array.from({ length: 36 }, (_, k) => (
             <span key={k} style={{ background: ['#1E3A8A', '#F59E0B', '#F59E0B', '#D6D3D1'][(k * 3) % 4], animationDelay: `${k * 40}ms` }} />
@@ -165,7 +165,7 @@ export function StoryCard({ i }: { i: number }) {
   if (i === 3)
     return (
       <>
-        <div className="sc-label">{t('CRITIC NOTES', 'CATATAN CRITIC')}</div>
+        <div className="sc-label">{t('CRITIC NOTES', 'CATATAN AGEN KRITIK')}</div>
         <ol className="sc-notes">
           <li>{t('Your photo is dark; 40% of Gen Z skip right away.', 'Fotomu gelap, 40% Gen Z langsung skip.')}</li>
           <li>{t('"A whole pot of rice, gone" is strong. Keep it.', '“Nasi sebakul habis” itu kuat, pertahankan.')}</li>

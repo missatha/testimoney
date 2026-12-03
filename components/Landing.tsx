@@ -27,7 +27,7 @@ const ROOTS = [
   },
   {
     en: ['Market research is out of reach', 'Surveys and focus groups take weeks and cost a lot. They were not built for small businesses.'],
-    id: ['Riset pasar nggak kejangkau', 'Survei dan focus group butuh waktu berminggu-minggu dan biaya besar. Bukan dibuat buat UMKM.'],
+    id: ['Riset pasar nggak kejangkau', 'Survei dan focus group butuh waktu berminggu-minggu dan biaya besar. Bukan dibuat untuk UMKM.'],
   },
 ];
 
@@ -36,7 +36,7 @@ const WHY = [
   { k: ['You find out', 'Tahu hasilnya'], old: ['After posting and producing', 'Setelah posting dan produksi'], neu: ['Before anything goes out', 'Sebelum apa pun keluar'] },
   { k: ['Time', 'Waktu'], old: ['Weeks', 'Berminggu-minggu'], neu: ['Minutes', 'Beberapa menit'] },
   { k: ['Cost of a miss', 'Kalau meleset'], old: ['Capital, stock, and the moment', 'Modal, stok, dan momen hilang'], neu: ['Edit and retest', 'Tinggal revisi dan tes ulang'] },
-  { k: ['Output', 'Hasilnya'], old: ['"It sold" or "it didn\'t"', '"Laku" atau "nggak"'], neu: ['Reasons by segment + a better version', 'Alasan per segmen + versi perbaikan'] },
+  { k: ['Output', 'Hasilnya'], old: ['"It sold" or "it didn\'t"', '"Laku" atau "nggak"'], neu: ['Reasons from each buyer group + a better version', 'Alasan dari tiap kelompok pembeli + versi perbaikan'] },
 ];
 
 const VOICES = [
@@ -130,11 +130,11 @@ export default function Landing() {
           </p>
           <div className="hero-cta">
             <Link href="/uji" className="btn">
-              Test my content
+              {t('Test my content', 'Tes kontenku')}
               <Arrow />
             </Link>
             <a href="#cara" className="btn ghost">
-              See how it works
+              {t('See how it works', 'Lihat cara kerjanya')}
             </a>
           </div>
         </div>
@@ -172,6 +172,34 @@ export default function Landing() {
         ))}
       </div>
 
+      <section className="n1000" aria-labelledby="n1000-h">
+        <div>
+          <h2 id="n1000-h">{t('Why 1,000 shoppers, not all 284 million?', 'Kenapa 1.000 warga, bukan seluruh 284 juta penduduk?')}</h2>
+          <p>
+            {t(
+              'Like national surveys and quick counts, Testimoney uses a representative sample. Each synthetic shopper stands for about 285,000 people of the same region and age group, so the panel mirrors the national mix. With 1,000 respondents the margin of error is about ±3.1% at 95% confidence; raising it to 5,000 only narrows it to ±1.4% while computing cost grows fivefold. The panel can be raised to 5,000 in the app.',
+              'Sama seperti survei nasional dan quick count, Testimoney memakai sampel yang representatif. Setiap warga sintetis mewakili sekitar 285 ribu penduduk dengan wilayah dan kelompok usia yang sama, sehingga komposisi panel mengikuti komposisi nasional. Dengan 1.000 responden, margin of error sekitar ±3,1% pada tingkat kepercayaan 95%. Menaikkan ke 5.000 hanya mempersempitnya menjadi ±1,4%, sementara biaya komputasi naik lima kali lipat. Jumlah panel tetap bisa dinaikkan sampai 5.000 di aplikasi.'
+            )}
+          </p>
+          <span className="small">{t('Formula: e = 1.96 × √(0.25 / n). Reference: Lohr (2021), Sampling: Design and Analysis.', 'Rumus: e = 1,96 × √(0,25 / n). Rujukan: Lohr (2021), Sampling: Design and Analysis.')}</span>
+        </div>
+        <div className="moe" role="table" aria-label={t('Margin of error by panel size', 'Margin of error menurut jumlah panel')}>
+          {[
+            [200, 6.9],
+            [1000, 3.1],
+            [5000, 1.4],
+          ].map(([n, e]) => (
+            <div key={n} role="row" className={n === 1000 ? 'on' : ''}>
+              <span role="cell">{num(n)} {t('shoppers', 'warga')}</span>
+              <span role="cell" className="moe-bar">
+                <i style={{ width: `${(e / 6.9) * 100}%` }} />
+              </span>
+              <strong role="cell">±{num(e, 1)}%</strong>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* MASALAH */}
       <section id="masalah" className="lsec band-white">
         <span className="eyebrow">{t('The seller struggle', 'Drama seller')}</span>
@@ -197,13 +225,17 @@ export default function Landing() {
           <div className="duel-card">
             <div className="duel">
               <div className="post">
-                <div className="post-img" style={{ background: '#E8EDF7' }}>{t('Dark photo', 'Foto gelap')}</div>
+                <div className="post-img dark" role="img" aria-label={t('Dark photo', 'Foto gelap')}>
+                  <JarArt dim />
+                </div>
                 <p>&ldquo;{t('Tasty sambal, please buy', 'Sambal enak, beli ya kak')}&rdquo;</p>
                 <span className="post-meta bad">{t('0 sold · 2 weeks of waiting', '0 terjual · 2 minggu nunggu')}</span>
               </div>
               <div className="duel-vs">vs</div>
               <div className="post">
-                <div className="post-img" style={{ background: '#FDF0D9' }}>{t('Bright close-up photo', 'Foto terang, close-up')}</div>
+                <div className="post-img bright" role="img" aria-label={t('Bright close-up photo', 'Foto terang, close-up')}>
+                  <JarArt />
+                </div>
                 <p>&ldquo;{t('3 spoons, a whole pot of rice gone', '3 sendok, nasi sebakul habis')}&rdquo;</p>
                 <span className="post-meta good">{t('48 sold · same product', '48 terjual · produk sama')}</span>
               </div>
@@ -311,7 +343,7 @@ export default function Landing() {
           <span className="src">{t('BPS · E-Commerce Statistics', 'BPS · Statistik E-Commerce')}</span>
           <span className="src">{t('APJII · Internet Survey 2025', 'APJII · Survei Internet 2025')}</span>
           <Link href="/crowd" className="btn ghost sm" style={{ marginLeft: 'auto' }}>
-            Meet the crowd
+            {t('Meet the crowd', 'Kenalan sama warga')}
           </Link>
         </div>
       </section>
@@ -377,16 +409,16 @@ export default function Landing() {
 
       {/* CRITIC */}
       <section className="lsec band-sand">
-        <span className="eyebrow">Critic Agent</span>
+        <span className="eyebrow">{t('Critic Agent', 'Agen Kritik')}</span>
         <h2 className="lh2">{t('From feedback to a better version.', 'Nggak cuma nilai. Dia juga benerin.')}</h2>
         <p className="lsub">
           {t(
             'After the crowd votes, the Critic reads every comment, flags risky claims, and writes a stronger Version C. One click to retest.',
-            'Setelah warga menilai, Critic baca semua komentar, cek klaim yang berisiko, lalu nulis Versi C yang lebih kuat. Satu klik buat tes ulang.'
+            'Setelah warga menilai, Agen Kritik baca semua komentar, cek klaim yang berisiko, lalu nulis Versi C yang lebih kuat. Satu klik buat tes ulang.'
           )}
         </p>
         <Link href="/critic" className="btn ghost" style={{ marginTop: 20 }}>
-          See the Critic
+          {t('See the Critic', 'Lihat Agen Kritik')}
         </Link>
       </section>
 
@@ -396,23 +428,23 @@ export default function Landing() {
         <h2 className="lh2">{t('A simulation, with stated uncertainty.', 'Ini simulasi, bukan dukun.')}</h2>
         <div className="grid3" style={{ marginTop: 24 }}>
           <div className="card">
-            <h3 className="h2">{t('Confidence score', 'Ada skor yakin')}</h3>
+            <h3 className="h2">{t('Measured confidence level', 'Tingkat keyakinan terukur')}</h3>
             <p className="small" style={{ fontSize: 14, lineHeight: 1.5 }}>
-              {t('Every result comes with a bootstrap confidence score. If the margin is small, we report it.', 'Tiap hasil dikasih tahu seberapa yakin kami. Kalau selisihnya tipis, kami bilang tipis.')}
+              {t('Every result comes with a bootstrap confidence score. If the margin is small, we report it.', 'Setiap hasil disertai tingkat keyakinan statistik. Jika selisih antarversi kecil, hal itu disampaikan secara terbuka.')}
             </p>
           </div>
           <div className="card">
-            <h3 className="h2">{t('Gets smarter with use', 'Makin dipakai, makin pinter')}</h3>
+            <h3 className="h2">{t('Learns from sales data', 'Belajar dari data penjualan')}</h3>
             <p className="small" style={{ fontSize: 14, lineHeight: 1.5 }}>
-              {t('Connect your store sales data and the simulation learns from your own buyers.', 'Sambungin data penjualan tokomu, simulasinya belajar dari pembelimu sendiri.')}
+              {t('Connect your store sales data and the simulation learns from your own buyers.', 'Jika data penjualan toko dihubungkan, simulasi menyesuaikan diri dengan perilaku pembelimu sendiri.')}
             </p>
           </div>
           <div className="card">
-            <h3 className="h2">{t('Checkable data', 'Datanya bisa dicek')}</h3>
+            <h3 className="h2">{t('Verifiable data', 'Data dapat diverifikasi')}</h3>
             <p className="small" style={{ fontSize: 14, lineHeight: 1.5 }}>
               {t(
                 'The shopper mix comes from BPS tables, not guesswork. Current data status: provisional estimates.',
-                `Komposisi pembeli dari tabel BPS, bukan ngarang. Status data sekarang: ${META.status.toLowerCase()}.`
+                `Komposisi pembeli disusun dari tabel BPS. Status data saat ini: ${META.status.toLowerCase()}.`
               )}
             </p>
           </div>
@@ -427,7 +459,7 @@ export default function Landing() {
           {t('the market’s yes.', 'tanya juga pasar.')}
         </h2>
         <Link href="/uji" className="btn" style={{ background: '#F59E0B', borderColor: '#F59E0B', color: '#1C1917' }}>
-          Test my content now
+          {t('Test my content now', 'Tes kontenku sekarang')}
           <Arrow />
         </Link>
         <span>{t('Free. No sign-up.', 'Gratis. Nggak perlu daftar.')}</span>
@@ -447,3 +479,30 @@ function Arrow() {
 }
 
 
+
+/** Cartoon sambal jar for the dark-vs-bright illustration. */
+function JarArt({ dim = false }: { dim?: boolean }) {
+  return (
+    <svg viewBox="0 0 200 150" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="200" height="150" fill={dim ? '#57534E' : '#FDE68A'} />
+      {!dim && <circle cx="160" cy="20" r="60" fill="#FCD34D" />}
+      {!dim && (
+        <g>
+          <ellipse cx="62" cy="128" rx="58" ry="14" fill="#E7E5E4" />
+          <ellipse cx="62" cy="121" rx="56" ry="14" fill="#fff" />
+          <path d="M18 121 Q28 82 62 80 Q96 82 106 121Z" fill="#FAFAF9" />
+          <path d="M50 88 Q62 82 76 90 Q76 99 62 99 Q50 98 50 88Z" fill="#B91C1C" />
+        </g>
+      )}
+      <g transform={dim ? 'translate(78 38) scale(0.55)' : 'translate(108 22) scale(0.82) rotate(-6 40 60)'} opacity={dim ? 0.55 : 1}>
+        <rect x="8" y="0" width="64" height="20" rx="5" fill="#7C2D12" />
+        <path d="M0 26 Q0 20 8 20 H72 Q80 20 80 26 V108 Q80 120 68 120 H12 Q0 120 0 108Z" fill="#B91C1C" />
+        <path d="M6 30 L14 30 L18 108 L10 112Z" fill="#fff" opacity="0.2" />
+        <rect x="8" y="52" width="64" height="36" rx="6" fill="#FFF7ED" />
+        <text x="40" y="68" textAnchor="middle" fontSize="11" fontWeight="800" fill="#7C2D12">SAMBAL</text>
+        <text x="40" y="81" textAnchor="middle" fontSize="9" fontWeight="700" fill="#B91C1C">BAWANG</text>
+      </g>
+      {dim && <rect width="200" height="150" fill="#1C1917" opacity="0.35" />}
+    </svg>
+  );
+}

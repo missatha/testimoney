@@ -40,7 +40,7 @@ export default function CrowdExplorer() {
 
   return (
     <div className="lsec" style={{ paddingTop: 40 }}>
-      <span className="eyebrow">Crowd</span>
+      <span className="eyebrow">{t('Crowd', 'Warga')}</span>
       <h1 className="lh2">{t('Meet our 1,000 shoppers.', 'Kenalan sama 1.000 warga kami.')}</h1>
       <p className="lsub">
         {t(
@@ -51,21 +51,21 @@ export default function CrowdExplorer() {
 
       <div className="card" style={{ marginTop: 24, gap: 14 }}>
         <div className="filter-row">
-          <span className="label">Region</span>
+          <span className="label">{t('Region', 'Wilayah')}</span>
           <div className="chips">
             {chip(!region, t('All', 'Semua'), () => setRegion(''))}
             {REGIONS.map((r) => chip(region === r.id, regionName(r), () => setRegion(r.id)))}
           </div>
         </div>
         <div className="filter-row">
-          <span className="label">Age</span>
+          <span className="label">{t('Age', 'Usia')}</span>
           <div className="chips">
             {chip(!age, t('All', 'Semua'), () => setAge(''))}
             {AGE_BANDS.map((b) => chip(age === b.id, b.label, () => setAge(b.id)))}
           </div>
         </div>
         <div className="filter-row">
-          <span className="label">Income</span>
+          <span className="label">{t('Income', 'Pendapatan')}</span>
           <div className="chips">
             {chip(!tier, t('All', 'Semua'), () => setTier(''))}
             {TIERS.map((x) => chip(tier === x, tierLabel(x)[0].toUpperCase() + tierLabel(x).slice(1), () => setTier(x)))}
@@ -103,7 +103,7 @@ export default function CrowdExplorer() {
       {shown < list.length && (
         <div style={{ textAlign: 'center', marginTop: 20 }}>
           <button className="btn ghost sm" onClick={() => setShown(shown + PAGE)}>
-            Show more
+            {t('Show more', 'Tampilkan lagi')}
           </button>
         </div>
       )}
