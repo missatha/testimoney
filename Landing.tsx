@@ -32,7 +32,7 @@ const ROOTS = [
 ];
 
 const WHY = [
-  { k: ['Feedback from', 'Pendapat dari'], old: ['Friends and family (biased)', 'Teman dan keluarga (bias)'], neu: ['1,000 shoppers across 34 provinces', '1.000 calon pembeli dari 34 provinsi'] },
+  { k: ['Feedback from', 'Pendapat dari'], old: ['Friends and family (biased)', 'Teman dan keluarga (bias)'], neu: ['1,000 shoppers across 38 provinces', '1.000 calon pembeli dari 38 provinsi'] },
   { k: ['You find out', 'Tahu hasilnya'], old: ['After posting and producing', 'Setelah posting dan produksi'], neu: ['Before anything goes out', 'Sebelum apa pun keluar'] },
   { k: ['Time', 'Waktu'], old: ['Weeks', 'Berminggu-minggu'], neu: ['Minutes', 'Beberapa menit'] },
   { k: ['Cost of a miss', 'Kalau meleset'], old: ['Capital, stock, and the moment', 'Modal, stok, dan momen hilang'], neu: ['Edit and retest', 'Tinggal revisi dan tes ulang'] },
@@ -48,7 +48,6 @@ const VOICES = [
   { en: 'Shipping to Papua takes long, so it has to last.', id: 'Kirim ke Papua lama, jadi harus awet.', who: 'Yohanes, 38 · Jayapura' },
 ];
 
-const STRIP = ['BPS 2026', 'Susenas', 'APJII 2025', 'Multinomial Logit', 'Bootstrap 300×', 'Bass Diffusion', 'Claude · GPT · Gemini Vision', 'BPOM 31/2018', '34 provinsi', '1.000 warga sintetis'];
 
 const HERO_BUBBLES = [
   { en: 'That photo makes me hungry. Checking out.', id: 'Fotonya bikin ngiler, checkout ah.', who: 'Putri, 19 · Bandung', side: 'left' },
@@ -117,10 +116,6 @@ export default function Landing() {
       {/* HERO */}
       <header className="hero">
         <div className="hero-copy">
-          <span className="live">
-            <i />
-            {t('Simulation running · 1,000 shoppers online', 'Simulasi berjalan · 1.000 warga online')}
-          </span>
           <span className="eyebrow">{t('For sellers tired of guessing', 'Buat seller yang capek nebak')}</span>
           <h1 className="hero-title">
             {t('Less guessing,', 'Biar nggak zonk,')}
@@ -161,20 +156,10 @@ export default function Landing() {
         </div>
       </header>
 
-      <div className="strip" aria-label={t('Data and methods', 'Data dan metode')}>
-        <div className="strip-track">
-          {[...STRIP, ...STRIP].map((x, i) => (
-            <span key={i} aria-hidden={i >= STRIP.length}>
-              {x}
-            </span>
-          ))}
-        </div>
-      </div>
-
       <div className="stats4">
         {[
           { n: 1000, k: t('synthetic shoppers', 'warga sintetis') },
-          { n: 34, k: t('provinces', 'provinsi') },
+          { n: 38, k: t('provinces', 'provinsi') },
           { n: 12, k: t('market simulators', 'simulator pasar') },
           { n: 300, k: t('bootstrap resamples per test', 'resampling bootstrap per tes') },
         ].map((x) => (

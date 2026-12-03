@@ -115,7 +115,7 @@ The viral factor is reported as $K = p \cdot c \cdot d \cdot q$. Here *p* is the
 |---|---|---|
 | Data Intelligence | BPS (2026 population, Susenas expenditure, E-Commerce Statistics) and APJII (2025 internet penetration) | Available |
 | Trend Radar | Shopping-moment calendar and trend vs viral-spike classifier | Available; automatic trend feeds in development |
-| Consumer Digital Twin | Synthetic population across 7 regions, 34 provinces | Available |
+| Consumer Digital Twin | Synthetic population across 7 regions, 38 provinces | Available |
 | Market Simulation | Material and packaging testing, dynamic pricing, competition, diffusion, regional, crisis, seasonal demand | Available |
 | Decision Engine | Critic Agent, Autopilot, and Product-Market Fit Finder | Available |
 
