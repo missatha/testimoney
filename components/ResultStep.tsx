@@ -49,7 +49,7 @@ export default function ResultStep(props: Props) {
             <div className="stack" style={{ flex: '1 1 240px', gap: 10, width: 'auto' }}>
               <span className="pill" style={{ background: VERSION_COLOR[w], color: w === 'B' ? '#1C1917' : '#fff' }}>
                 {t('WINNER · VERSION', 'PEMENANG · VERSI')} {w}
-                {cWon ? t(' · BY CRITIC', ' · RACIKAN AGEN KRITIK') : ''}
+                {cWon ? t(' · BY CRITIC', ' · BUATAN AGEN KRITIK') : ''}
               </span>
               <div className="big">
                 {num(stats.multiplier, 1)}
@@ -115,7 +115,7 @@ export default function ResultStep(props: Props) {
               <h2 className="h2" style={{ fontSize: 18 }}>
                 {t('Critic Agent', 'Agen Kritik')}
               </h2>
-              <span className="small">{t('Reads every shopper comment, gives honest critique, then writes Version C.', 'Baca semua komentar warga, kasih kritik jujur, lalu racik Versi C.')}</span>
+              <span className="small">{t('Reads every shopper comment, gives honest critique, then writes Version C.', 'Baca semua komentar warga, kasih kritik jujur, lalu buat Versi C.')}</span>
             </div>
             {!critique && (
               <button className="btn sm" onClick={onCritic} disabled={criticBusy} style={{ background: '#F59E0B', borderColor: '#F59E0B', color: '#1C1917' }}>
@@ -151,7 +151,7 @@ export default function ResultStep(props: Props) {
               </div>
               <div className="versionc">
                 <span className="vtag" style={{ color: VERSION_INK.C }}>
-                  {t('VERSION C · BY CRITIC', 'VERSI C · RACIKAN AGEN KRITIK')}
+                  {t('VERSION C · BY CRITIC', 'VERSI C · BUATAN AGEN KRITIK')}
                 </span>
                 <p style={{ fontSize: 16, lineHeight: 1.45, fontWeight: 600 }}>&ldquo;{critique.versionC.caption}&rdquo;</p>
                 <div className="rrow">

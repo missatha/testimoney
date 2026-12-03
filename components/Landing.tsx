@@ -116,7 +116,7 @@ export default function Landing() {
       {/* HERO */}
       <header className="hero">
         <div className="hero-copy">
-          <span className="eyebrow">{t('For sellers tired of guessing', 'Buat seller yang capek nebak')}</span>
+          <span className="eyebrow">{t('For small businesses and online sellers', 'Untuk UMKM dan seller online')}</span>
           <h1 className="hero-title">
             {t('Less guessing,', 'Biar nggak zonk,')}
             <br />
@@ -428,9 +428,9 @@ export default function Landing() {
         <h2 className="lh2">{t('A simulation, with stated uncertainty.', 'Ini simulasi, bukan dukun.')}</h2>
         <div className="grid3" style={{ marginTop: 24 }}>
           <div className="card">
-            <h3 className="h2">{t('Measured confidence level', 'Tingkat keyakinan terukur')}</h3>
+            <h3 className="h2">{t('We tell you how sure the result is', 'Kami kasih tahu seberapa pasti hasilnya')}</h3>
             <p className="small" style={{ fontSize: 14, lineHeight: 1.5 }}>
-              {t('Every result comes with a bootstrap confidence score. If the margin is small, we report it.', 'Setiap hasil disertai tingkat keyakinan statistik. Jika selisih antarversi kecil, hal itu disampaikan secara terbuka.')}
+              {t('Every test is rerun 300 times on random samples. If the gap between versions is small, we flag the result as not conclusive.', 'Setiap tes diulang 300 kali dengan sampel acak. Kalau selisih antarversi kecil, hasilnya kami tandai belum meyakinkan.')}
             </p>
           </div>
           <div className="card">

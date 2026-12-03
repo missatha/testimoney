@@ -49,23 +49,23 @@ export default function CrowdExplorer() {
         )}
       </p>
 
-      <div className="card" style={{ marginTop: 24, gap: 14 }}>
-        <div className="filter-row">
-          <span className="label">{t('Region', 'Wilayah')}</span>
+      <div className="card filter-cols" style={{ marginTop: 24 }}>
+        <div className="fcol wide">
+          <span className="flabel">{t('Region', 'Wilayah')}</span>
           <div className="chips">
             {chip(!region, t('All', 'Semua'), () => setRegion(''))}
             {REGIONS.map((r) => chip(region === r.id, regionName(r), () => setRegion(r.id)))}
           </div>
         </div>
-        <div className="filter-row">
-          <span className="label">{t('Age', 'Usia')}</span>
+        <div className="fcol">
+          <span className="flabel">{t('Age', 'Usia')}</span>
           <div className="chips">
             {chip(!age, t('All', 'Semua'), () => setAge(''))}
             {AGE_BANDS.map((b) => chip(age === b.id, b.label, () => setAge(b.id)))}
           </div>
         </div>
-        <div className="filter-row">
-          <span className="label">{t('Income', 'Pendapatan')}</span>
+        <div className="fcol">
+          <span className="flabel">{t('Income', 'Pendapatan')}</span>
           <div className="chips">
             {chip(!tier, t('All', 'Semua'), () => setTier(''))}
             {TIERS.map((x) => chip(tier === x, tierLabel(x)[0].toUpperCase() + tierLabel(x).slice(1), () => setTier(x)))}
@@ -76,7 +76,7 @@ export default function CrowdExplorer() {
       <div className="crowd-stats">
         <div>
           <strong>{num(list.length)}</strong>
-          <span>{t('matching shoppers', 'warga cocok')}</span>
+          <span>{t('shoppers shown', 'warga ditampilkan')}</span>
         </div>
         <div>
           <strong>{list.length ? Math.round((female / list.length) * 100) : 0}%</strong>

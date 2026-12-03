@@ -15,7 +15,7 @@ const DOES_ID = [
   { t: 'Baca semua komentar', d: 'Ratusan komentar dan isi kepala warga dirangkum jadi pola: siapa yang skip, kenapa, dan di daerah mana.' },
   { t: 'Kritik yang spesifik', d: 'Bukan "kurang menarik", tapi "3 detik pertama videomu kelamaan, Gen Z udah scroll duluan".' },
   { t: 'Cek klaim berisiko', d: 'Menandai klaim seperti "menyembuhkan", "100% halal", atau "BPOM" yang perlu bukti, sebelum jadi masalah.' },
-  { t: 'Racik Versi C', d: 'Gabungin kekuatan semua versi jadi caption, harga, dan arahan visual baru. Satu klik buat tes ulang.' },
+  { t: 'Bikin Versi C', d: 'Gabungin kekuatan semua versi jadi caption, harga, dan arahan visual baru. Satu klik buat tes ulang.' },
 ];
 
 export default function CriticView() {
@@ -57,7 +57,7 @@ export default function CriticView() {
               </ol>
               <div className="versionc">
                 <span className="vtag" style={{ color: '#9D174D' }}>
-                  {t('VERSION C · BY CRITIC', 'VERSI C · RACIKAN AGEN KRITIK')}
+                  {t('VERSION C · BY CRITIC', 'VERSI C · BUATAN AGEN KRITIK')}
                 </span>
                 <p style={{ fontWeight: 600, lineHeight: 1.45 }}>
                   &ldquo;{t('3 spoons, a whole pot of rice gone. No preservatives, seriously spicy.', '3 sendok, nasi sebakul habis. Tanpa pengawet, pedasnya nampol.')}&rdquo;

@@ -159,7 +159,7 @@ export default function PersonaModal({ persona: p, assignment: a, result, versio
           </div>
         )}
 
-        <p className="small">{t('Synthetic shopper built from demographic data. Not a real person.', 'Warga sintetis, diracik dari data demografi. Bukan orang sungguhan.')}</p>
+        <p className="small">{t('Synthetic shopper built from demographic data. Not a real person.', 'Warga sintetis yang dibuat dari data demografi. Bukan orang sungguhan.')}</p>
         <button className="btn ghost sm" onClick={onClose}>
           {t('Close', 'Tutup')}
         </button>

@@ -163,15 +163,15 @@ export default function HowView() {
         <h2 className="lh2">{t('A simulation, with stated uncertainty.', 'Ini simulasi, bukan dukun.')}</h2>
         <div className="grid3" style={{ marginTop: 24 }}>
           <div className="card">
-            <h3 className="h2">{t('Confidence ranges', 'Ada rentang keyakinan')}</h3>
+            <h3 className="h2">{t('We tell you how sure the result is', 'Kami kasih tahu seberapa pasti hasilnya')}</h3>
             <p className="small" style={{ fontSize: 14, lineHeight: 1.5 }}>
-              {t('Every result is resampled 300 times. If the winner keeps changing, we say the gap is thin.', 'Tiap hasil diacak ulang 300 kali. Kalau pemenangnya sering berubah, kami bilang tipis.')}
+              {t('Every test is rerun 300 times on random samples. If the winner keeps changing, we flag the result as not conclusive.', 'Setiap tes diulang 300 kali dengan sampel acak. Kalau pemenangnya sering berganti, hasilnya kami tandai belum meyakinkan.')}
             </p>
           </div>
           <div className="card">
             <h3 className="h2">{t('Privacy by design', 'Privasi dari awal')}</h3>
             <p className="small" style={{ fontSize: 14, lineHeight: 1.5 }}>
-              {t('No personal data from real people. Every shopper is built from aggregate BPS data.', 'Nggak ada data pribadi orang sungguhan. Semua warga diracik dari data agregat BPS.')}
+              {t('No personal data from real people. Every shopper is built from aggregate BPS data.', 'Nggak ada data pribadi orang sungguhan. Semua warga dibuat dari data agregat BPS.')}
             </p>
           </div>
           <div className="card">
