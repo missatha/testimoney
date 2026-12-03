@@ -33,7 +33,25 @@ function parseDataUrl(url: string): { mime: string; data: string } {
   return { mime: m[1], data: m[2] };
 }
 
+/**
+ * Calls the model, retrying temporary failures (rate limits, "high demand", server errors) with backoff.
+ * Permanent errors (bad key, unknown model) are thrown right away.
+ */
 export async function callLlm(req: LlmRequest): Promise<string> {
+  const delays = [1200, 3000, 6000];
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await callOnce(req);
+    } catch (err) {
+      const msg = String(err instanceof Error ? err.message : err);
+      const temporary = / (429|500|502|503|504):/.test(msg) || /overloaded|high demand|UNAVAILABLE|RESOURCE_EXHAUSTED/i.test(msg);
+      if (!temporary || attempt >= delays.length) throw err;
+      await new Promise((r) => setTimeout(r, delays[attempt] + Math.random() * 500));
+    }
+  }
+}
+
+async function callOnce(req: LlmRequest): Promise<string> {
   const provider = activeProvider();
   const model = process.env.LLM_MODEL || (provider !== 'mock' ? DEFAULT_MODEL[provider] : '');
   const images = req.images ?? [];

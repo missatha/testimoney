@@ -19,7 +19,7 @@ import { regionName } from '@/lib/labels';
 import type { Assignment, Cluster, ClusterResult, ContentVersion, Critique, Persona, Stats, Summary, Target } from '@/lib/types';
 
 type Step = 'upload' | 'arena' | 'result' | 'map' | 'lab';
-const CONCURRENCY = 4;
+const CONCURRENCY = 3; // fewer parallel AI calls = fewer "high demand" errors
 
 const DEMO = {
   id: [
@@ -175,7 +175,7 @@ export default function UjiPage() {
       <SiteNav active="arena" />
       {aiError && provider !== 'mock' && (
         <div className="ai-warn" role="status">
-          {t('The AI call failed, so this run used offline mode. Details:', 'Panggilan AI gagal, jadi tes ini memakai mode offline. Detail:')} <code>{aiError}</code>
+          {t('Some shopper groups could not reach the AI and used offline mode instead. Details:', 'Sebagian kelompok warga gagal terhubung ke AI, jadi memakai mode offline. Detail:')} <code>{aiError}</code>
         </div>
       )}
       <div className="subbar">
