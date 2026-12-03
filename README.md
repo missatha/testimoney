@@ -4,15 +4,15 @@
 
 A prototype for *Innovation in AIction 2026*. Testimoney tests marketing materials against a synthetic consumer population built from Indonesian demographic data. Supported materials are product photos, captions, prices, flyers, packaging designs and short videos. The results are then turned into marketing decision recommendations.
 
-- Demo: https://missatha.github.io/testimoney/
+- Demo: https://testimoney.vercel.app/
 - Video: [YouTube](LINK_YOUTUBE)
 
 ## Team
 
-| Name | Role | Expertise |
-|---|---|---|
-| Mega Rosita, S.Tr.Kom. | Project Lead · Simulation model, system logic, and validation | IT security product testing, Common Criteria evaluation (ISO/IEC 15408), quality management (ISO/IEC 17025) |
-| Wanodya Estithama, S.Tr.Kom. ([@missatha](https://github.com/missatha)) | Application development, UI/UX, and creative design | Sectoral cyber risk management, cybersecurity governance |
+| Name | Role |
+|---|---|
+| Mega Rosita, S.Tr.Kom. | Project Lead · Simulation model, system logic, and validation |
+| Wanodya Estithama, S.Tr.Kom. ([@missatha](https://github.com/missatha)) | Application development, UI/UX, and creative design |
 
 ## 1. Background
 
@@ -141,21 +141,14 @@ cp .env.example .env.local   # LLM_PROVIDER: mock | anthropic | openai | gemini
 npm run dev                  # http://localhost:3000
 ```
 
-The `docs/` folder contains a prebuilt static version of the app (offline mode) for GitHub Pages. To publish it, open **Settings → Pages**, choose **Deploy from a branch**, then select `main` and `/docs`. To rebuild it after code changes:
-
-```bash
-NEXT_PUBLIC_BASE_PATH=/testimoney npm run build:docs
-```
-
-Alternatively, set the Pages source to **GitHub Actions** to build automatically with `.github/workflows/pages.yml`.
+The live demo is deployed on Vercel. To deploy your own copy, import the repository in Vercel and set `LLM_PROVIDER` and the matching API key under **Settings → Environment Variables**. Keep API keys out of the repository.
 
 ```
 app/          pages and API routes (simulate, summary, critic, ask)
 components/   Arena, results, Strategy Lab, Crowd, and map UI
 lib/          synthetic population, choice model, strategy, moments, claim detection, LLM integration
 data/         demographic data and map geometry
-scripts/      BPS data import and static build helpers
-docs/         prebuilt static site for GitHub Pages
+scripts/      BPS data import helpers
 ```
 
 ## 7. Validation and Testing Plan
