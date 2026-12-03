@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import HowStory from './HowStory';
+import WipeStory from './WipeStory';
 import SiteFooter from './SiteFooter';
 import SiteNav from './SiteNav';
 import { useT } from '@/lib/i18n';
@@ -127,9 +127,9 @@ export default function HowView() {
       <section className="lsec" style={{ paddingTop: 40 }}>
         <span className="eyebrow">How it works</span>
         <h1 className="lh2">{t("Follow Bu Rini's story, from confused to confident.", 'Ikutin cerita Bu Rini, dari bingung sampai yakin.')}</h1>
-        <p className="lsub">{t('Scroll slowly. The card on the right changes at every step.', 'Scroll pelan-pelan. Kartu di kanan ikut berubah tiap langkah.')}</p>
-        <HowStory />
+        <p className="lsub">{t('Keep scrolling. Each step slides over the last.', 'Terus scroll. Tiap langkah bakal menimpa langkah sebelumnya.')}</p>
       </section>
+      <WipeStory />
 
       <section className="lsec alt">
         <span className="eyebrow">{t('Behind the scenes', 'Di balik layar')}</span>

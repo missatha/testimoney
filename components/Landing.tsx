@@ -8,7 +8,7 @@ import type { Persona } from '@/lib/types';
 import { num, useT } from '@/lib/i18n';
 import { flavorOf, occLabel, regionName, tierLabel } from '@/lib/labels';
 import { Portrait } from './Faces';
-import HowStory from './HowStory';
+import WipeStory from './WipeStory';
 import IndonesiaMap from './IndonesiaMap';
 import Loader from './Loader';
 import { CountUp, useReveal } from './Motion';
@@ -383,12 +383,12 @@ export default function Landing() {
       </section>
 
       {/* CARA KERJA */}
-      <section id="cara" className="lsec band-white">
+      <section id="cara" className="lsec band-white" style={{ paddingBottom: 40 }}>
         <span className="eyebrow">{t('How it works', 'Cara main')}</span>
         <h2 className="lh2">{t('Follow Bu Rini. Done before your coffee gets cold.', 'Ikutin cerita Bu Rini. Kelar sebelum kopimu dingin.')}</h2>
-        <p className="lsub">{t('Scroll slowly. The card on the right changes with you.', 'Scroll pelan-pelan, kartu di kanan ikut berubah.')}</p>
-        <HowStory />
+        <p className="lsub">{t('Keep scrolling. Each step slides over the last.', 'Terus scroll. Tiap langkah bakal menimpa langkah sebelumnya.')}</p>
       </section>
+      <WipeStory />
 
       {/* CRITIC */}
       <section className="lsec band-sand">

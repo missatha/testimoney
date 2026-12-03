@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useT } from '@/lib/i18n';
 
 /** Cerita 5 langkah Bu Rini (seller fiktif). Kartu kanan menempel dan berganti saat di-scroll. */
-const STEPS_EN = [
+export const STEPS_EN = [
   {
     tag: 'Upload',
     title: "Bu Rini can't pick a caption",
@@ -36,7 +36,7 @@ const STEPS_EN = [
     stamp: 'Passed · ready to post',
   },
 ];
-const STEPS_ID = [
+export const STEPS_ID = [
   {
     tag: 'Upload',
     title: 'Bu Rini bingung pilih caption',
@@ -119,7 +119,7 @@ export default function HowStory() {
   );
 }
 
-function StoryCard({ i }: { i: number }) {
+export function StoryCard({ i }: { i: number }) {
   const { t } = useT();
   if (i === 0)
     return (

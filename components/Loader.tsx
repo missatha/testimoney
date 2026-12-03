@@ -24,16 +24,26 @@ const LINES_ID = [
 
 /** Warna warga = palet Testimoney (navy, amber, biru muda, abu batu, arang). */
 const PALETTE = ['#1E3A8A', '#F59E0B', '#93A5D9', '#A8A29E', '#1C1917', '#B45309'];
-const COLS = 16;
-const ROWS = 5;
-const N = COLS * ROWS;
-const CENTER = { x: 340, y: 115 };
-
-function pos(i: number) {
-  const c = i % COLS;
-  const r = Math.floor(i / COLS);
-  return { x: 60 + c * 37, y: 28 + r * 42 };
-}
+const C = 180; // center of the 360×360 canvas
+const R_COIN = 150;
+/** People arranged in concentric rings that together form a coin-shaped disc. */
+const RINGS: [number, number][] = [
+  [0, 1],
+  [34, 7],
+  [66, 13],
+  [98, 19],
+  [128, 25],
+];
+const POS = RINGS.flatMap(([r, n], ri) =>
+  Array.from({ length: n }, (_, k) => {
+    const a = (k / n) * Math.PI * 2 + ri * 0.35;
+    return { x: C + r * Math.cos(a), y: C + r * Math.sin(a) };
+  }),
+);
+const N = POS.length;
+const pos = (i: number) => POS[i];
+const CENTER = { x: C, y: C };
+const RING_LEN = 2 * Math.PI * (R_COIN + 12);
 
 export default function Loader({ onDone }: { onDone: () => void }) {
   const { t, lang } = useT();
@@ -80,7 +90,21 @@ export default function Loader({ onDone }: { onDone: () => void }) {
 
   return (
     <div className={`loader ${phase === 'out' ? 'out' : ''}`} role="status" aria-live="polite">
-      <svg viewBox="0 0 680 230" className="loader-svg" aria-hidden="true">
+      <svg viewBox="0 0 360 360" className="loader-svg" aria-hidden="true">
+        <circle cx={C} cy={C} r={R_COIN + 12} fill="none" stroke="#E7E0D6" strokeWidth={4} />
+        <circle
+          cx={C}
+          cy={C}
+          r={R_COIN + 12}
+          fill="none"
+          stroke="#F59E0B"
+          strokeWidth={4}
+          strokeLinecap="round"
+          strokeDasharray={RING_LEN}
+          strokeDashoffset={RING_LEN * (1 - pct / 100)}
+          transform={`rotate(-90 ${C} ${C})`}
+          style={{ transition: 'stroke-dashoffset 0.12s linear', opacity: phase === 'count' ? 1 : 0 }}
+        />
         {Array.from({ length: N }, (_, i) => {
           const { x, y } = pos(i);
           const isCoin = coinRank[i] < coins;
@@ -90,19 +114,19 @@ export default function Loader({ onDone }: { onDone: () => void }) {
             <g
               key={i}
               style={{
-                transformOrigin: `${x}px ${y + 8}px`,
-                transform: merged ? `translate(${CENTER.x - x}px, ${CENTER.y - (y + 8)}px) scale(0.3)` : 'none',
+                transformOrigin: `${x}px ${y}px`,
+                transform: merged ? `translate(${CENTER.x - x}px, ${CENTER.y - y}px) scale(0.3)` : 'none',
                 opacity: merged ? 0 : 1,
                 transition: 'transform 0.55s cubic-bezier(.5,0,.2,1), opacity 0.45s ease',
               }}
             >
               <g style={{ opacity: isCoin ? 0 : 1, transition: 'opacity 0.25s ease' }}>
-                <circle cx={x} cy={y} r={7} fill={color} />
-                <rect x={x - 10} y={y + 9} width={20} height={13} rx={7} fill={color} />
+                <circle cx={x} cy={y - 4} r={5.5} fill={color} />
+                <rect x={x - 8} y={y + 3} width={16} height={10} rx={5} fill={color} />
               </g>
               <g style={{ opacity: isCoin ? 1 : 0, transition: 'opacity 0.25s ease' }}>
-                <circle cx={x} cy={y + 8} r={12} fill="#F59E0B" stroke="#92400E" strokeWidth={1.5} />
-                <text x={x} y={y + 12} textAnchor="middle" fontSize={10} fontWeight={800} fill="#78350F">
+                <circle cx={x} cy={y + 2} r={12} fill="#F59E0B" stroke="#92400E" strokeWidth={1.5} />
+                <text x={x} y={y + 6} textAnchor="middle" fontSize={10} fontWeight={800} fill="#78350F">
                   Rp
                 </text>
               </g>
@@ -117,9 +141,11 @@ export default function Loader({ onDone }: { onDone: () => void }) {
             transition: 'transform 0.5s cubic-bezier(.3,1.6,.5,1), opacity 0.35s ease',
           }}
         >
-          <circle cx={CENTER.x} cy={CENTER.y} r={78} fill="#F59E0B" />
-          <circle cx={CENTER.x} cy={CENTER.y} r={64} fill="none" stroke="#92400E" strokeWidth={3} />
-          <text x={CENTER.x} y={CENTER.y + 17} textAnchor="middle" fontSize={48} fontWeight={800} fill="#78350F">
+          <circle cx={CENTER.x} cy={CENTER.y} r={R_COIN + 10} fill="#B45309" />
+          <circle cx={CENTER.x} cy={CENTER.y} r={R_COIN} fill="#F59E0B" />
+          <circle cx={CENTER.x} cy={CENTER.y} r={R_COIN - 18} fill="none" stroke="#92400E" strokeWidth={4} strokeDasharray="2 7" />
+          <path d={`M ${C - 95} ${C - 70} A 120 120 0 0 1 ${C + 40} ${C - 118}`} stroke="#FDE68A" strokeWidth={10} strokeLinecap="round" fill="none" opacity={0.7} />
+          <text x={CENTER.x} y={CENTER.y + 34} textAnchor="middle" fontSize={96} fontWeight={800} fill="#78350F">
             Rp
           </text>
         </g>
