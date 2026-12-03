@@ -25,7 +25,6 @@ const LINES_ID = [
 /** Warna warga = palet Testimoney (navy, amber, biru muda, abu batu, arang). */
 const PALETTE = ['#1E3A8A', '#F59E0B', '#93A5D9', '#A8A29E', '#1C1917', '#B45309'];
 const C = 180; // center of the 360×360 canvas
-const R_COIN = 150;
 /** People arranged in concentric rings that together form a coin-shaped disc. */
 const RINGS: [number, number][] = [
   [0, 1],
@@ -43,14 +42,13 @@ const POS = RINGS.flatMap(([r, n], ri) =>
 const N = POS.length;
 const pos = (i: number) => POS[i];
 const CENTER = { x: C, y: C };
-const RING_LEN = 2 * Math.PI * (R_COIN + 12);
 
 export default function Loader({ onDone }: { onDone: () => void }) {
   const { t, lang } = useT();
   const LINES = lang === 'id' ? LINES_ID : LINES_EN;
   const FINAL = t('Less guessing, more cashing.', 'Testimoni dulu, cuan kemudian.');
   const [pct, setPct] = useState(0);
-  const [phase, setPhase] = useState<'count' | 'merge' | 'coin' | 'out'>('count');
+  const [phase, setPhase] = useState<'count' | 'merge' | 'coin' | 'roll' | 'out'>('count');
   const order = useMemo(() => {
     const idx = Array.from({ length: N }, (_, i) => i);
     for (let i = N - 1; i > 0; i--) {
@@ -78,9 +76,10 @@ export default function Loader({ onDone }: { onDone: () => void }) {
     if (!full) return;
     const timers = [
       setTimeout(() => setPhase('merge'), 250),
-      setTimeout(() => setPhase('coin'), 750),
-      setTimeout(() => setPhase('out'), 2200),
-      setTimeout(() => doneRef.current(), 2650),
+      setTimeout(() => setPhase('coin'), 800),
+      setTimeout(() => setPhase('roll'), 2000),
+      setTimeout(() => setPhase('out'), 2700),
+      setTimeout(() => doneRef.current(), 3100),
     ];
     return () => timers.forEach(clearTimeout);
   }, [full]);
@@ -91,20 +90,6 @@ export default function Loader({ onDone }: { onDone: () => void }) {
   return (
     <div className={`loader ${phase === 'out' ? 'out' : ''}`} role="status" aria-live="polite">
       <svg viewBox="0 0 360 360" className="loader-svg" aria-hidden="true">
-        <circle cx={C} cy={C} r={R_COIN + 12} fill="none" stroke="#E7E0D6" strokeWidth={4} />
-        <circle
-          cx={C}
-          cy={C}
-          r={R_COIN + 12}
-          fill="none"
-          stroke="#F59E0B"
-          strokeWidth={4}
-          strokeLinecap="round"
-          strokeDasharray={RING_LEN}
-          strokeDashoffset={RING_LEN * (1 - pct / 100)}
-          transform={`rotate(-90 ${C} ${C})`}
-          style={{ transition: 'stroke-dashoffset 0.12s linear', opacity: phase === 'count' ? 1 : 0 }}
-        />
         {Array.from({ length: N }, (_, i) => {
           const { x, y } = pos(i);
           const isCoin = coinRank[i] < coins;
@@ -133,25 +118,14 @@ export default function Loader({ onDone }: { onDone: () => void }) {
             </g>
           );
         })}
-        <g
-          style={{
-            transformOrigin: `${CENTER.x}px ${CENTER.y}px`,
-            transform: phase === 'coin' || phase === 'out' ? 'scale(1)' : 'scale(0.4)',
-            opacity: phase === 'coin' || phase === 'out' ? 1 : 0,
-            transition: 'transform 0.5s cubic-bezier(.3,1.6,.5,1), opacity 0.35s ease',
-          }}
-        >
-          <circle cx={CENTER.x} cy={CENTER.y} r={R_COIN + 10} fill="#B45309" />
-          <circle cx={CENTER.x} cy={CENTER.y} r={R_COIN} fill="#F59E0B" />
-          <circle cx={CENTER.x} cy={CENTER.y} r={R_COIN - 18} fill="none" stroke="#92400E" strokeWidth={4} strokeDasharray="2 7" />
-          <path d={`M ${C - 95} ${C - 70} A 120 120 0 0 1 ${C + 40} ${C - 118}`} stroke="#FDE68A" strokeWidth={10} strokeLinecap="round" fill="none" opacity={0.7} />
-          <text x={CENTER.x} y={CENTER.y + 34} textAnchor="middle" fontSize={96} fontWeight={800} fill="#78350F">
-            Rp
-          </text>
-        </g>
       </svg>
-      <div className="loader-pct">{phase === 'count' ? `${pct}%` : t('Ready!', 'Siap!')}</div>
-      <p className="loader-line">{line}</p>
+      {(phase === 'coin' || phase === 'roll' || phase === 'out') && (
+        <div className={`ld-coin ${phase === 'coin' ? 'flip' : 'roll'}`} aria-hidden="true">
+          <div className="ld-coin-face">Rp</div>
+        </div>
+      )}
+      <div className="loader-pct" style={{ opacity: phase === 'roll' || phase === 'out' ? 0 : 1 }}>{phase === 'count' ? `${pct}%` : t('Ready!', 'Siap!')}</div>
+      <p className="loader-line" style={{ opacity: phase === 'roll' || phase === 'out' ? 0 : 1 }}>{line}</p>
       <button className="loader-skip" onClick={onDone}>
         {t('Skip', 'Lewati')}
       </button>

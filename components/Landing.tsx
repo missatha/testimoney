@@ -48,7 +48,6 @@ const VOICES = [
   { en: 'Shipping to Papua takes long, so it has to last.', id: 'Kirim ke Papua lama, jadi harus awet.', who: 'Yohanes, 38 · Jayapura' },
 ];
 
-const STRIP = ['BPS 2026', 'Susenas', 'APJII 2025', 'Multinomial Logit', 'Bootstrap 300×', 'Bass Diffusion', 'Claude · GPT · Gemini Vision', 'BPOM 31/2018', '34 provinsi', '1.000 warga sintetis'];
 
 const HERO_BUBBLES = [
   { en: 'That photo makes me hungry. Checking out.', id: 'Fotonya bikin ngiler, checkout ah.', who: 'Putri, 19 · Bandung', side: 'left' },
@@ -160,16 +159,6 @@ export default function Landing() {
           ))}
         </div>
       </header>
-
-      <div className="strip" aria-label={t('Data and methods', 'Data dan metode')}>
-        <div className="strip-track">
-          {[...STRIP, ...STRIP].map((x, i) => (
-            <span key={i} aria-hidden={i >= STRIP.length}>
-              {x}
-            </span>
-          ))}
-        </div>
-      </div>
 
       <div className="stats4">
         {[

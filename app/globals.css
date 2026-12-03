@@ -524,3 +524,16 @@ html { scroll-behavior: smooth; }
   .wnav button { padding: 8px 9px; font-size: 12px; }
 }
 @media (max-width: 520px) { .wnav button span { display: none; } }
+
+/* Loader: final coin flips, then rolls off */
+.loader { overflow: hidden; }
+.loader-pct, .loader-line { transition: opacity 0.3s ease; }
+.ld-coin { position: absolute; left: 50%; top: calc(50% - 70px); width: 120px; height: 120px; margin-left: -60px; margin-top: -60px; perspective: 600px; }
+.ld-coin-face { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 42px; font-weight: 800; color: #78350F; background: radial-gradient(circle at 35% 30%, #FDE68A 0 18%, #F59E0B 45%, #D97706 100%); box-shadow: inset 0 0 0 6px #B45309, inset 0 0 0 10px #F59E0B, inset 0 0 0 12px rgba(146, 64, 14, 0.5), 0 14px 30px -10px rgba(120, 53, 15, 0.5); }
+.ld-coin.flip .ld-coin-face { animation: coinFlip 1.15s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+.ld-coin.roll { animation: coinRoll 0.9s cubic-bezier(0.5, 0, 0.75, 0.5) forwards; }
+.ld-coin.roll .ld-coin-face { animation: coinSpin 0.9s linear forwards; }
+@keyframes coinFlip { 0% { transform: scale(0.25) rotateY(0); opacity: 0; } 25% { transform: scale(1.05) rotateY(180deg); opacity: 1; } 100% { transform: scale(1) rotateY(1080deg); opacity: 1; } }
+@keyframes coinRoll { 0% { transform: translate(0, 0); } 15% { transform: translate(-10px, 0); } 100% { transform: translate(75vw, 0); } }
+@keyframes coinSpin { to { transform: rotate(720deg); } }
+@media (prefers-reduced-motion: reduce) { .ld-coin.flip .ld-coin-face, .ld-coin.roll, .ld-coin.roll .ld-coin-face { animation: none; } }
