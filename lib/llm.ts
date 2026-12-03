@@ -9,7 +9,7 @@ export type Provider = 'mock' | 'anthropic' | 'openai' | 'gemini';
 const DEFAULT_MODEL: Record<Exclude<Provider, 'mock'>, string> = {
   anthropic: 'claude-haiku-5-5',
   openai: 'gpt-4o-mini',
-  gemini: 'gemini-2.5-flash',
+  gemini: 'gemini-3.5-flash-lite',
 };
 
 export function activeProvider(): Provider {
@@ -115,7 +115,12 @@ export async function callLlm(req: LlmRequest): Promise<string> {
           },
         ],
         // Flash models "think" by default and those tokens count toward maxOutputTokens; turn thinking off so the JSON is not cut off.
-        generationConfig: { responseMimeType: 'application/json', maxOutputTokens: Math.max(maxTokens, 4096), thinkingConfig: { thinkingBudget: 0 } },
+        generationConfig: {
+          responseMimeType: 'application/json',
+          maxOutputTokens: Math.max(maxTokens, 4096),
+          // Only 2.5 models take a thinking budget; newer models use their own defaults.
+          ...(model.includes('2.5') ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
+        },
       }),
     });
     if (!res.ok) throw new Error(`Gemini ${res.status}: ${await res.text()}`);
