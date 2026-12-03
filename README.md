@@ -145,7 +145,7 @@ Supporting modules: **Arena** (multimodal testing of 2–3 variants with each sh
 | Web app | Next.js 14, TypeScript |
 | Language models | Claude, OpenAI, or Gemini through a swappable provider interface |
 | Media processing | pdf.js (bundled locally) and in-browser video frame extraction |
-| Map | 34 provinces, BAKOSURTANAL 1:250,000 and Dukcapil 2019 |
+| Map | 38 provinces (2023 boundaries, including the new Papua provinces) |
 | Offline mode | The full flow runs without an internet connection or API keys |
 
 ```bash
@@ -177,7 +177,6 @@ design/       UI mockups (design canvas export)
 - Simulation results are decision-support indicators, not sales forecasts.
 - Regions with small sample sizes (Maluku, Papua) have higher uncertainty.
 - Channel mapping per age group and cost per 1,000 impressions are initial assumptions that users can adjust.
-- The map geometry does not yet separate the four Papua provinces created in 2022.
 
 ## 9. Ethics and Privacy
 
@@ -193,7 +192,8 @@ Every consumer is a synthetic persona built from aggregate data. The system does
 - Badan Pusat Statistik. (2025). *Statistik E-Commerce 2024* [E-Commerce Statistics 2024] (Catalog No. 8101004). https://www.bps.go.id/id/publication/2025/11/28/647323224ecc656c2933571b/
 - Kementerian Komunikasi dan Digital. (2026, May 22). *Siaran Pers: Kemkomdigi Tegas Dukung Pelindungan UMKM Lokal dari Kebijakan Sepihak Platform Digital* [Press release on protecting local MSMEs from unilateral digital platform policies]. https://infopublik.id/kategori/siaran-pers/971434/
 - Kementerian Usaha Mikro, Kecil, dan Menengah. (2025, November). Official statement by the Deputy for Small Enterprises on 25 million MSMEs in the e-commerce ecosystem.
-- Badan Koordinasi Survei dan Pemetaan Nasional & Direktorat Jenderal Dukcapil. (2019). *Batas wilayah provinsi Indonesia* [Indonesian provincial boundaries] (scale 1:250,000).
+- Anas, A. (2023). *Batas administrasi Indonesia: 38 provinsi* [Indonesian administrative boundaries, 38 provinces] [Dataset]. https://github.com/Alf-Anas/batas-administrasi-indonesia
+- Badan Pusat Statistik. (2025). *Survei Penduduk Antar Sensus (SUPAS) 2025*. https://www.bps.go.id/
 
 **Methodology**
 

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import mapData from '@/data/indonesia-map.json';
 
 /**
- * Peta Indonesia 34 provinsi (BAKOSURTANAL & Dukcapil), garis pantai detail dan pulau kecil ikut tampil.
+ * Peta Indonesia 38 provinsi (pembaruan 2023, termasuk pemekaran Papua), garis pantai detail dan pulau kecil ikut tampil.
  * Warna diatur per wilayah (`fills`), dengan opsi warna per provinsi (`provinceFills`).
  */
 interface ProvinceShape {
@@ -17,7 +17,7 @@ interface ProvinceShape {
 
 const PROVINCES = mapData.provinces as ProvinceShape[];
 
-/** Posisi label tiap wilayah di viewBox 1000 × 367. */
+/** Posisi label tiap wilayah di viewBox 1000 × 371. */
 const LABEL_AT: Record<string, [number, number]> = {
   sumatra: [40, 262],
   jawa: [200, 358],

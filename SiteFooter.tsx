@@ -18,8 +18,8 @@ export default function SiteFooter() {
       </div>
       <p className="small">
         {t(
-          'Prototype for Innovation in AIction 2026. Synthetic shoppers, not real people. Population data: BPS. Map: BAKOSURTANAL & Dukcapil.',
-          'Prototipe untuk Innovation in AIction 2026. Warga sintetis, bukan orang sungguhan. Data penduduk: BPS. Peta: BAKOSURTANAL & Dukcapil.'
+          'Prototype for Innovation in AIction 2026. Synthetic shoppers, not real people. Population data: BPS. Map: 38 provinces (2023 boundaries).',
+          'Prototipe untuk Innovation in AIction 2026. Warga sintetis, bukan orang sungguhan. Data penduduk: BPS. Peta: 38 provinsi (batas 2023).'
         )}
       </p>
     </footer>

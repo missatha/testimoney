@@ -1,8 +1,9 @@
 {
   "meta": {
     "status": "PERKIRAAN SEMENTARA",
-    "note": "Angka di file ini adalah perkiraan untuk prototipe. Ganti dengan tabel BPS 2026 lewat `npm run import:bps` (lihat README).",
+    "note": "Jumlah penduduk per provinsi diskalakan ke total SUPAS 2025 (284,67 juta jiwa); proporsi antarprovinsi masih perkiraan. Ganti dengan tabel BPS per provinsi lewat `npm run import:bps` (lihat README).",
     "sources": [
+      "BPS: Survei Penduduk Antar Sensus (SUPAS) 2025, total penduduk 284,67 juta jiwa",
       "BPS: Jumlah Penduduk Menurut Kelompok Umur dan Jenis Kelamin, 2026",
       "BPS: Jumlah Penduduk Menurut Provinsi, 2026",
       "BPS Susenas: Rata-rata Pengeluaran per Kapita Sebulan Menurut Provinsi, 2025",
@@ -56,7 +57,7 @@
       "provinces": [
         {
           "name": "Aceh",
-          "population": 5.5,
+          "population": 5.59,
           "cities": [
             "Banda Aceh",
             "Lhokseumawe"
@@ -64,7 +65,7 @@
         },
         {
           "name": "Sumatera Utara",
-          "population": 15.6,
+          "population": 15.84,
           "cities": [
             "Medan",
             "Pematangsiantar"
@@ -72,7 +73,7 @@
         },
         {
           "name": "Sumatera Barat",
-          "population": 5.8,
+          "population": 5.89,
           "cities": [
             "Padang",
             "Bukittinggi"
@@ -80,7 +81,7 @@
         },
         {
           "name": "Riau",
-          "population": 6.7,
+          "population": 6.8,
           "cities": [
             "Pekanbaru",
             "Dumai"
@@ -88,14 +89,14 @@
         },
         {
           "name": "Jambi",
-          "population": 3.7,
+          "population": 3.76,
           "cities": [
             "Jambi"
           ]
         },
         {
           "name": "Sumatera Selatan",
-          "population": 8.8,
+          "population": 8.94,
           "cities": [
             "Palembang",
             "Prabumulih"
@@ -103,14 +104,14 @@
         },
         {
           "name": "Bengkulu",
-          "population": 2.1,
+          "population": 2.13,
           "cities": [
             "Bengkulu"
           ]
         },
         {
           "name": "Lampung",
-          "population": 9.3,
+          "population": 9.44,
           "cities": [
             "Bandar Lampung",
             "Metro"
@@ -118,14 +119,14 @@
         },
         {
           "name": "Kepulauan Bangka Belitung",
-          "population": 1.5,
+          "population": 1.52,
           "cities": [
             "Pangkalpinang"
           ]
         },
         {
           "name": "Kepulauan Riau",
-          "population": 2.2,
+          "population": 2.23,
           "cities": [
             "Batam",
             "Tanjungpinang"
@@ -142,14 +143,14 @@
       "provinces": [
         {
           "name": "DKI Jakarta",
-          "population": 10.7,
+          "population": 10.87,
           "cities": [
             "Jakarta"
           ]
         },
         {
           "name": "Jawa Barat",
-          "population": 50.3,
+          "population": 51.08,
           "cities": [
             "Bandung",
             "Bekasi",
@@ -159,7 +160,7 @@
         },
         {
           "name": "Jawa Tengah",
-          "population": 37.9,
+          "population": 38.49,
           "cities": [
             "Semarang",
             "Solo",
@@ -168,7 +169,7 @@
         },
         {
           "name": "DI Yogyakarta",
-          "population": 3.7,
+          "population": 3.76,
           "cities": [
             "Yogyakarta",
             "Sleman"
@@ -176,7 +177,7 @@
         },
         {
           "name": "Jawa Timur",
-          "population": 41.6,
+          "population": 42.25,
           "cities": [
             "Surabaya",
             "Malang",
@@ -185,7 +186,7 @@
         },
         {
           "name": "Banten",
-          "population": 12.4,
+          "population": 12.59,
           "cities": [
             "Tangerang",
             "Serang"
@@ -202,7 +203,7 @@
       "provinces": [
         {
           "name": "Bali",
-          "population": 4.4,
+          "population": 4.47,
           "cities": [
             "Denpasar",
             "Gianyar"
@@ -210,7 +211,7 @@
         },
         {
           "name": "Nusa Tenggara Barat",
-          "population": 5.6,
+          "population": 5.69,
           "cities": [
             "Mataram",
             "Bima"
@@ -218,7 +219,7 @@
         },
         {
           "name": "Nusa Tenggara Timur",
-          "population": 5.6,
+          "population": 5.69,
           "cities": [
             "Kupang",
             "Maumere"
@@ -235,7 +236,7 @@
       "provinces": [
         {
           "name": "Kalimantan Barat",
-          "population": 5.6,
+          "population": 5.69,
           "cities": [
             "Pontianak",
             "Singkawang"
@@ -243,14 +244,14 @@
         },
         {
           "name": "Kalimantan Tengah",
-          "population": 2.8,
+          "population": 2.84,
           "cities": [
             "Palangka Raya"
           ]
         },
         {
           "name": "Kalimantan Selatan",
-          "population": 4.2,
+          "population": 4.27,
           "cities": [
             "Banjarmasin",
             "Banjarbaru"
@@ -258,7 +259,7 @@
         },
         {
           "name": "Kalimantan Timur",
-          "population": 4.0,
+          "population": 4.06,
           "cities": [
             "Samarinda",
             "Balikpapan"
@@ -266,7 +267,7 @@
         },
         {
           "name": "Kalimantan Utara",
-          "population": 0.7,
+          "population": 0.71,
           "cities": [
             "Tarakan"
           ]
@@ -282,7 +283,7 @@
       "provinces": [
         {
           "name": "Sulawesi Utara",
-          "population": 2.7,
+          "population": 2.74,
           "cities": [
             "Manado",
             "Bitung"
@@ -290,28 +291,28 @@
         },
         {
           "name": "Gorontalo",
-          "population": 1.2,
+          "population": 1.22,
           "cities": [
             "Gorontalo"
           ]
         },
         {
           "name": "Sulawesi Tengah",
-          "population": 3.1,
+          "population": 3.15,
           "cities": [
             "Palu"
           ]
         },
         {
           "name": "Sulawesi Barat",
-          "population": 1.5,
+          "population": 1.52,
           "cities": [
             "Mamuju"
           ]
         },
         {
           "name": "Sulawesi Selatan",
-          "population": 9.4,
+          "population": 9.55,
           "cities": [
             "Makassar",
             "Parepare"
@@ -319,7 +320,7 @@
         },
         {
           "name": "Sulawesi Tenggara",
-          "population": 2.8,
+          "population": 2.84,
           "cities": [
             "Kendari"
           ]
@@ -335,7 +336,7 @@
       "provinces": [
         {
           "name": "Maluku",
-          "population": 1.9,
+          "population": 1.93,
           "cities": [
             "Ambon",
             "Tual"
@@ -343,7 +344,7 @@
         },
         {
           "name": "Maluku Utara",
-          "population": 1.4,
+          "population": 1.42,
           "cities": [
             "Ternate",
             "Sofifi"
@@ -360,35 +361,35 @@
       "provinces": [
         {
           "name": "Papua",
-          "population": 1.1,
+          "population": 1.12,
           "cities": [
             "Jayapura"
           ]
         },
         {
           "name": "Papua Barat",
-          "population": 0.6,
+          "population": 0.61,
           "cities": [
             "Manokwari"
           ]
         },
         {
           "name": "Papua Barat Daya",
-          "population": 0.6,
+          "population": 0.61,
           "cities": [
             "Sorong"
           ]
         },
         {
           "name": "Papua Selatan",
-          "population": 0.5,
+          "population": 0.51,
           "cities": [
             "Merauke"
           ]
         },
         {
           "name": "Papua Tengah",
-          "population": 1.4,
+          "population": 1.42,
           "cities": [
             "Nabire",
             "Timika"
@@ -396,7 +397,7 @@
         },
         {
           "name": "Papua Pegunungan",
-          "population": 1.4,
+          "population": 1.42,
           "cities": [
             "Wamena"
           ]
