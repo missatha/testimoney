@@ -32,7 +32,7 @@ const ROOTS = [
 ];
 
 const WHY = [
-  { k: ['Feedback from', 'Pendapat dari'], old: ['Friends and family (biased)', 'Teman dan keluarga (bias)'], neu: ['1,000 shoppers across 34 provinces', '1.000 calon pembeli dari 34 provinsi'] },
+  { k: ['Feedback from', 'Pendapat dari'], old: ['Friends and family (biased)', 'Teman dan keluarga (bias)'], neu: ['1,000 shoppers across 38 provinces', '1.000 calon pembeli dari 38 provinsi'] },
   { k: ['You find out', 'Tahu hasilnya'], old: ['After posting and producing', 'Setelah posting dan produksi'], neu: ['Before anything goes out', 'Sebelum apa pun keluar'] },
   { k: ['Time', 'Waktu'], old: ['Weeks', 'Berminggu-minggu'], neu: ['Minutes', 'Beberapa menit'] },
   { k: ['Cost of a miss', 'Kalau meleset'], old: ['Capital, stock, and the moment', 'Modal, stok, dan momen hilang'], neu: ['Edit and retest', 'Tinggal revisi dan tes ulang'] },
@@ -116,10 +116,6 @@ export default function Landing() {
       {/* HERO */}
       <header className="hero">
         <div className="hero-copy">
-          <span className="live">
-            <i />
-            {t('Simulation running · 1,000 shoppers online', 'Simulasi berjalan · 1.000 warga online')}
-          </span>
           <span className="eyebrow">{t('For sellers tired of guessing', 'Buat seller yang capek nebak')}</span>
           <h1 className="hero-title">
             {t('Less guessing,', 'Biar nggak zonk,')}
@@ -163,7 +159,7 @@ export default function Landing() {
       <div className="stats4">
         {[
           { n: 1000, k: t('synthetic shoppers', 'warga sintetis') },
-          { n: 34, k: t('provinces', 'provinsi') },
+          { n: 38, k: t('provinces', 'provinsi') },
           { n: 12, k: t('market simulators', 'simulator pasar') },
           { n: 300, k: t('bootstrap resamples per test', 'resampling bootstrap per tes') },
         ].map((x) => (

@@ -33,7 +33,7 @@ const LAYERS_ID: Layer[] = [
     name: 'Indonesian Consumer Digital Twin',
     desc: 'Populasi sintetis yang mewakili konsumen Indonesia.',
     parts: [
-      { t: '7 wilayah, 34 provinsi, umur, gender, daya beli', s: 'live' },
+      { t: '7 wilayah, 38 provinsi, umur, gender, daya beli', s: 'live' },
       { t: 'Kabupaten/kota, kota vs desa', s: 'next' },
       { t: 'Preferensi kategori produk', s: 'roadmap' },
     ],
@@ -87,7 +87,7 @@ const LAYERS_EN: Layer[] = [
     name: 'Indonesian Consumer Digital Twin',
     desc: 'A synthetic population that represents Indonesian consumers.',
     parts: [
-      { t: '7 regions, 34 provinces, age, gender, purchasing power', s: 'live' },
+      { t: '7 regions, 38 provinces, age, gender, purchasing power', s: 'live' },
       { t: 'Regency/city, urban vs rural', s: 'next' },
       { t: 'Product category preferences', s: 'roadmap' },
     ],
