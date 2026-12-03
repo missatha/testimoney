@@ -6,50 +6,191 @@
       "BPS: Jumlah Penduduk Menurut Kelompok Umur dan Jenis Kelamin, 2026",
       "BPS: Jumlah Penduduk Menurut Provinsi, 2026",
       "BPS Susenas: Rata-rata Pengeluaran per Kapita Sebulan Menurut Provinsi, 2025",
-      "BPS/APJII: Penggunaan internet dan belanja online per provinsi"
+      "BPS/APJII: Penggunaan internet dan belanja online per provinsi",
+      "APJII: Survei Penetrasi Internet 2025 (Jawa 84,69%, Sumatra 77,12%; wilayah lain masih perkiraan)"
     ],
     "nationalSpendingPerCapita": 1550000,
     "maleShare": 0.504
   },
   "ageBands": [
-    { "id": "18-24", "label": "18–24", "min": 18, "max": 24, "share": 0.2, "onlineFactor": 1.3 },
-    { "id": "25-34", "label": "25–34", "min": 25, "max": 34, "share": 0.24, "onlineFactor": 1.4 },
-    { "id": "35-44", "label": "35–44", "min": 35, "max": 44, "share": 0.22, "onlineFactor": 1.0 },
-    { "id": "45+", "label": "45+", "min": 45, "max": 64, "share": 0.34, "onlineFactor": 0.55 }
+    {
+      "id": "18-24",
+      "label": "18–24",
+      "min": 18,
+      "max": 24,
+      "share": 0.2,
+      "onlineFactor": 1.3
+    },
+    {
+      "id": "25-34",
+      "label": "25–34",
+      "min": 25,
+      "max": 34,
+      "share": 0.24,
+      "onlineFactor": 1.4
+    },
+    {
+      "id": "35-44",
+      "label": "35–44",
+      "min": 35,
+      "max": 44,
+      "share": 0.22,
+      "onlineFactor": 1.0
+    },
+    {
+      "id": "45+",
+      "label": "45+",
+      "min": 45,
+      "max": 64,
+      "share": 0.34,
+      "onlineFactor": 0.55
+    }
   ],
   "regions": [
     {
       "id": "sumatra",
       "name": "Sumatra",
       "spendingPerCapita": 1450000,
-      "internetRate": 0.7,
+      "internetRate": 0.7712,
       "flavor": "suka rasa pedas dan bersantan, sensitif harga, bahasa campur Melayu/Batak/Minang",
       "provinces": [
-        { "name": "Aceh", "population": 5.5, "cities": ["Banda Aceh", "Lhokseumawe"] },
-        { "name": "Sumatera Utara", "population": 15.6, "cities": ["Medan", "Pematangsiantar"] },
-        { "name": "Sumatera Barat", "population": 5.8, "cities": ["Padang", "Bukittinggi"] },
-        { "name": "Riau", "population": 6.7, "cities": ["Pekanbaru", "Dumai"] },
-        { "name": "Jambi", "population": 3.7, "cities": ["Jambi"] },
-        { "name": "Sumatera Selatan", "population": 8.8, "cities": ["Palembang", "Prabumulih"] },
-        { "name": "Bengkulu", "population": 2.1, "cities": ["Bengkulu"] },
-        { "name": "Lampung", "population": 9.3, "cities": ["Bandar Lampung", "Metro"] },
-        { "name": "Kepulauan Bangka Belitung", "population": 1.5, "cities": ["Pangkalpinang"] },
-        { "name": "Kepulauan Riau", "population": 2.2, "cities": ["Batam", "Tanjungpinang"] }
+        {
+          "name": "Aceh",
+          "population": 5.5,
+          "cities": [
+            "Banda Aceh",
+            "Lhokseumawe"
+          ]
+        },
+        {
+          "name": "Sumatera Utara",
+          "population": 15.6,
+          "cities": [
+            "Medan",
+            "Pematangsiantar"
+          ]
+        },
+        {
+          "name": "Sumatera Barat",
+          "population": 5.8,
+          "cities": [
+            "Padang",
+            "Bukittinggi"
+          ]
+        },
+        {
+          "name": "Riau",
+          "population": 6.7,
+          "cities": [
+            "Pekanbaru",
+            "Dumai"
+          ]
+        },
+        {
+          "name": "Jambi",
+          "population": 3.7,
+          "cities": [
+            "Jambi"
+          ]
+        },
+        {
+          "name": "Sumatera Selatan",
+          "population": 8.8,
+          "cities": [
+            "Palembang",
+            "Prabumulih"
+          ]
+        },
+        {
+          "name": "Bengkulu",
+          "population": 2.1,
+          "cities": [
+            "Bengkulu"
+          ]
+        },
+        {
+          "name": "Lampung",
+          "population": 9.3,
+          "cities": [
+            "Bandar Lampung",
+            "Metro"
+          ]
+        },
+        {
+          "name": "Kepulauan Bangka Belitung",
+          "population": 1.5,
+          "cities": [
+            "Pangkalpinang"
+          ]
+        },
+        {
+          "name": "Kepulauan Riau",
+          "population": 2.2,
+          "cities": [
+            "Batam",
+            "Tanjungpinang"
+          ]
+        }
       ]
     },
     {
       "id": "jawa",
       "name": "Jawa",
       "spendingPerCapita": 1650000,
-      "internetRate": 0.78,
+      "internetRate": 0.8469,
       "flavor": "paling aktif belanja online, cepat ikut tren, suka promo dan gratis ongkir",
       "provinces": [
-        { "name": "DKI Jakarta", "population": 10.7, "cities": ["Jakarta"] },
-        { "name": "Jawa Barat", "population": 50.3, "cities": ["Bandung", "Bekasi", "Bogor", "Depok"] },
-        { "name": "Jawa Tengah", "population": 37.9, "cities": ["Semarang", "Solo", "Purwokerto"] },
-        { "name": "DI Yogyakarta", "population": 3.7, "cities": ["Yogyakarta", "Sleman"] },
-        { "name": "Jawa Timur", "population": 41.6, "cities": ["Surabaya", "Malang", "Sidoarjo"] },
-        { "name": "Banten", "population": 12.4, "cities": ["Tangerang", "Serang"] }
+        {
+          "name": "DKI Jakarta",
+          "population": 10.7,
+          "cities": [
+            "Jakarta"
+          ]
+        },
+        {
+          "name": "Jawa Barat",
+          "population": 50.3,
+          "cities": [
+            "Bandung",
+            "Bekasi",
+            "Bogor",
+            "Depok"
+          ]
+        },
+        {
+          "name": "Jawa Tengah",
+          "population": 37.9,
+          "cities": [
+            "Semarang",
+            "Solo",
+            "Purwokerto"
+          ]
+        },
+        {
+          "name": "DI Yogyakarta",
+          "population": 3.7,
+          "cities": [
+            "Yogyakarta",
+            "Sleman"
+          ]
+        },
+        {
+          "name": "Jawa Timur",
+          "population": 41.6,
+          "cities": [
+            "Surabaya",
+            "Malang",
+            "Sidoarjo"
+          ]
+        },
+        {
+          "name": "Banten",
+          "population": 12.4,
+          "cities": [
+            "Tangerang",
+            "Serang"
+          ]
+        }
       ]
     },
     {
@@ -59,9 +200,30 @@
       "internetRate": 0.62,
       "flavor": "Bali dekat tren wisata, NTB/NTT lebih hemat dan mengutamakan kebutuhan pokok",
       "provinces": [
-        { "name": "Bali", "population": 4.4, "cities": ["Denpasar", "Gianyar"] },
-        { "name": "Nusa Tenggara Barat", "population": 5.6, "cities": ["Mataram", "Bima"] },
-        { "name": "Nusa Tenggara Timur", "population": 5.6, "cities": ["Kupang", "Maumere"] }
+        {
+          "name": "Bali",
+          "population": 4.4,
+          "cities": [
+            "Denpasar",
+            "Gianyar"
+          ]
+        },
+        {
+          "name": "Nusa Tenggara Barat",
+          "population": 5.6,
+          "cities": [
+            "Mataram",
+            "Bima"
+          ]
+        },
+        {
+          "name": "Nusa Tenggara Timur",
+          "population": 5.6,
+          "cities": [
+            "Kupang",
+            "Maumere"
+          ]
+        }
       ]
     },
     {
@@ -71,11 +233,44 @@
       "internetRate": 0.72,
       "flavor": "daya beli cukup tinggi, ongkir mahal jadi pertimbangan utama",
       "provinces": [
-        { "name": "Kalimantan Barat", "population": 5.6, "cities": ["Pontianak", "Singkawang"] },
-        { "name": "Kalimantan Tengah", "population": 2.8, "cities": ["Palangka Raya"] },
-        { "name": "Kalimantan Selatan", "population": 4.2, "cities": ["Banjarmasin", "Banjarbaru"] },
-        { "name": "Kalimantan Timur", "population": 4.0, "cities": ["Samarinda", "Balikpapan"] },
-        { "name": "Kalimantan Utara", "population": 0.7, "cities": ["Tarakan"] }
+        {
+          "name": "Kalimantan Barat",
+          "population": 5.6,
+          "cities": [
+            "Pontianak",
+            "Singkawang"
+          ]
+        },
+        {
+          "name": "Kalimantan Tengah",
+          "population": 2.8,
+          "cities": [
+            "Palangka Raya"
+          ]
+        },
+        {
+          "name": "Kalimantan Selatan",
+          "population": 4.2,
+          "cities": [
+            "Banjarmasin",
+            "Banjarbaru"
+          ]
+        },
+        {
+          "name": "Kalimantan Timur",
+          "population": 4.0,
+          "cities": [
+            "Samarinda",
+            "Balikpapan"
+          ]
+        },
+        {
+          "name": "Kalimantan Utara",
+          "population": 0.7,
+          "cities": [
+            "Tarakan"
+          ]
+        }
       ]
     },
     {
@@ -85,12 +280,50 @@
       "internetRate": 0.66,
       "flavor": "suka rasa kuat dan pedas (rica-rica, sambal roa), loyal pada produk yang sudah dikenal",
       "provinces": [
-        { "name": "Sulawesi Utara", "population": 2.7, "cities": ["Manado", "Bitung"] },
-        { "name": "Gorontalo", "population": 1.2, "cities": ["Gorontalo"] },
-        { "name": "Sulawesi Tengah", "population": 3.1, "cities": ["Palu"] },
-        { "name": "Sulawesi Barat", "population": 1.5, "cities": ["Mamuju"] },
-        { "name": "Sulawesi Selatan", "population": 9.4, "cities": ["Makassar", "Parepare"] },
-        { "name": "Sulawesi Tenggara", "population": 2.8, "cities": ["Kendari"] }
+        {
+          "name": "Sulawesi Utara",
+          "population": 2.7,
+          "cities": [
+            "Manado",
+            "Bitung"
+          ]
+        },
+        {
+          "name": "Gorontalo",
+          "population": 1.2,
+          "cities": [
+            "Gorontalo"
+          ]
+        },
+        {
+          "name": "Sulawesi Tengah",
+          "population": 3.1,
+          "cities": [
+            "Palu"
+          ]
+        },
+        {
+          "name": "Sulawesi Barat",
+          "population": 1.5,
+          "cities": [
+            "Mamuju"
+          ]
+        },
+        {
+          "name": "Sulawesi Selatan",
+          "population": 9.4,
+          "cities": [
+            "Makassar",
+            "Parepare"
+          ]
+        },
+        {
+          "name": "Sulawesi Tenggara",
+          "population": 2.8,
+          "cities": [
+            "Kendari"
+          ]
+        }
       ]
     },
     {
@@ -100,8 +333,22 @@
       "internetRate": 0.58,
       "flavor": "akses toko online terbatas, ongkir dan waktu kirim jadi pertimbangan",
       "provinces": [
-        { "name": "Maluku", "population": 1.9, "cities": ["Ambon", "Tual"] },
-        { "name": "Maluku Utara", "population": 1.4, "cities": ["Ternate", "Sofifi"] }
+        {
+          "name": "Maluku",
+          "population": 1.9,
+          "cities": [
+            "Ambon",
+            "Tual"
+          ]
+        },
+        {
+          "name": "Maluku Utara",
+          "population": 1.4,
+          "cities": [
+            "Ternate",
+            "Sofifi"
+          ]
+        }
       ]
     },
     {
@@ -111,12 +358,49 @@
       "internetRate": 0.42,
       "flavor": "harga barang kiriman jauh lebih mahal, sangat mempertimbangkan ongkir dan ketahanan produk",
       "provinces": [
-        { "name": "Papua", "population": 1.1, "cities": ["Jayapura"] },
-        { "name": "Papua Barat", "population": 0.6, "cities": ["Manokwari"] },
-        { "name": "Papua Barat Daya", "population": 0.6, "cities": ["Sorong"] },
-        { "name": "Papua Selatan", "population": 0.5, "cities": ["Merauke"] },
-        { "name": "Papua Tengah", "population": 1.4, "cities": ["Nabire", "Timika"] },
-        { "name": "Papua Pegunungan", "population": 1.4, "cities": ["Wamena"] }
+        {
+          "name": "Papua",
+          "population": 1.1,
+          "cities": [
+            "Jayapura"
+          ]
+        },
+        {
+          "name": "Papua Barat",
+          "population": 0.6,
+          "cities": [
+            "Manokwari"
+          ]
+        },
+        {
+          "name": "Papua Barat Daya",
+          "population": 0.6,
+          "cities": [
+            "Sorong"
+          ]
+        },
+        {
+          "name": "Papua Selatan",
+          "population": 0.5,
+          "cities": [
+            "Merauke"
+          ]
+        },
+        {
+          "name": "Papua Tengah",
+          "population": 1.4,
+          "cities": [
+            "Nabire",
+            "Timika"
+          ]
+        },
+        {
+          "name": "Papua Pegunungan",
+          "population": 1.4,
+          "cities": [
+            "Wamena"
+          ]
+        }
       ]
     }
   ]
