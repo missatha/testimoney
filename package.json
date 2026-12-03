@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "next lint",
     "import:bps": "node scripts/import-bps.mjs",
-    "build:pages": "node scripts/build-pages.mjs"
+    "build:pages": "node scripts/build-pages.mjs",
+    "build:docs": "node scripts/build-pages.mjs && node scripts/to-docs.mjs"
   },
   "dependencies": {
     "next": "14.2.35",

@@ -45,7 +45,7 @@ Integer allocation uses the largest remainder method. Individual attributes (sex
 
 Testimoney does not simulate all of Indonesia's roughly 280 million people. Like national surveys, it uses a representative sample. Each synthetic consumer stands for a weighted share of the population in their region × age cell.
 
-The sampling error for a proportion is $e = z\sqrt{p(1-p)/n}$ (Cochran, 1977). At 95% confidence and $p = 0.5$:
+The sampling error for a proportion is $e = z\sqrt{p(1-p)/n}$ (Lohr, 2021). At 95% confidence and $p = 0.5$:
 
 | Panel size | Margin of error |
 |---|---|
@@ -71,7 +71,7 @@ The model returns:
 - the main reasons behind the choices
 - each individual's reasoning chain (*see → weigh → decide*)
 
-Evaluating per cluster keeps the number of model calls low while preserving variation between segments.
+Using language models as synthetic respondents follows evidence that properly conditioned models can reproduce response distributions of human subgroups (Argyle et al., 2023), consumer price sensitivity and willingness to pay (Brand et al., 2023), and individual survey answers (Park et al., 2024). Evaluating per cluster keeps the number of model calls low while preserving variation between segments.
 
 ### 3.4 Choice model for scenario analysis
 
@@ -79,7 +79,7 @@ Scenario analysis (price, competitors, crises, seasons) uses a multinomial logit
 
 $$P(j \mid k) = \frac{\exp(\lambda U_{jk})}{\sum_{m \in C} \exp(\lambda U_{mk}) + \exp(\lambda U_{0k})}$$
 
-(McFadden, 1974). The terms are defined as follows:
+(Train, 2009). The terms are defined as follows:
 
 - $U_{jk}$ is the utility of offer *j* for cluster *k*. It is a function of material attributes, price relative to daily expenditure, elasticity against a reference price, income composition, and shopping moment.
 - $U_{0k}$ is the utility of not buying.
@@ -89,11 +89,11 @@ Model output is calibrated to the language-model evaluation through a factor $\k
 
 ### 3.5 Uncertainty estimation
 
-Uncertainty is estimated with a bootstrap of 300 replicates (Efron & Tibshirani, 1993). The panel is resampled with replacement. Two statistics are reported: the share of replicates that produce the same winner, and the 90% interval of the winning variant's purchase rate.
+Uncertainty is estimated with a bootstrap of 300 replicates (Efron & Hastie, 2016). The panel is resampled with replacement. Two statistics are reported: the share of replicates that produce the same winner, and the 90% interval of the winning variant's purchase rate.
 
 ### 3.6 Word-of-mouth diffusion
 
-The 30-day launch projection uses an expected-value diffusion model based on the innovation diffusion framework (Bass, 1969). The model has three assumptions:
+The 30-day launch projection uses an expected-value diffusion model based on the innovation diffusion framework (Bass, 2004). The model has three assumptions:
 
 - New buyers become promoters with a probability that depends on their age group.
 - Each promoter stays active for three days with a fixed contact reach.
@@ -141,14 +141,21 @@ cp .env.example .env.local   # LLM_PROVIDER: mock | anthropic | openai | gemini
 npm run dev                  # http://localhost:3000
 ```
 
-Deployment to GitHub Pages (offline mode) runs through the workflow at `.github/workflows/pages.yml`.
+The `docs/` folder contains a prebuilt static version of the app (offline mode) for GitHub Pages. To publish it, open **Settings → Pages**, choose **Deploy from a branch**, then select `main` and `/docs`. To rebuild it after code changes:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/testimoney npm run build:docs
+```
+
+Alternatively, set the Pages source to **GitHub Actions** to build automatically with `.github/workflows/pages.yml`.
 
 ```
 app/          pages and API routes (simulate, summary, critic, ask)
 components/   Arena, results, Strategy Lab, Crowd, and map UI
 lib/          synthetic population, choice model, strategy, moments, claim detection, LLM integration
 data/         demographic data and map geometry
-scripts/      import-bps.mjs to refresh data from BPS tables
+scripts/      BPS data import and static build helpers
+docs/         prebuilt static site for GitHub Pages
 ```
 
 ## 7. Validation and Testing Plan
@@ -183,7 +190,10 @@ Every consumer is a synthetic persona built from aggregate data. The system does
 
 **Methodology**
 
-- Bass, F. M. (1969). A new product growth for model consumer durables. *Management Science, 15*(5), 215–227.
-- Cochran, W. G. (1977). *Sampling Techniques* (3rd ed.). John Wiley & Sons.
-- Efron, B., & Tibshirani, R. J. (1993). *An Introduction to the Bootstrap*. Chapman & Hall/CRC.
-- McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), *Frontiers in Econometrics* (pp. 105–142). Academic Press.
+- Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C., & Wingate, D. (2023). Out of one, many: Using language models to simulate human samples. *Political Analysis, 31*(3), 337–351. https://doi.org/10.1017/pan.2023.2
+- Brand, J., Israeli, A., & Ngwe, D. (2023, rev. 2026). *Using LLMs for market research* (Harvard Business School Working Paper No. 23-062). https://papers.ssrn.com/abstract=4395751
+- Park, J. S., Zou, C. Q., Shaw, A., Hill, B. M., Cai, C., Morris, M. R., Willer, R., Liang, P., & Bernstein, M. S. (2024). *Generative agent simulations of 1,000 people*. arXiv:2411.10109. https://doi.org/10.48550/arXiv.2411.10109
+- Train, K. E. (2009). *Discrete Choice Methods with Simulation* (2nd ed.). Cambridge University Press.
+- Efron, B., & Hastie, T. (2016). *Computer Age Statistical Inference*. Cambridge University Press.
+- Lohr, S. L. (2021). *Sampling: Design and Analysis* (3rd ed.). CRC Press.
+- Bass, F. M. (2004). Comments on "A new product growth for model consumer durables." *Management Science, 50*(12 Suppl.), 1833–1840.
