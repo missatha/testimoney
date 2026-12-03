@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Testimoney web — Arena simulasi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+a{color:#1C1917}a:hover{color:#44403C}
+</style>
+</helmet>
+<div style="width:100%;min-height:900px;box-sizing:border-box;background:#FBF7F2;color:#1C1917;display:flex;flex-direction:column;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
+  <header style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:16px 32px;border-bottom:1px solid #E7E0D6;background:#FFFFFF">
+    <div style="display:flex;align-items:baseline;gap:10px">
+      <div style="font-size:22px;font-weight:800;letter-spacing:-0.02em">Testi<span style="color:#B45309">money</span></div>
+      <div style="font-size:12px;color:#57534E">testimoni dulu, cuan kemudian</div>
+    </div>
+    <nav aria-label="Langkah" style="display:flex;gap:6px;font-size:13px;font-weight:700">
+      <span style="padding:8px 16px;border-radius:999px;background:#EFE8DE;color:#57534E">1 Unggah</span>
+      <span style="padding:8px 16px;border-radius:999px;background:#1C1917;color:#FFFFFF">2 Arena</span>
+      <span style="padding:8px 16px;border-radius:999px;background:#EFE8DE;color:#57534E">3 Hasil</span>
+    </nav>
+    <div aria-label="Akun" style="width:40px;height:40px;border-radius:999px;background:#1E3A8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">MA</div>
+  </header>
+
+  <main style="max-width:1280px;width:100%;margin:0 auto;box-sizing:border-box;padding:28px 32px;display:flex;flex-wrap:wrap;gap:24px">
+    <section style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <h1 style="margin:0;font-size:30px;font-weight:800;letter-spacing:-0.02em">640 dari 1.000 pembeli sudah menilai</h1>
+          <div style="font-size:13px;color:#57534E">Sumatra + Jawa · usia 18–34 · contoh data</div>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#44403C">sisa ± 4 menit</div>
+      </div>
+      <div style="height:10px;border-radius:999px;background:#EFE8DE;overflow:hidden"><div style="width:64%;height:100%;background:#1C1917;border-radius:999px"></div></div>
+
+      <div style="background:#FFFFFF;border:1px solid #E7E0D6;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:grid;grid-template-columns:repeat(24, minmax(0, 1fr));gap:8px 6px">
+          <sc-for list="{{crowd}}" as="p" hint-placeholder-count="192">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:1px">
+              <div style="width:11px;height:11px;border-radius:999px;background:{{p.c}}"></div>
+              <div style="width:18px;height:10px;border-radius:8px 8px 3px 3px;background:{{p.c}}"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12px;font-weight:700;color:#44403C">
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:999px;background:#1E3A8A"></span>Pilih A</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:999px;background:#F59E0B"></span>Pilih B</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:999px;background:#D6D3D1"></span>Lewati</span>
+          <span style="color:#78716C;font-weight:600">1 ikon = 5 pembeli</span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:12px">
+        <div style="background:#FFFFFF;border:2px solid #1E3A8A;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px">
+          <div style="font-size:12px;font-weight:800;color:#1E3A8A">VERSI A</div>
+          <div style="font-size:30px;font-weight:800">214</div>
+          <div style="font-size:12px;color:#57534E">memilih A · 26 beli</div>
+        </div>
+        <div style="background:#FFFFFF;border:2px solid #F59E0B;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px">
+          <div style="font-size:12px;font-weight:800;color:#92400E">VERSI B</div>
+          <div style="font-size:30px;font-weight:800">331</div>
+          <div style="font-size:12px;color:#57534E">memilih B · 58 beli</div>
+        </div>
+        <div style="background:#FFFFFF;border:2px solid #D6D3D1;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px">
+          <div style="font-size:12px;font-weight:800;color:#57534E">LEWATI</div>
+          <div style="font-size:30px;font-weight:800">95</div>
+          <div style="font-size:12px;color:#57534E">scroll lewat</div>
+        </div>
+      </div>
+    </section>
+
+    <aside style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:16px;font-weight:800">Komentar langsung</h2>
+      <div style="background:#FFFFFF;border:1px solid #E7E0D6;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px">
+        <div style="font-size:14px;line-height:1.45">"Nasi sebakul habis? Lucu, langsung kebayang. Masuk keranjang."</div>
+        <div style="font-size:12px;font-weight:700;color:#92400E">Putri, 19 · Bandung · beli B</div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E7E0D6;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px">
+        <div style="font-size:14px;line-height:1.45">"Pedasnya nampol, tapi fotonya agak gelap, kurang ngiler."</div>
+        <div style="font-size:12px;font-weight:700;color:#1E3A8A">Dimas, 22 · Medan · pilih A</div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E7E0D6;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px">
+        <div style="font-size:14px;line-height:1.45">"Rp29 ribu masih masuk akal kalau beneran tanpa pengawet."</div>
+        <div style="font-size:12px;font-weight:700;color:#92400E">Rina, 31 · Surabaya · pilih B</div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E7E0D6;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px">
+        <div style="font-size:14px;line-height:1.45">"Lewat dulu, sambal di warung dekat rumah lebih murah."</div>
+        <div style="font-size:12px;font-weight:700;color:#57534E">Pak Hendra, 34 · Palembang · lewati</div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E7E0D6;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px">
+        <div style="font-size:14px;line-height:1.45">"Captionnya bikin penasaran, tapi aku mau lihat dulu ulasannya."</div>
+        <div style="font-size:12px;font-weight:700;color:#92400E">Nadia, 27 · Padang · pilih B</div>
+      </div>
+      <a href="WebHasil.dc.html" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;background:#1C1917;color:#FFFFFF;text-decoration:none;font-size:16px;font-weight:800">
+        Lihat hasil
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p style="margin:0;text-align:center;font-size:12px;color:#57534E">Simulasi untuk membantu keputusan, bukan ramalan pasti.</p>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const A = '#1E3A8A', B = '#F59E0B', S = '#D6D3D1';
+    const crowd = [];
+    for (let i = 0; i < 192; i++) {
+      const r = (i * 37 + 11) % 100;
+      crowd.push({ c: r < 33 ? A : (r < 85 ? B : S) });
+    }
+    return { crowd };
+  }
+}
+</script>
+</body>
+</html>
