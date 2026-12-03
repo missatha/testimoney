@@ -5,12 +5,12 @@ import { LangToggle, useT } from '@/lib/i18n';
 
 export type NavKey = 'home' | 'arena' | 'crowd' | 'critic' | 'how';
 
-const ITEMS: { key: NavKey; href: string; label: string }[] = [
-  { key: 'home', href: '/', label: 'Home' },
-  { key: 'arena', href: '/uji', label: 'Arena' },
-  { key: 'crowd', href: '/crowd', label: 'Crowd' },
-  { key: 'critic', href: '/critic', label: 'Critic' },
-  { key: 'how', href: '/how-it-works', label: 'How it works' },
+const ITEMS: { key: NavKey; href: string; label: string; id: string }[] = [
+  { key: 'home', href: '/', label: 'Home', id: 'Beranda' },
+  { key: 'arena', href: '/uji', label: 'Arena', id: 'Arena Uji' },
+  { key: 'crowd', href: '/crowd', label: 'Crowd', id: 'Warga' },
+  { key: 'critic', href: '/critic', label: 'Critic', id: 'Agen Kritik' },
+  { key: 'how', href: '/how-it-works', label: 'How it works', id: 'Cara Kerja' },
 ];
 
 export function CoinLogo() {
@@ -26,9 +26,9 @@ export function CoinLogo() {
 }
 
 export default function SiteNav({ active }: { active: NavKey }) {
-  useT();
+  const { t } = useT();
   return (
-    <nav className="lnav" aria-label="Main menu">
+    <nav className="lnav" aria-label={t('Main menu', 'Menu utama')}>
       <Link href="/" className="brand">
         <CoinLogo />
         <span className="logo">
@@ -38,7 +38,7 @@ export default function SiteNav({ active }: { active: NavKey }) {
       <div className="lnav-links">
         {ITEMS.map((it) => (
           <Link key={it.key} href={it.href} className={`navpill ${active === it.key ? 'on' : ''}`} aria-current={active === it.key ? 'page' : undefined}>
-            {it.label}
+            {t(it.label, it.id)}
             {it.key === 'arena' && <span className="live-dot" aria-hidden="true" />}
           </Link>
         ))}
@@ -46,7 +46,7 @@ export default function SiteNav({ active }: { active: NavKey }) {
       <div className="nav-right">
         <LangToggle />
         <Link href="/uji" className="btn sm cta-amber">
-          Test my content
+          {t('Test my content', 'Tes kontenku')}
         </Link>
       </div>
     </nav>

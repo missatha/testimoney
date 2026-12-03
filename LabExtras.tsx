@@ -301,7 +301,7 @@ export function PackagingTab({ stats, versions }: { stats: Stats; versions: Cont
           <p className="small" style={{ lineHeight: 1.5 }}>
             {t(
               'No version is marked as packaging yet. In the Upload step, upload your packaging designs and set the type to "Packaging" to compare them on the panel.',
-              'Belum ada versi bertipe kemasan. Di langkah Upload, unggah desain kemasan lalu pilih jenis "Kemasan" untuk membandingkannya di panel.',
+              'Belum ada versi bertipe kemasan. Di langkah Unggah, unggah desain kemasan lalu pilih jenis "Kemasan" untuk membandingkannya di panel.',
             )}
           </p>
         )}

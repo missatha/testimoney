@@ -153,7 +153,7 @@ export default function PersonaModal({ persona: p, assignment: a, result, versio
               </label>
               <input id="askq" className="field" placeholder={t(`Ask ${p.name} anything…`, `Tanya ${p.name} apa aja…`)} value={q} onChange={(e) => setQ(e.target.value)} />
               <button className="btn sm" type="submit" disabled={busy || !q.trim()}>
-                Ask
+                {t('Ask', 'Tanya')}
               </button>
             </form>
           </div>
@@ -161,7 +161,7 @@ export default function PersonaModal({ persona: p, assignment: a, result, versio
 
         <p className="small">{t('Synthetic shopper built from demographic data. Not a real person.', 'Warga sintetis, diracik dari data demografi. Bukan orang sungguhan.')}</p>
         <button className="btn ghost sm" onClick={onClose}>
-          Close
+          {t('Close', 'Tutup')}
         </button>
       </div>
     </div>

@@ -34,10 +34,10 @@ const DEMO = {
 const isDemo = (vs: ContentVersion[]) =>
   vs.length === 2 && !vs.some((v) => v.image) && [DEMO.id, DEMO.en].some((d) => d.every((x, i) => x.caption === vs[i].caption && x.price === vs[i].price));
 
-const STEPS: { id: Step; label: string }[] = [
-  { id: 'upload', label: '1 Upload' },
-  { id: 'arena', label: '2 Arena' },
-  { id: 'result', label: '3 Results' },
+const STEPS: { id: Step; label: string; idn: string }[] = [
+  { id: 'upload', label: '1 Upload', idn: '1 Unggah' },
+  { id: 'arena', label: '2 Arena', idn: '2 Arena' },
+  { id: 'result', label: '3 Results', idn: '3 Hasil' },
 ];
 
 export default function UjiPage() {
@@ -174,12 +174,12 @@ export default function UjiPage() {
         <nav aria-label={t('Steps', 'Langkah')} className="steps">
           {STEPS.map((s) => (
             <span key={s.id} className={`step ${s.id === activeStep ? 'on' : ''}`} aria-current={s.id === activeStep ? 'step' : undefined}>
-              {s.label}
+              {t(s.label, s.idn)}
             </span>
           ))}
         </nav>
         <span className={`mode ${provider !== 'mock' ? 'ai' : ''}`} title={t('Simulation source', 'Sumber simulasi')}>
-          {provider === 'mock' ? 'Offline mode' : `AI: ${provider}`}
+          {provider === 'mock' ? t('Offline mode', 'Mode offline') : `AI: ${provider}`}
         </span>
       </div>
       {step === 'upload' && <UploadStep versions={versions} setVersions={setVersions} target={target} setTarget={setTarget} onStart={() => run()} />}

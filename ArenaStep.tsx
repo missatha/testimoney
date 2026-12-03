@@ -147,7 +147,7 @@ export default function ArenaStep({ personas, assignments, results, versions, ta
           );
         })}
         <button className="btn" onClick={onResult} disabled={!ready}>
-          {ready ? 'See results' : t('Crunching…', 'Lagi ngitung…')}
+          {ready ? t('See results', 'Lihat hasil') : t('Crunching…', 'Lagi ngitung…')}
           {ready && (
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
