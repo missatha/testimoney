@@ -6,10 +6,10 @@ import { setLang as setGlobal, type Lang } from './lang';
 
 export { getLang, num, tr, type Lang } from './lang';
 
-const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: 'en', setLang: () => {} });
+const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: 'id', setLang: () => {} });
 
 export function LangProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setState] = useState<Lang>('en');
+  const [lang, setState] = useState<Lang>('id');
   setGlobal(lang);
 
   useEffect(() => {

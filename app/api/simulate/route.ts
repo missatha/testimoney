@@ -24,7 +24,7 @@ interface RawAi {
 }
 
 export async function POST(req: Request) {
-  const { cluster, samples, versions, moments = [], lang = 'en' } = (await req.json()) as Body & { lang?: Lang };
+  const { cluster, samples, versions, moments = [], lang = 'id' } = (await req.json()) as Body & { lang?: Lang };
   setLang(lang);
   if (!cluster || !Array.isArray(versions) || versions.length < 2) {
     return NextResponse.json({ error: 'Minimal 2 versi konten' }, { status: 400 });

@@ -18,7 +18,7 @@ interface Body {
 }
 
 export async function POST(req: Request) {
-  const { stats, versions, reasons, comments, moments = [], lang = 'en' } = (await req.json()) as Body & { lang?: Lang };
+  const { stats, versions, reasons, comments, moments = [], lang = 'id' } = (await req.json()) as Body & { lang?: Lang };
   setLang(lang);
   if (activeProvider() === 'mock') return NextResponse.json(mockCritique(stats, versions));
   try {

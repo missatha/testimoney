@@ -4,12 +4,12 @@
  */
 export type Lang = 'en' | 'id';
 
-let current: Lang = 'en';
+let current: Lang = 'id';
 export function getLang(): Lang {
   return current;
 }
 export function setLang(l: Lang) {
-  current = l === 'id' ? 'id' : 'en';
+  current = l === 'en' ? 'en' : 'id';
 }
 /** Pick text by current language: tr('Hello', 'Halo'). */
 export function tr(en: string, id: string): string {

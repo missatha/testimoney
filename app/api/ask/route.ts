@@ -20,7 +20,7 @@ interface Body {
 
 export async function POST(req: Request) {
   const b = (await req.json()) as Body & { lang?: Lang };
-  setLang(b.lang ?? 'en');
+  setLang(b.lang ?? 'id');
   const question = String(b.question || '').slice(0, 300);
   if (!question) return NextResponse.json({ error: 'Pertanyaan kosong' }, { status: 400 });
   if (activeProvider() === 'mock') return NextResponse.json({ reply: mockAsk(b.persona, b.assignment, b.versions, question) });
@@ -32,7 +32,7 @@ export async function POST(req: Request) {
     });
     return NextResponse.json({ reply: reply.trim() });
   } catch (err) {
-    setLang(b.lang ?? 'en');
+    setLang(b.lang ?? 'id');
     console.error('[ask] AI gagal, pakai mode offline:', err);
     return NextResponse.json({ reply: mockAsk(b.persona, b.assignment, b.versions, question) });
   }

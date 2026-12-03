@@ -44,7 +44,7 @@ export default function UjiPage() {
   const { t, lang } = useT();
   const [step, setStep] = useState<Step>('upload');
   const [provider, setProvider] = useState('mock');
-  const [versions, setVersions] = useState<ContentVersion[]>(DEMO.en);
+  const [versions, setVersions] = useState<ContentVersion[]>(DEMO.id);
   const [target, setTarget] = useState<Target>({ regionIds: [], ageBands: [], total: 1000, moments: [] });
   const [personas, setPersonas] = useState<Persona[]>([]);
   const [clusters, setClusters] = useState<Cluster[]>([]);

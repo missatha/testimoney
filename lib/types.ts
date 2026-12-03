@@ -11,6 +11,8 @@ export interface ContentVersion {
   frames?: string[]; // potongan gambar video, berurutan
   durationSec?: number;
   fileName?: string;
+  /** Measured look of the main image (0–1), computed in the browser. */
+  look?: { brightness: number; contrast: number; colorfulness: number };
   /** Catatan visual dari Critic untuk versi buatan agen. */
   visualTip?: string;
   byCritic?: boolean;

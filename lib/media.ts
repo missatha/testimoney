@@ -5,7 +5,7 @@
  * - Video: diambil 6 potongan gambar merata dari awal sampai akhir (maks 60 detik dianalisis).
  */
 import { tr } from './lang';
-import { resizeImage } from './image';
+import { analyzeImage, resizeImage } from './image';
 import type { ContentVersion } from './types';
 
 // pdf.js 3.11.174 disimpan lokal di public/vendor supaya tetap jalan tanpa internet saat demo.
@@ -13,9 +13,14 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const PDFJS = `${BASE}/vendor/pdf.min.js`;
 const PDFJS_WORKER = `${BASE}/vendor/pdf.worker.min.js`;
 
-type MediaPatch = Pick<ContentVersion, 'kind' | 'image' | 'frames' | 'durationSec' | 'fileName'>;
+type MediaPatch = Pick<ContentVersion, 'kind' | 'image' | 'frames' | 'durationSec' | 'fileName' | 'look'>;
 
 export async function processFile(file: File): Promise<MediaPatch> {
+  const patch = await readFile(file);
+  return { ...patch, look: patch.image ? await analyzeImage(patch.image) : undefined };
+}
+
+async function readFile(file: File): Promise<MediaPatch> {
   if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
     const image = await renderPdf(file);
     return { kind: 'poster', image, frames: undefined, durationSec: undefined, fileName: file.name };

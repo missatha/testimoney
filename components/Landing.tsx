@@ -78,15 +78,14 @@ export default function Landing() {
         <div className="hero-copy">
           <span className="eyebrow">{t('For sellers tired of guessing', 'Buat seller yang capek nebak')}</span>
           <h1 className="hero-title">
-            {t('Less guessing,', 'Jangan nebak.')}
+            {t('Less guessing,', 'Biar nggak zonk,')}
             <br />
-            {t('', 'Tanya dulu ')}
-            <span className="hl">{t('more cashing.', '1.000 pembeli.')}</span>
+            <span className="hl">{t('more cashing.', 'tes dulu dong.')}</span>
           </h1>
           <p className="hero-sub">
             {t(
               'Test your photo, caption, and price on 1,000 synthetic shoppers modeled on BPS population data, from Aceh to Papua, before you spend on ads.',
-              'Upload foto, caption, sama harga. Ribuan pembeli “jadi-jadian” dari Aceh sampai Papua kasih penilaian jujur, sebelum kamu keluar duit buat iklan.'
+              'Uji foto, caption, dan harga ke 1.000 warga sintetis berbasis data BPS, dari Aceh sampai Papua, sebelum keluar biaya iklan.'
             )}
           </p>
           <div className="hero-cta">
@@ -326,9 +325,9 @@ export default function Landing() {
       {/* CTA */}
       <section className="lcta">
         <h2>
-          {t('Bad ads are expensive.', 'Boncos itu mahal.')}
+          {t('Your guess is not', 'Jangan cuma tanya pacar,')}
           <br />
-          {t('Asking is free.', 'Nanya 1.000 pembeli itu murah.')}
+          {t('the market’s yes.', 'tanya juga pasar.')}
         </h2>
         <Link href="/uji" className="btn" style={{ background: '#F59E0B', borderColor: '#F59E0B', color: '#1C1917' }}>
           Test my content now

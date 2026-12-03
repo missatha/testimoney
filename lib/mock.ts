@@ -36,6 +36,7 @@ export interface Features {
   goodLength: boolean;
   visual: boolean;
   kind: ContentVersion['kind'];
+  look?: ContentVersion['look'];
 }
 
 export function features(v: ContentVersion): Features {
@@ -49,6 +50,7 @@ export function features(v: ContentVersion): Features {
     goodLength: c.length >= 20 && c.length <= 120,
     visual: Boolean(v.image || v.frames?.length),
     kind: v.kind,
+    look: v.look,
   };
 }
 
@@ -70,6 +72,11 @@ export function utility(v: ContentVersion, cl: Cluster, moments: Moment[]) {
   u += Math.min(f.promo, 2) * (0.1 + cl.incomeMix.rendah * 0.2 + promoPull * 0.5);
   u += Math.min(f.humor, 2) * (young ? 0.14 : 0.05);
   u += f.visual ? 0.3 : 0;
+  // Measured image quality: dim, flat images lose attention; bright, colorful ones gain it.
+  if (f.look) {
+    u += Math.max(-0.35, Math.min(0.2, (f.look.brightness - 0.5) * 0.8));
+    u += (f.look.contrast - 0.5) * 0.15 + (f.look.colorfulness - 0.3) * 0.25;
+  }
   if (f.kind === 'video') u += young ? 0.18 : 0.04;
   if (f.kind === 'poster') u += f.promo ? 0.1 : -0.04;
   if (f.kind === 'packaging') u += 0.06;
@@ -90,6 +97,8 @@ function reasonFor(f: Features, priceIndex: number, won: boolean): string {
     if (f.trust) return tr('Trust words (real, homemade, no preservatives) make the price feel fair', 'Ada kata yang bikin percaya (asli, homemade, tanpa pengawet), harganya jadi terasa wajar');
     if (f.promo) return tr('It feels like a good deal, and people love promos', 'Kesan hematnya kerasa, orang suka promo');
     if (f.sensory) return tr('Words about taste spark curiosity', 'Kata-kata soal rasa bikin penasaran');
+    if (f.look && f.look.brightness > 0.6 && f.look.colorfulness > 0.3)
+      return tr('Bright, colorful visual that makes the product pop', 'Visualnya terang dan berwarna, produknya langsung menonjol');
     if (f.visual)
       return f.kind === 'poster'
         ? tr('The flyer is clear; key info is readable at a glance', 'Pamfletnya jelas, info penting langsung kebaca')
@@ -98,6 +107,7 @@ function reasonFor(f: Features, priceIndex: number, won: boolean): string {
   }
   if (priceIndex > 0.6) return tr('Too pricey for most people here', 'Kemahalan buat kebanyakan orang di sini');
   if (!f.visual) return tr('No photo or video, so it gets skipped', 'Nggak ada foto atau video, langsung di-skip');
+  if (f.look && f.look.brightness < 0.38) return tr('The visual is dim; the product is hard to see', 'Visualnya redup, produknya susah kelihatan');
   if (f.kind === 'poster') return tr('The flyer is crammed with text, tiring to read', 'Pamfletnya kepenuhan tulisan, capek bacanya');
   if (!f.goodLength) return tr('The caption is too long or too short to skim', 'Captionnya kepanjangan atau kependekan buat dibaca sekilas');
   return tr('Less eye-catching than the other versions', 'Kalah mencolok dibanding versi lain');
@@ -144,6 +154,49 @@ const PHRASES = {
   },
 };
 
+const pickOf = <T,>(list: T[], seed: number) => list[Math.abs(seed) % list.length];
+
+/** First thought: reacts to what is actually in the version (measured image look, kind, caption). */
+function seeThought(v: ContentVersion, seed: number): string {
+  const f = features(v);
+  const en = getLang() === 'en';
+  const L = (e: string[], i: string[]) => (en ? e : i);
+  // Every other persona reacts to the caption instead of the visual, when the caption has something to react to.
+  if (seed % 2 === 0 && (f.sensory || f.humor || f.trust || f.promo)) {
+    if (f.humor || f.sensory)
+      return pickOf(L(['The caption makes me imagine the taste.', 'Ha, that line is fun.', 'Okay, now I can almost taste it.'], ['Captionnya bikin kebayang rasanya.', 'Haha, kalimatnya lucu.', 'Oke, jadi kebayang rasanya.']), seed);
+    if (f.trust) return pickOf(L(['"No preservatives" sounds reassuring.', 'Homemade? I like that.'], ['"Tanpa pengawet" bikin tenang.', 'Homemade? Suka nih.']), seed);
+    return pickOf(L(['A promo, nice.', 'Discount and free shipping? Tempting.'], ['Ada promo, lumayan.', 'Diskon plus gratis ongkir? Menggoda.']), seed);
+  }
+  if (!f.visual) return pickOf(L(['Just text, no picture.', 'No photo? Hard to judge.'], ['Cuma tulisan, nggak ada gambar.', 'Nggak ada foto? Susah nilainya.']), seed);
+  if (v.kind === 'video')
+    return pickOf(L(['The product shows up in the first second.', 'The video starts a bit slow.', 'Wow, the video feels alive.'], ['Detik pertama langsung kelihatan produknya.', 'Videonya agak lambat di awal.', 'Wah, videonya hidup.']), seed);
+  const lk = f.look;
+  if (lk && lk.brightness < 0.38)
+    return pickOf(L(['The photo is a bit dark.', "Hard to see the product, it's dim.", 'Looks gloomy, not very appetizing.'], ['Fotonya agak gelap.', 'Produknya susah kelihatan, redup.', 'Kelihatan suram, kurang menggugah.']), seed);
+  if (v.kind === 'poster')
+    return pickOf(L(['Lots of text on this flyer.', 'The price jumps out right away.', 'Loud colors, hard to miss.'], ['Pamfletnya rame tulisan.', 'Harganya langsung kelihatan.', 'Warnanya ngejreng, susah dilewatin.']), seed);
+  if (v.kind === 'packaging')
+    return pickOf(L(['The packaging looks neat.', 'I can read the brand right away.', 'Busy packaging, takes a while to read.'], ['Kemasannya kelihatan rapi.', 'Mereknya langsung kebaca.', 'Kemasannya rame, lama bacanya.']), seed);
+  if (lk && lk.brightness > 0.6 && lk.colorfulness > 0.3)
+    return pickOf(L(['Bright and colorful, it caught my eye.', 'The product really pops.', 'Looks fresh and appetizing.'], ['Terang dan berwarna, langsung narik mata.', 'Produknya menonjol banget.', 'Kelihatan segar dan menggugah.']), seed);
+  return pickOf(L(['The photo is clear enough.', 'Looks okay, nothing special.', 'Neat, but a bit plain.'], ['Fotonya cukup jelas.', 'Lumayan, tapi biasa aja.', 'Rapi, tapi agak polos.']), seed);
+}
+
+/** Second thought: weighs this version's price against the persona's own budget. */
+function weighThought(v: ContentVersion, cl: Cluster, p: Persona, seed: number): string {
+  const en = getLang() === 'en';
+  const L = (e: string[], i: string[]) => (en ? e : i);
+  const budget = (cl.spendingPerCapita / 30) * (p.incomeTier === 'rendah' ? 0.7 : p.incomeTier === 'atas' ? 1.6 : 1);
+  const burden = v.price / budget;
+  const rp = formatRupiah(v.price);
+  if (burden > 0.75)
+    return pickOf(L([`${rp} is too much for me right now.`, "I'd rather spend it on meatball soup.", `${rp}? I'll wait for a promo.`], [`${rp} kemahalan buat aku sekarang.`, 'Mending buat beli bakso, sih.', `${rp}? Nunggu promo aja.`]), seed);
+  if (burden > 0.45)
+    return pickOf(L(['A bit pricey for me.', `${rp} is okay if it's really good.`, 'I need to think about the price.'], ['Agak mahal sih buat aku.', `${rp} oke kalau memang enak.`, 'Harganya perlu dipikir dulu.']), seed);
+  return pickOf(L(['This price is still fine.', `${rp} is affordable.`, 'Cheap enough to just try.'], ['Harga segini masih masuk.', `${rp} masih terjangkau.`, 'Cukup murah buat dicoba.']), seed);
+}
+
 export function mockCluster(cl: Cluster, samples: Persona[], versions: ContentVersion[], momentIds: string[] = []): ClusterResult {
   const moments = activeMoments(momentIds);
   const scored = versions.map((v) => ({ v, ...utility(v, cl, moments) }));
@@ -183,7 +236,7 @@ export function mockCluster(cl: Cluster, samples: Persona[], versions: ContentVe
       personaId: p.id,
       choice: pick,
       text: P.say[tone][k % P.say[tone].length],
-      thoughts: [P.see[seen.kind][k % 3], P.weigh[(k + (p.incomeTier === 'rendah' ? 1 : 0)) % 3], P.decide[tone][k % 2]],
+      thoughts: [seeThought(seen, p.id * 7 + i), weighThought(seen, cl, p, p.id * 13 + i), P.decide[tone][(p.id + i) % P.decide[tone].length]],
     };
   });
 

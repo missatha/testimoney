@@ -15,7 +15,7 @@ interface Body {
 }
 
 export async function POST(req: Request) {
-  const { stats, versions, reasons, lang = 'en' } = (await req.json()) as Body & { lang?: Lang };
+  const { stats, versions, reasons, lang = 'id' } = (await req.json()) as Body & { lang?: Lang };
   setLang(lang);
   // Ringkasan tidak perlu gambar: cukup teks supaya cepat dan murah.
   const textOnly = versions.map(({ image: _image, frames: _frames, ...v }) => v);
