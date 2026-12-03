@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
+import { setLang, type Lang } from '@/lib/lang';
 import { sanitizeResult } from '@/lib/aggregate';
 import { activeProvider, callLlm, extractJson } from '@/lib/llm';
 import { mockCluster } from '@/lib/mock';
-import { SYSTEM_CLUSTER, clusterPrompt, imagesOf } from '@/lib/prompts';
+import { SYSTEM_CLUSTER, langRule, clusterPrompt, imagesOf } from '@/lib/prompts';
 import type { Cluster, ClusterResult, ContentVersion, Persona, PersonaComment } from '@/lib/types';
 
 export const runtime = 'nodejs';
@@ -23,7 +24,8 @@ interface RawAi {
 }
 
 export async function POST(req: Request) {
-  const { cluster, samples, versions, moments = [] } = (await req.json()) as Body;
+  const { cluster, samples, versions, moments = [], lang = 'en' } = (await req.json()) as Body & { lang?: Lang };
+  setLang(lang);
   if (!cluster || !Array.isArray(versions) || versions.length < 2) {
     return NextResponse.json({ error: 'Minimal 2 versi konten' }, { status: 400 });
   }
@@ -32,7 +34,7 @@ export async function POST(req: Request) {
 
   try {
     const text = await callLlm({
-      system: SYSTEM_CLUSTER,
+      system: SYSTEM_CLUSTER + langRule(),
       text: clusterPrompt(cluster, samples, versions, moments),
       images: versions.flatMap(imagesOf),
       maxTokens: 1200,
@@ -60,6 +62,7 @@ export async function POST(req: Request) {
     );
     return NextResponse.json(result);
   } catch (err) {
+    setLang(lang);
     console.error('[simulate] AI gagal, pakai mode offline:', err);
     return NextResponse.json(mockCluster(cluster, samples, versions, moments));
   }

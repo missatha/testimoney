@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { LangToggle, useT } from '@/lib/i18n';
 
 export type NavKey = 'home' | 'arena' | 'crowd' | 'critic' | 'how';
 
@@ -25,8 +26,9 @@ export function CoinLogo() {
 }
 
 export default function SiteNav({ active }: { active: NavKey }) {
+  useT();
   return (
-    <nav className="lnav" aria-label="Menu utama">
+    <nav className="lnav" aria-label="Main menu">
       <Link href="/" className="brand">
         <CoinLogo />
         <span className="logo">
@@ -41,9 +43,12 @@ export default function SiteNav({ active }: { active: NavKey }) {
           </Link>
         ))}
       </div>
-      <Link href="/uji" className="btn sm cta-amber">
-        Test my content
-      </Link>
+      <div className="nav-right">
+        <LangToggle />
+        <Link href="/uji" className="btn sm cta-amber">
+          Test my content
+        </Link>
+      </div>
     </nav>
   );
 }

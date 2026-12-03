@@ -4,6 +4,8 @@
  */
 import { checkClaims } from './claims';
 import { formatRupiah } from './data';
+import { getLang, num, tr } from './lang';
+import { occLabel, regionName } from './labels';
 import { momentById, type Moment } from './moments';
 import { hashString, makeRng } from './rng';
 import type {
@@ -20,10 +22,11 @@ import type {
   VersionId,
 } from './types';
 
-const SENSORY = ['pedas', 'gurih', 'renyah', 'manis', 'segar', 'lembut', 'wangi', 'nampol', 'ngiler', 'nagih', 'crispy', 'juicy'];
-const TRUST = ['asli', 'tanpa pengawet', 'halal', 'homemade', 'original', 'bpom', 'alami', 'garansi', 'ori'];
-const PROMO = ['promo', 'diskon', 'gratis ongkir', 'murah', 'hemat', 'cuma', 'bonus', 'cashback', '12.12', 'flash sale'];
-const HUMOR = ['habis', 'sebakul', 'auto', 'bikin', 'nambah', 'candu', 'parah', 'wajib'];
+// Keyword lists cover Indonesian and English captions.
+const SENSORY = ['pedas', 'gurih', 'renyah', 'manis', 'segar', 'lembut', 'wangi', 'nampol', 'ngiler', 'nagih', 'crispy', 'juicy', 'spicy', 'savory', 'sweet', 'fresh', 'tasty', 'delicious'];
+const TRUST = ['asli', 'tanpa pengawet', 'halal', 'homemade', 'original', 'bpom', 'alami', 'garansi', 'ori', 'real', 'no preservatives', 'natural', 'guarantee'];
+const PROMO = ['promo', 'diskon', 'gratis ongkir', 'murah', 'hemat', 'cuma', 'bonus', 'cashback', '12.12', 'flash sale', 'discount', 'free shipping', 'cheap', 'save', 'only'];
+const HUMOR = ['habis', 'sebakul', 'auto', 'bikin', 'nambah', 'candu', 'parah', 'wajib', 'gone', 'whole pot', 'addictive', 'seriously', 'must'];
 
 export interface Features {
   sensory: number;
@@ -70,7 +73,7 @@ export function utility(v: ContentVersion, cl: Cluster, moments: Moment[]) {
   if (f.kind === 'video') u += young ? 0.18 : 0.04;
   if (f.kind === 'poster') u += f.promo ? 0.1 : -0.04;
   if (f.kind === 'packaging') u += 0.06;
-  if (cl.flavor.includes('pedas') && v.caption.toLowerCase().includes('pedas')) u += 0.12;
+  if (cl.flavor.includes('pedas') && /pedas|spicy/.test(v.caption.toLowerCase())) u += 0.12;
   u -= priceIndex * 0.16 * (1 + cl.incomeMix.rendah + sens);
   moments.forEach((m) => {
     if (m.regions.includes(cl.regionId)) u += m.regionalBoost;
@@ -82,37 +85,63 @@ export function utility(v: ContentVersion, cl: Cluster, moments: Moment[]) {
 
 function reasonFor(f: Features, priceIndex: number, won: boolean): string {
   if (won) {
-    if (f.kind === 'video' && f.humor) return 'Videonya hidup dan captionnya lucu, orang nonton sampai habis';
-    if (f.humor && f.sensory) return 'Captionnya lucu, orang langsung kebayang rasanya';
-    if (f.trust) return 'Ada kata yang bikin percaya (asli, homemade, tanpa pengawet), harganya jadi terasa wajar';
-    if (f.promo) return 'Kesan hematnya kerasa, orang suka promo';
-    if (f.sensory) return 'Kata-kata soal rasa bikin penasaran';
-    if (f.visual) return f.kind === 'poster' ? 'Pamfletnya jelas, info penting langsung kebaca' : 'Visualnya bikin jempol berhenti scroll';
-    return 'Paling jelas maksudnya dibanding yang lain';
+    if (f.kind === 'video' && f.humor) return tr('The video feels alive and the caption is funny; people watch to the end', 'Videonya hidup dan captionnya lucu, orang nonton sampai habis');
+    if (f.humor && f.sensory) return tr('The caption is funny and people can instantly imagine the taste', 'Captionnya lucu, orang langsung kebayang rasanya');
+    if (f.trust) return tr('Trust words (real, homemade, no preservatives) make the price feel fair', 'Ada kata yang bikin percaya (asli, homemade, tanpa pengawet), harganya jadi terasa wajar');
+    if (f.promo) return tr('It feels like a good deal, and people love promos', 'Kesan hematnya kerasa, orang suka promo');
+    if (f.sensory) return tr('Words about taste spark curiosity', 'Kata-kata soal rasa bikin penasaran');
+    if (f.visual)
+      return f.kind === 'poster'
+        ? tr('The flyer is clear; key info is readable at a glance', 'Pamfletnya jelas, info penting langsung kebaca')
+        : tr('The visual stops thumbs from scrolling', 'Visualnya bikin jempol berhenti scroll');
+    return tr('Clearest message of all the versions', 'Paling jelas maksudnya dibanding yang lain');
   }
-  if (priceIndex > 0.6) return 'Kemahalan buat kebanyakan orang di sini';
-  if (!f.visual) return 'Nggak ada foto atau video, langsung di-skip';
-  if (f.kind === 'poster') return 'Pamfletnya kepenuhan tulisan, capek bacanya';
-  if (!f.goodLength) return 'Captionnya kepanjangan atau kependekan buat dibaca sekilas';
-  return 'Kalah mencolok dibanding versi lain';
+  if (priceIndex > 0.6) return tr('Too pricey for most people here', 'Kemahalan buat kebanyakan orang di sini');
+  if (!f.visual) return tr('No photo or video, so it gets skipped', 'Nggak ada foto atau video, langsung di-skip');
+  if (f.kind === 'poster') return tr('The flyer is crammed with text, tiring to read', 'Pamfletnya kepenuhan tulisan, capek bacanya');
+  if (!f.goodLength) return tr('The caption is too long or too short to skim', 'Captionnya kepanjangan atau kependekan buat dibaca sekilas');
+  return tr('Less eye-catching than the other versions', 'Kalah mencolok dibanding versi lain');
 }
 
-const SEE: Record<string, string[]> = {
-  photo: ['Fotonya lumayan kelihatan jelas.', 'Hmm, fotonya agak gelap.', 'Produknya kelihatan menggoda.'],
-  poster: ['Pamfletnya rame tulisan.', 'Harganya langsung kelihatan di pamflet.', 'Warnanya mencolok juga.'],
-  packaging: ['Kemasannya kelihatan rapi.', 'Desain kemasannya agak polos.', 'Kemasannya mirip produk mahal.'],
-  video: ['Detik pertama langsung kelihatan produknya.', 'Videonya agak lambat di awal.', 'Wah, videonya hidup.'],
-};
-const WEIGH_PRICE = ['Harga segini masih masuk lah.', 'Agak mahal sih buat aku.', 'Mending buat beli bakso, sih.'];
-const DECIDE: Record<string, string[]> = {
-  win: ['Masukin keranjang, checkout sekarang.', 'Oke, beli satu dulu.'],
-  pick: ['Simpan dulu di wishlist.', 'Lihat ulasan dulu deh.'],
-  skip: ['Skip dulu.', 'Nanti aja, nunggu promo.'],
-};
-const SAY: Record<string, string[]> = {
-  win: ['Ini sih langsung masuk keranjang.', 'Captionnya kena banget, jadi pengin coba.', 'Harga segini masih masuk akal buatku.'],
-  pick: ['Lumayan menarik, tapi mau lihat ulasan dulu.', 'Aku lebih tertarik yang ini, tapi belum yakin beli.', 'Simpan dulu di wishlist.'],
-  skip: ['Lewat dulu, belum butuh.', 'Kemahalan buat aku.', 'Ongkirnya pasti mahal ke tempatku.', 'Nanti aja deh, nunggu 12.12.'],
+const PHRASES = {
+  id: {
+    see: {
+      photo: ['Fotonya lumayan kelihatan jelas.', 'Hmm, fotonya agak gelap.', 'Produknya kelihatan menggoda.'],
+      poster: ['Pamfletnya rame tulisan.', 'Harganya langsung kelihatan di pamflet.', 'Warnanya mencolok juga.'],
+      packaging: ['Kemasannya kelihatan rapi.', 'Desain kemasannya agak polos.', 'Kemasannya mirip produk mahal.'],
+      video: ['Detik pertama langsung kelihatan produknya.', 'Videonya agak lambat di awal.', 'Wah, videonya hidup.'],
+    } as Record<string, string[]>,
+    weigh: ['Harga segini masih masuk lah.', 'Agak mahal sih buat aku.', 'Mending buat beli bakso, sih.'],
+    decide: {
+      win: ['Masukin keranjang, checkout sekarang.', 'Oke, beli satu dulu.'],
+      pick: ['Simpan dulu di wishlist.', 'Lihat ulasan dulu deh.'],
+      skip: ['Skip dulu.', 'Nanti aja, nunggu promo.'],
+    } as Record<string, string[]>,
+    say: {
+      win: ['Ini sih langsung masuk keranjang.', 'Captionnya kena banget, jadi pengin coba.', 'Harga segini masih masuk akal buatku.'],
+      pick: ['Lumayan menarik, tapi mau lihat ulasan dulu.', 'Aku lebih tertarik yang ini, tapi belum yakin beli.', 'Simpan dulu di wishlist.'],
+      skip: ['Lewat dulu, belum butuh.', 'Kemahalan buat aku.', 'Ongkirnya pasti mahal ke tempatku.', 'Nanti aja deh, nunggu 12.12.'],
+    } as Record<string, string[]>,
+  },
+  en: {
+    see: {
+      photo: ['The photo is pretty clear.', 'Hmm, the photo is a bit dark.', 'The product looks tempting.'],
+      poster: ['The flyer is packed with text.', 'The price jumps right out of the flyer.', 'The colors really pop.'],
+      packaging: ['The packaging looks neat.', 'The packaging design is a bit plain.', 'The packaging looks premium.'],
+      video: ['The product shows up in the first second.', 'The video starts a bit slow.', 'Wow, the video feels alive.'],
+    } as Record<string, string[]>,
+    weigh: ['This price is still okay.', 'A bit pricey for me.', "I'd rather spend it on meatball soup."],
+    decide: {
+      win: ['Into the cart, checking out now.', 'Okay, buying one first.'],
+      pick: ['Saving it to my wishlist.', "I'll check the reviews first."],
+      skip: ['Skipping for now.', "Later, I'll wait for a promo."],
+    } as Record<string, string[]>,
+    say: {
+      win: ['Straight into the cart.', 'The caption really hits, now I want to try it.', 'This price makes sense for me.'],
+      pick: ['Pretty interesting, but I want to read reviews first.', "I like this one more, but I'm not sure I'll buy.", 'Saving it to my wishlist.'],
+      skip: ["Passing for now, don't need it yet.", 'Too pricey for me.', 'Shipping to my place must be expensive.', "Later, I'll wait for 12.12."],
+    } as Record<string, string[]>,
+  },
 };
 
 export function mockCluster(cl: Cluster, samples: Persona[], versions: ContentVersion[], momentIds: string[] = []): ClusterResult {
@@ -149,11 +178,12 @@ export function mockCluster(cl: Cluster, samples: Persona[], versions: ContentVe
     const tone = pick === 'skip' ? 'skip' : pick === best.v.id ? 'win' : 'pick';
     const seen = versions.find((v) => v.id === (pick === 'skip' ? best.v.id : pick))!;
     const k = i + p.id;
+    const P = PHRASES[getLang()];
     return {
       personaId: p.id,
       choice: pick,
-      text: SAY[tone][k % SAY[tone].length],
-      thoughts: [SEE[seen.kind][k % 3], WEIGH_PRICE[(k + (p.incomeTier === 'rendah' ? 1 : 0)) % 3], DECIDE[tone][k % 2]],
+      text: P.say[tone][k % P.say[tone].length],
+      thoughts: [P.see[seen.kind][k % 3], P.weigh[(k + (p.incomeTier === 'rendah' ? 1 : 0)) % 3], P.decide[tone][k % 2]],
     };
   });
 
@@ -164,19 +194,25 @@ export function mockSummary(stats: Stats, versions: ContentVersion[]): Summary {
   const w = versions.find((v) => v.id === stats.winner)!;
   const f = features(w);
   const losingRegions = stats.regions.filter((r) => r.winner !== stats.winner && r.winner !== 'seri');
+  const losingNames = losingRegions.map((r) => regionName({ id: r.regionId, name: r.regionName })).join(', ');
+  const x = num(stats.multiplier, 1);
   return {
-    headline: `Versi ${stats.winner} ${stats.multiplier.toFixed(1).replace('.', ',')}× lebih laku. Yang ini layak dipasang iklan.`,
+    headline: tr(`Version ${stats.winner} sells ${x}× more. This one is worth putting ads behind.`, `Versi ${stats.winner} ${x}× lebih laku. Yang ini layak dipasang iklan.`),
     reasons: [
       reasonFor(f, 0, true),
-      f.visual ? 'Visualnya bantu nahan orang biar nggak scroll lewat' : 'Captionnya tetap jalan walau tanpa visual',
-      `Harga ${formatRupiah(w.price)} masih masuk buat kebanyakan pembeli`,
+      f.visual
+        ? tr('The visual keeps people from scrolling past', 'Visualnya bantu nahan orang biar nggak scroll lewat')
+        : tr('The caption still works without a visual', 'Captionnya tetap jalan walau tanpa visual'),
+      tr(`${formatRupiah(w.price)} is still affordable for most buyers`, `Harga ${formatRupiah(w.price)} masih masuk buat kebanyakan pembeli`),
     ],
     suggestions: [
-      `Pakai caption Versi ${stats.winner} buat konten utama`,
-      f.visual ? 'Coba visual close-up yang lebih terang, biar makin banyak yang klik' : 'Tambahin foto produk yang terang dan close-up',
+      tr(`Use Version ${stats.winner}'s caption for your main content`, `Pakai caption Versi ${stats.winner} buat konten utama`),
+      f.visual
+        ? tr('Try a brighter close-up visual to get even more clicks', 'Coba visual close-up yang lebih terang, biar makin banyak yang klik')
+        : tr('Add a bright, close-up product photo', 'Tambahin foto produk yang terang dan close-up'),
       losingRegions.length
-        ? `Bikin versi khusus buat ${losingRegions.map((r) => r.regionName).join(', ')}`
-        : 'Coba tes harga sedikit lebih murah, siapa tahu makin banyak yang checkout',
+        ? tr(`Make a dedicated version for ${losingNames}`, `Bikin versi khusus buat ${losingNames}`)
+        : tr('Try testing a slightly lower price; more people might check out', 'Coba tes harga sedikit lebih murah, siapa tahu makin banyak yang checkout'),
     ],
     source: 'mock',
   };
@@ -187,22 +223,30 @@ export function mockCritique(stats: Stats, versions: ContentVersion[]): Critique
   const others = versions.filter((v) => v.id !== w.id);
   const wf = features(w);
   const skipShare = stats.total ? stats.skipped / stats.total : 0;
-  const losing = stats.regions.filter((r) => r.winner !== stats.winner && r.winner !== 'seri').map((r) => r.regionName);
+  const losing = stats.regions
+    .filter((r) => r.winner !== stats.winner && r.winner !== 'seri')
+    .map((r) => regionName({ id: r.regionId, name: r.regionName }));
   const notes: string[] = [];
-  notes.push(`${Math.round(skipShare * 100)}% pembeli langsung scroll lewat. ${w.kind === 'video' ? '3 detik pertama harus langsung nunjukin produk.' : 'Visual pertama harus lebih nendang.'}`);
-  if (wf.humor || wf.sensory) notes.push(`Kalimat di Versi ${w.id} itu kuat, pertahankan.`);
-  else notes.push(`Caption Versi ${w.id} masih datar. Tambahin satu kata yang bikin kebayang rasanya.`);
+  const skipPct = Math.round(skipShare * 100);
+  notes.push(
+    w.kind === 'video'
+      ? tr(`${skipPct}% of shoppers scrolled right past. The first 3 seconds must show the product.`, `${skipPct}% pembeli langsung scroll lewat. 3 detik pertama harus langsung nunjukin produk.`)
+      : tr(`${skipPct}% of shoppers scrolled right past. The first visual needs more punch.`, `${skipPct}% pembeli langsung scroll lewat. Visual pertama harus lebih nendang.`),
+  );
+  if (wf.humor || wf.sensory) notes.push(tr(`The line in Version ${w.id} is strong. Keep it.`, `Kalimat di Versi ${w.id} itu kuat, pertahankan.`));
+  else notes.push(tr(`Version ${w.id}'s caption is still flat. Add one word that makes people imagine the taste.`, `Caption Versi ${w.id} masih datar. Tambahin satu kata yang bikin kebayang rasanya.`));
   const sensitive = stats.regions.filter((r) => r.regionId !== 'jawa' && r.winner !== stats.winner).length > 0;
-  if (sensitive || losing.length) notes.push(`${losing.length ? losing.join(', ') : 'Luar Jawa'} lebih peka harga. Coba turunin sedikit.`);
-  if (!wf.trust) notes.push('Belum ada alasan buat percaya. Sebut bahan atau cara bikinnya.');
+  const where = losing.length ? losing.join(', ') : tr('Outside Java', 'Luar Jawa');
+  if (sensitive || losing.length) notes.push(tr(`${where} is more price-sensitive. Try lowering it a bit.`, `${where} lebih peka harga. Coba turunin sedikit.`));
+  if (!wf.trust) notes.push(tr('No reason to trust it yet. Mention the ingredients or how it is made.', 'Belum ada alasan buat percaya. Sebut bahan atau cara bikinnya.'));
 
   // Pinjam satu frasa rasa dari versi lain (mis. "pedasnya nampol") kalau pemenang belum punya.
   const segments = others.flatMap((o) => o.caption.split(/[,.!?]/).map((x) => x.trim()));
   const fresh = (seg: string) => seg.length > 3 && !w.caption.toLowerCase().includes(seg.toLowerCase());
   const borrowed =
-    (!wf.sensory && segments.find((seg) => /pedas|nampol|gurih|renyah|manis|nagih/i.test(seg) && fresh(seg))) ||
-    (!wf.humor && segments.find((seg) => /habis|sebakul|nambah|candu/i.test(seg) && fresh(seg))) ||
-    segments.find((seg) => /tanpa pengawet|asli|halal|alami/i.test(seg) && fresh(seg));
+    (!wf.sensory && segments.find((seg) => /pedas|nampol|gurih|renyah|manis|nagih|spicy|savory|crispy|sweet/i.test(seg) && fresh(seg))) ||
+    (!wf.humor && segments.find((seg) => /habis|sebakul|nambah|candu|gone|whole pot|addictive/i.test(seg) && fresh(seg))) ||
+    segments.find((seg) => /tanpa pengawet|asli|halal|alami|no preservatives|real|natural/i.test(seg) && fresh(seg));
   const extra = borrowed ? ` ${borrowed[0].toUpperCase()}${borrowed.slice(1)}.` : '';
   const caption = `${w.caption.trim().replace(/[.!]?$/, '.')}${extra}`.slice(0, 120);
   const price = Math.max(1000, Math.round((w.price * (losing.length ? 0.93 : 0.97)) / 500) * 500);
@@ -212,7 +256,10 @@ export function mockCritique(stats: Stats, versions: ContentVersion[]): Critique
     versionC: {
       caption,
       price,
-      visualTip: w.kind === 'video' ? 'Buka video dengan close-up produk di detik pertama, lalu suapan pertama.' : 'Foto close-up, cahaya terang dari samping, latar polos.',
+      visualTip:
+        w.kind === 'video'
+          ? tr('Open with a product close-up in the first second, then the first bite.', 'Buka video dengan close-up produk di detik pertama, lalu suapan pertama.')
+          : tr('Close-up photo, bright side lighting, plain background.', 'Foto close-up, cahaya terang dari samping, latar polos.'),
     },
     source: 'mock',
   };
@@ -221,14 +268,32 @@ export function mockCritique(stats: Stats, versions: ContentVersion[]): Critique
 export function mockAsk(p: Persona, a: Assignment | undefined, versions: ContentVersion[], question: string): string {
   const q = question.toLowerCase();
   const chosen = a && a.choice !== 'skip' ? versions.find((v) => v.id === a.choice) : undefined;
-  if (q.includes('ai') && (q.includes('kamu') || q.includes('robot'))) return `Iya, aku persona sintetis. Tapi jawabanku disusun dari profil ${p.occupation} umur ${p.age} di ${p.city}.`;
-  if (q.includes('harga') || q.includes('mahal') || q.includes('berapa')) {
+  const job = occLabel(p.occupation);
+  if (/\bai\b|robot|bot\b/.test(q))
+    return tr(
+      `Yes, I'm a synthetic persona. But my answers come from the profile of a ${p.age}-year-old ${job} in ${p.city}.`,
+      `Iya, aku persona sintetis. Tapi jawabanku disusun dari profil ${job} umur ${p.age} di ${p.city}.`,
+    );
+  if (/harga|mahal|berapa|price|expensive|cost|how much/.test(q)) {
     const target = chosen?.price ?? versions[0].price;
     const ok = Math.round((target * (p.incomeTier === 'rendah' ? 0.85 : 0.95)) / 1000) * 1000;
-    return `Jujur, buat aku yang ${p.occupation} di ${p.city}, ${formatRupiah(ok)} lebih masuk. Apalagi kalau ongkirnya murah.`;
+    return tr(
+      `Honestly, as a ${job} in ${p.city}, ${formatRupiah(ok)} works better for me. Especially if shipping is cheap.`,
+      `Jujur, buat aku yang ${job} di ${p.city}, ${formatRupiah(ok)} lebih masuk. Apalagi kalau ongkirnya murah.`,
+    );
   }
   if (!a || a.choice === 'skip')
-    return `Tadi aku skip. ${p.incomeTier === 'rendah' ? 'Lagi hemat, ' : ''}belum ada yang bikin aku berhenti scroll. Kalau fotonya lebih menggoda dan ada promo, mungkin aku lirik.`;
-  if (a.bought) return `Aku beli Versi ${a.choice}. "${chosen?.caption.slice(0, 40)}…" itu kena banget, langsung kebayang. Harganya juga masih oke.`;
-  return `Aku tertarik Versi ${a.choice}, tapi belum beli. Mau lihat ulasan dulu, takut rasanya nggak sesuai foto.`;
+    return tr(
+      `I skipped it. ${p.incomeTier === 'rendah' ? "I'm saving money, and " : ''}nothing made me stop scrolling. A more tempting photo and a promo might get my attention.`,
+      `Tadi aku skip. ${p.incomeTier === 'rendah' ? 'Lagi hemat, ' : ''}belum ada yang bikin aku berhenti scroll. Kalau fotonya lebih menggoda dan ada promo, mungkin aku lirik.`,
+    );
+  if (a.bought)
+    return tr(
+      `I bought Version ${a.choice}. "${chosen?.caption.slice(0, 40)}…" really hit, I could picture it right away. The price is fine too.`,
+      `Aku beli Versi ${a.choice}. "${chosen?.caption.slice(0, 40)}…" itu kena banget, langsung kebayang. Harganya juga masih oke.`,
+    );
+  return tr(
+    `I like Version ${a.choice}, but haven't bought it. I want to read reviews first, in case it doesn't taste like the photo.`,
+    `Aku tertarik Versi ${a.choice}, tapi belum beli. Mau lihat ulasan dulu, takut rasanya nggak sesuai foto.`,
+  );
 }

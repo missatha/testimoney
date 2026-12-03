@@ -106,24 +106,29 @@ The viral factor is reported as $K = p \cdot c \cdot d \cdot q$. Here *p* is the
 | Layer | Components | Status |
 |---|---|---|
 | Data Intelligence | BPS (2026 population, Susenas expenditure, E-Commerce Statistics) and APJII (2025 internet penetration) | Available |
-| Trend Radar | Shopping-moment calendar (Harbolnas, payday, Christmas, Ramadan, Eid) | Available; search-trend integration in development |
+| Trend Radar | Shopping-moment calendar and trend vs viral-spike classifier | Available; automatic trend feeds in development |
 | Consumer Digital Twin | Synthetic population across 7 regions, 34 provinces | Available |
-| Market Simulation | Material testing, dynamic pricing, competition, diffusion, regional, crisis | Available |
-| Decision Engine | Critic Agent and Autopilot | Available |
+| Market Simulation | Material and packaging testing, dynamic pricing, competition, diffusion, regional, crisis, seasonal demand | Available |
+| Decision Engine | Critic Agent, Autopilot, and Product-Market Fit Finder | Available |
 
 ## 5. Features
 
-| Module | Function |
-|---|---|
-| Arena | Tests 2–3 multimodal material variants against the panel and shows each consumer's decision |
-| Consumer profile | Demographic attributes, reasoning chain, and interactive interviews with personas |
-| Critic Agent | Evaluates materials, flags risky claims (health, halal, BPOM), and drafts improved variants for retesting |
-| Dynamic Pricing | Demand and profit curves across Rp15,000–Rp100,000, accounting for COGS, marketplace fees, promotion costs, and break-even |
-| Competitor War | Choice share against competitor products under price-cut, discount, and bundling scenarios |
-| Viral & Launch | 30-day sales projection, referral contribution, and likely promoter segments |
-| Regional | Cross-region response comparison and message adjustments based on purchasing power and access data |
-| Crisis | Impact of price increases, negative reviews, stock disruptions, and higher shipping costs |
-| Autopilot | Recommendations on segments, price, channels, per-region budget allocation, and expansion opportunities |
+| No. | Feature | Function | Location in app |
+|---|---|---|---|
+| 1 | Consumer Digital Twin | Synthetic population of Indonesian consumers (BPS, APJII) | Crowd, Arena |
+| 2 | Trend Radar | Trend vs viral-spike classification from search-interest data, plus a shopping-moment calendar | Strategy Lab → Trend Radar |
+| 3 | Competitor War Simulator | Choice share against a competitor under price-cut, discount, and bundling scenarios | Strategy Lab → Competitor War |
+| 4 | Dynamic Pricing Simulator | Demand and profit curves, accounting for COGS, marketplace fees, promotion costs, and break-even | Strategy Lab → Dynamic Pricing |
+| 5 | Cultural & Regional Intelligence | Per-region drivers measured from the simulation and BPS/APJII indicators, with region-specific messaging | Strategy Lab → Regional |
+| 6 | Viral & Word-of-Mouth Simulator | Referral diffusion and viral factor *K* | Strategy Lab → Viral & Launch |
+| 7 | Marketing Strategy Autopilot | Segment, price, content, channel, and per-region budget recommendations | Strategy Lab → Autopilot |
+| 8 | Product-Market Fit Finder | Ranks region × age segments by purchase rate | Strategy Lab → Autopilot |
+| 9 | Launch Simulator | 30-day sales projection from ads, influencers, and referrals | Strategy Lab → Viral & Launch |
+| 10 | Seasonal Demand Simulator | Change in purchase intent at upcoming moments vs today | Strategy Lab → Trend Radar |
+| 11 | Crisis Simulator | Impact of price increases, negative reviews, stock-outs, and higher shipping costs | Strategy Lab → Crisis |
+| 12 | Packaging Intelligence | Packaging shelf test on the panel, thumbnail legibility preview, and label compliance checklist (BPOM Regulation No. 31/2018) | Arena, Strategy Lab → Packaging |
+
+Supporting modules: **Arena** (multimodal testing of 2–3 variants with each shopper's decision), **Critic Agent** (critique, risky-claim detection, and an improved Version C for retesting), and a **bilingual UI** (English by default, Indonesian on toggle).
 
 ## 6. Implementation
 
@@ -149,6 +154,7 @@ components/   Arena, results, Strategy Lab, Crowd, and map UI
 lib/          synthetic population, choice model, strategy, moments, claim detection, LLM integration
 data/         demographic data and map geometry
 scripts/      BPS data import helpers
+design/       UI mockups (design canvas export)
 ```
 
 ## 7. Validation and Testing Plan

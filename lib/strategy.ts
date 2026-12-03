@@ -2,6 +2,8 @@
  * Modul Strategy Lab: harga, kompetitor, viral & peluncuran, krisis, regional, autopilot, trend radar.
  * Semua angka adalah INDIKATOR SIMULASI, bukan prediksi penjualan nyata.
  */
+import { getLang, tr } from './lang';
+import { regionName } from './labels';
 import { REGIONS, regionById } from './data';
 import { simulateMarket, type Offer } from './engine';
 import type { Assignment, Cluster, ClusterResult, ContentVersion, Persona } from './types';
@@ -28,7 +30,7 @@ export function pricingSweep(clusters: Cluster[], v: ContentVersion, moments: st
   const points: PricePoint[] = [];
   const unitsPerOrder = c.bundle ? 1.7 : 1;
   for (let price = min; price <= max; price += step) {
-    const offer: Offer = { id: 'ours', label: 'Kita', version: v, price, discount: c.discount, bundle: c.bundle, refPrice: v.price };
+    const offer: Offer = { id: 'ours', label: tr('Us', 'Kita'), version: v, price, discount: c.discount, bundle: c.bundle, refPrice: v.price };
     const r = simulateMarket(clusters, [offer], moments, calib);
     const buyRate = r.buy.ours;
     const sellPrice = price * (1 - c.discount) * (c.bundle ? 0.9 : 1);
@@ -71,7 +73,7 @@ export function competitorWar(
   const compVersion: ContentVersion = { id: 'A', kind: 'photo', caption: comp.caption, price: comp.price, image: comp.hasVisual ? 'omitted' : undefined };
   const run = (label: string, compPrice: number, our: Partial<Offer>): WarScenario => {
     const offers: Offer[] = [
-      { id: 'ours', label: 'Kita', version: ours, price: ours.price, ...our },
+      { id: 'ours', label: tr('Us', 'Kita'), version: ours, price: ours.price, ...our },
       { id: 'comp', label: comp.name, version: compVersion, price: compPrice },
     ];
     const r = simulateMarket(clusters, offers, moments, calib);
@@ -81,15 +83,15 @@ export function competitorWar(
       ourShare: share(r.buy),
       ourBuy: r.buy.ours,
       compBuy: r.buy.comp,
-      regions: Object.entries(r.byRegion).map(([id, x]) => ({ regionId: id, name: regionById(id).name, ourShare: share(x.buy) })),
+      regions: Object.entries(r.byRegion).map(([id, x]) => ({ regionId: id, name: regionName(regionById(id)), ourShare: share(x.buy) })),
     };
   };
   const dropped = Math.round(comp.price * (1 - opts.compDrop));
   return [
-    run('Kondisi sekarang', comp.price, {}),
-    run(`Kompetitor turun harga ${Math.round(opts.compDrop * 100)}%`, dropped, {}),
-    run(`Mereka turun, kita diskon ${Math.round(opts.ourDiscount * 100)}%`, dropped, { discount: opts.ourDiscount }),
-    run('Mereka turun, kita bundling beli 2', dropped, { bundle: true }),
+    run(tr('Current situation', 'Kondisi sekarang'), comp.price, {}),
+    run(tr(`Competitor cuts price ${Math.round(opts.compDrop * 100)}%`, `Kompetitor turun harga ${Math.round(opts.compDrop * 100)}%`), dropped, {}),
+    run(tr(`They cut, we discount ${Math.round(opts.ourDiscount * 100)}%`, `Mereka turun, kita diskon ${Math.round(opts.ourDiscount * 100)}%`), dropped, { discount: opts.ourDiscount }),
+    run(tr('They cut, we bundle buy-2', 'Mereka turun, kita bundling beli 2'), dropped, { bundle: true }),
   ];
 }
 
@@ -131,7 +133,7 @@ export function viralSim(personas: Persona[], assignments: Map<number, Assignmen
   // Segmen promotor: pembeli × peluang merekomendasikan, per wilayah dan usia.
   const seg: Record<string, number> = {};
   buyers.forEach((p) => {
-    const k = `${regionById(p.regionId).name} · ${p.ageBand}`;
+    const k = `${regionName(regionById(p.regionId))} · ${p.ageBand}`;
     seg[k] = (seg[k] ?? 0) + (PROMOTE[p.ageBand] ?? 0.2);
   });
   const promoters = Object.entries(seg)
@@ -143,13 +145,29 @@ export function viralSim(personas: Persona[], assignments: Map<number, Assignmen
 
 /* ---------- Crisis ---------- */
 export function crisisScenarios(clusters: Cluster[], v: ContentVersion, moments: string[], calib: number) {
-  const base: Offer = { id: 'ours', label: 'Kita', version: v, price: v.price };
+  const base: Offer = { id: 'ours', label: tr('Us', 'Kita'), version: v, price: v.price };
   const list: { label: string; offer: Offer; fix: string }[] = [
-    { label: 'Normal', offer: base, fix: '' },
-    { label: 'Harga naik 15%', offer: { ...base, price: Math.round(v.price * 1.15) }, fix: 'Naikkan bertahap dan beri bonus kecil, atau tawarkan ukuran lebih kecil.' },
-    { label: 'Ulasan buruk viral', offer: { ...base, appeal: -0.35 }, fix: 'Balas cepat dan terbuka, tampilkan ulasan positif terbaru, beri garansi uang kembali.' },
-    { label: 'Stok habis / kirim telat', offer: { ...base, appeal: -0.25 }, fix: 'Buka pre-order dengan tanggal kirim jelas, kasih kompensasi ongkir.' },
-    { label: 'Ongkir ke luar Jawa naik', offer: { ...base, outsideJavaPenalty: 0.3 }, fix: 'Subsidi ongkir untuk luar Jawa atau titip ke gudang marketplace regional.' },
+    { label: tr('Normal', 'Normal'), offer: base, fix: '' },
+    {
+      label: tr('Price up 15%', 'Harga naik 15%'),
+      offer: { ...base, price: Math.round(v.price * 1.15) },
+      fix: tr('Raise it gradually with a small bonus, or offer a smaller size.', 'Naikkan bertahap dan beri bonus kecil, atau tawarkan ukuran lebih kecil.'),
+    },
+    {
+      label: tr('Bad review goes viral', 'Ulasan buruk viral'),
+      offer: { ...base, appeal: -0.35 },
+      fix: tr('Reply quickly and openly, show recent positive reviews, offer a money-back guarantee.', 'Balas cepat dan terbuka, tampilkan ulasan positif terbaru, beri garansi uang kembali.'),
+    },
+    {
+      label: tr('Out of stock / late shipping', 'Stok habis / kirim telat'),
+      offer: { ...base, appeal: -0.25 },
+      fix: tr('Open pre-orders with a clear ship date and compensate shipping.', 'Buka pre-order dengan tanggal kirim jelas, kasih kompensasi ongkir.'),
+    },
+    {
+      label: tr('Shipping outside Java goes up', 'Ongkir ke luar Jawa naik'),
+      offer: { ...base, outsideJavaPenalty: 0.3 },
+      fix: tr('Subsidize shipping outside Java or stock at a regional marketplace warehouse.', 'Subsidi ongkir untuk luar Jawa atau titip ke gudang marketplace regional.'),
+    },
   ];
   const results = list.map((x) => ({ ...x, r: simulateMarket(clusters, [x.offer], moments, calib) }));
   const b = results[0].r;
@@ -158,7 +176,7 @@ export function crisisScenarios(clusters: Cluster[], v: ContentVersion, moments:
     Object.entries(r.byRegion).forEach(([id, reg]) => {
       const before = b.byRegion[id]?.buy.ours ?? 0;
       const drop = before ? 1 - reg.buy.ours / before : 0;
-      if (drop > worst.drop) worst = { name: regionById(id).name, drop };
+      if (drop > worst.drop) worst = { name: regionName(regionById(id)), drop };
     });
     return { label, fix, buyRate: r.buy.ours, change: b.buy.ours ? r.buy.ours / b.buy.ours - 1 : 0, worst };
   });
@@ -170,10 +188,29 @@ export function regionalCaption(caption: string, regionId: string, price: number
   const city = r.provinces.slice().sort((a, b) => b.population - a.population)[0].cities[0];
   const ratio = price / (r.spendingPerCapita / 30);
   const base = caption.trim().replace(/[.!]?$/, '.');
-  if (regionId === 'jawa') return { city, caption: `${base} Pesan sebelum jam 3, sampai besok.`, tip: 'Pasar paling ramai: tonjolkan kecepatan kirim dan promo.' };
-  if (r.internetRate < 0.5) return { city, caption: `${base} Bisa kirim ke ${city}, dikemas aman tahan perjalanan jauh.`, tip: 'Akses belanja online lebih terbatas: yakinkan soal pengiriman dan ketahanan produk.' };
-  if (ratio > 0.55) return { city, caption: `${base} Ada ukuran hemat buat coba dulu.`, tip: 'Harga terasa lebih berat di sini: tawarkan ukuran kecil atau bundling.' };
-  return { city, caption: `${base} Kirim ke ${city} 2–4 hari, ongkir dibantu.`, tip: 'Ongkir dan lama kirim jadi pertimbangan: sebutkan estimasi dan subsidi ongkir.' };
+  if (regionId === 'jawa')
+    return {
+      city,
+      caption: `${base} ${tr('Order before 3 pm, arrives tomorrow.', 'Pesan sebelum jam 3, sampai besok.')}`,
+      tip: tr('Busiest market: highlight fast shipping and promos.', 'Pasar paling ramai: tonjolkan kecepatan kirim dan promo.'),
+    };
+  if (r.internetRate < 0.5)
+    return {
+      city,
+      caption: `${base} ${tr(`Ships to ${city}, packed to survive long trips.`, `Bisa kirim ke ${city}, dikemas aman tahan perjalanan jauh.`)}`,
+      tip: tr('Online shopping access is more limited: reassure on delivery and durability.', 'Akses belanja online lebih terbatas: yakinkan soal pengiriman dan ketahanan produk.'),
+    };
+  if (ratio > 0.55)
+    return {
+      city,
+      caption: `${base} ${tr('Try our budget size first.', 'Ada ukuran hemat buat coba dulu.')}`,
+      tip: tr('The price feels heavier here: offer a smaller size or a bundle.', 'Harga terasa lebih berat di sini: tawarkan ukuran kecil atau bundling.'),
+    };
+  return {
+    city,
+    caption: `${base} ${tr(`Ships to ${city} in 2–4 days, shipping subsidized.`, `Kirim ke ${city} 2–4 hari, ongkir dibantu.`)}`,
+    tip: tr('Shipping cost and time matter: state the estimate and shipping subsidy.', 'Ongkir dan lama kirim jadi pertimbangan: sebutkan estimasi dan subsidi ongkir.'),
+  };
 }
 
 /* ---------- Autopilot (PMF finder, kanal, anggaran, ekspansi) ---------- */
@@ -182,6 +219,12 @@ const CHANNEL: Record<string, string> = {
   '18-24': 'TikTok Shop + konten video pendek',
   '25-34': 'Shopee/Tokopedia + Instagram Reels',
   '35-44': 'Shopee + WhatsApp grup/Status',
+  '45+': 'WhatsApp + Facebook Marketplace',
+};
+const CHANNEL_EN: Record<string, string> = {
+  '18-24': 'TikTok Shop + short-form video',
+  '25-34': 'Shopee/Tokopedia + Instagram Reels',
+  '35-44': 'Shopee + WhatsApp groups/Status',
   '45+': 'WhatsApp + Facebook Marketplace',
 };
 
@@ -200,7 +243,7 @@ export function autopilot(args: {
     .map((c) => {
       const members = personas.filter((p) => p.clusterId === c.id);
       const buyers = members.filter((p) => assignments.get(p.id)?.bought).length;
-      return { id: c.id, label: `${c.regionName} · ${c.ageBand}`, regionId: c.regionId, ageBand: c.ageBand, size: members.length, rate: members.length ? buyers / members.length : 0 };
+      return { id: c.id, label: `${regionName({ id: c.regionId, name: c.regionName })} · ${c.ageBand}`, regionId: c.regionId, ageBand: c.ageBand, size: members.length, rate: members.length ? buyers / members.length : 0 };
     })
     .filter((s) => s.size >= 20)
     .sort((a, b) => b.rate * Math.sqrt(b.size) - a.rate * Math.sqrt(a.size));
@@ -212,7 +255,7 @@ export function autopilot(args: {
     x.n++;
     if (assignments.get(p.id)?.bought) x.buyers++;
   });
-  const regions = Object.entries(regionRate).map(([id, x]) => ({ id, name: regionById(id).name, rate: x.n ? x.buyers / x.n : 0, share: x.n / personas.length }));
+  const regions = Object.entries(regionRate).map(([id, x]) => ({ id, name: regionName(regionById(id)), rate: x.n ? x.buyers / x.n : 0, share: x.n / personas.length }));
   const weight = regions.map((r) => Math.max(0, r.rate * Math.max(1, marginPerUnit)) * Math.sqrt(r.share));
   const wsum = weight.reduce((a, b) => a + b, 0) || 1;
   const allocation = regions
@@ -236,7 +279,7 @@ export function autopilot(args: {
     targets: top,
     price: bestPrice,
     caption: winner.caption,
-    channel: CHANNEL[mainAge],
+    channel: getLang() === 'en' ? CHANNEL_EN[mainAge] : CHANNEL[mainAge],
     mainAge,
     allocation,
     expansion,
@@ -255,32 +298,35 @@ export interface TrendEvent {
   momentId?: string;
 }
 
-export function trendCalendar(today = new Date()): (TrendEvent & { days: number; phase: string })[] {
+export function trendCalendar(today = new Date()): (TrendEvent & { days: number; phase: string; phaseLabel: string })[] {
   const y = today.getFullYear();
   const ev: TrendEvent[] = [];
   for (const yr of [y, y + 1]) {
     ev.push(
-      { id: `1212-${yr}`, label: 'Harbolnas 12.12', date: new Date(yr, 11, 12), categories: 'Semua kategori, terutama promo', momentId: 'harbolnas' },
-      { id: `natal-${yr}`, label: 'Natal', date: new Date(yr, 11, 25), categories: 'Bahan kue, hampers, fashion', momentId: 'natal' },
-      { id: `ny-${yr}`, label: 'Tahun baru', date: new Date(yr + 1, 0, 1), categories: 'Makanan pesta, BBQ, snack' },
+      { id: `1212-${yr}`, label: 'Harbolnas 12.12', date: new Date(yr, 11, 12), categories: tr('All categories, especially promos', 'Semua kategori, terutama promo'), momentId: 'harbolnas' },
+      { id: `natal-${yr}`, label: tr('Christmas', 'Natal'), date: new Date(yr, 11, 25), categories: tr('Baking supplies, hampers, fashion', 'Bahan kue, hampers, fashion'), momentId: 'natal' },
+      { id: `ny-${yr}`, label: tr('New Year', 'Tahun baru'), date: new Date(yr + 1, 0, 1), categories: tr('Party food, BBQ, snacks', 'Makanan pesta, BBQ, snack') },
     );
-    for (let m = 0; m < 12; m++) ev.push({ id: `gaji-${yr}-${m}`, label: 'Gajian', date: new Date(yr, m, 25), categories: 'Semua kategori', momentId: 'gajian' });
+    for (let m = 0; m < 12; m++) ev.push({ id: `gaji-${yr}-${m}`, label: tr('Payday', 'Gajian'), date: new Date(yr, m, 25), categories: tr('All categories', 'Semua kategori'), momentId: 'gajian' });
   }
   ev.push(
-    { id: 'imlek-2027', label: 'Imlek', date: new Date(2027, 1, 6), categories: 'Kue, hampers, dekorasi merah' },
-    { id: 'ramadan-2027', label: 'Awal Ramadan', date: new Date(2027, 1, 8), approx: true, categories: 'Takjil, sirup, kurma, fashion muslim' },
-    { id: 'lebaran-2027', label: 'Lebaran', date: new Date(2027, 2, 10), approx: true, categories: 'Kue kering, hampers, baju lebaran' },
+    { id: 'imlek-2027', label: tr('Chinese New Year', 'Imlek'), date: new Date(2027, 1, 6), categories: tr('Cakes, hampers, red decorations', 'Kue, hampers, dekorasi merah') },
+    { id: 'ramadan-2027', label: tr('Ramadan begins', 'Awal Ramadan'), date: new Date(2027, 1, 8), approx: true, categories: tr('Iftar snacks, syrup, dates, Muslim fashion', 'Takjil, sirup, kurma, fashion muslim') },
+    { id: 'lebaran-2027', label: tr('Eid al-Fitr', 'Lebaran'), date: new Date(2027, 2, 10), approx: true, categories: tr('Cookies, hampers, Eid clothes', 'Kue kering, hampers, baju lebaran') },
   );
   const DAY = 86400000;
   return ev
     .map((e) => {
       const days = Math.round((e.date.getTime() - new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()) / DAY);
       const phase = days < -3 ? 'lewat' : days <= 0 ? 'puncak' : days <= 7 ? 'menjelang puncak' : days <= 21 ? 'mulai naik' : 'masih jauh';
-      return { ...e, days, phase };
+      const phaseLabel = (
+        { lewat: tr('passed', 'lewat'), puncak: tr('peak', 'puncak'), 'menjelang puncak': tr('almost peak', 'menjelang puncak'), 'mulai naik': tr('rising', 'mulai naik'), 'masih jauh': tr('far off', 'masih jauh') } as Record<string, string>
+      )[phase];
+      return { ...e, days, phase, phaseLabel };
     })
     .filter((e) => e.days >= -3 && e.days <= 110)
     .sort((a, b) => a.days - b.days)
-    .filter((e, i, arr) => e.label !== 'Gajian' || arr.findIndex((x) => x.label === 'Gajian') === i);
+    .filter((e, i, arr) => !e.id.startsWith('gaji-') || arr.findIndex((x) => x.id.startsWith('gaji-')) === i);
 }
 
 /* ---------- Review generator ---------- */
@@ -295,4 +341,4 @@ export function predictReviews(results: ClusterResult[], personas: Persona[], as
   };
 }
 
-export const REGION_NAMES = Object.fromEntries(REGIONS.map((r) => [r.id, r.name]));
+export const regionNames = () => Object.fromEntries(REGIONS.map((r) => [r.id, regionName(r)]));

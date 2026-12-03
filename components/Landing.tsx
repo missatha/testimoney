@@ -5,6 +5,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { META, REGIONS, formatRupiah, regionPopulation } from '@/lib/data';
 import { buildPanel } from '@/lib/personas';
 import type { Persona } from '@/lib/types';
+import { useT } from '@/lib/i18n';
+import { flavorOf, occLabel, regionName, tierLabel } from '@/lib/labels';
 import { Portrait } from './Faces';
 import HowStory from './HowStory';
 import IndonesiaMap from './IndonesiaMap';
@@ -14,13 +16,14 @@ import SiteNav from './SiteNav';
 
 const HERO_COLORS = ['#1E3A8A', '#F59E0B', '#D6D3D1', '#F59E0B', '#1E3A8A', '#F59E0B', '#D6D3D1', '#F59E0B'];
 const HERO_BUBBLES = [
-  { text: 'Fotonya bikin ngiler, checkout ah.', who: 'Putri, 19 · Bandung', side: 'left' },
-  { text: 'Rp29 ribu? Masih masuk akal.', who: 'Rina, 31 · Surabaya', side: 'right' },
-  { text: 'Lewat dulu, ongkir ke sini mahal.', who: 'Yohanes, 38 · Jayapura', side: 'left' },
+  { en: 'That photo makes me hungry. Checking out.', id: 'Fotonya bikin ngiler, checkout ah.', who: 'Putri, 19 · Bandung', side: 'left' },
+  { en: 'Rp29k? Still reasonable.', id: 'Rp29 ribu? Masih masuk akal.', who: 'Rina, 31 · Surabaya', side: 'right' },
+  { en: 'Skip for now, shipping here is pricey.', id: 'Lewat dulu, ongkir ke sini mahal.', who: 'Yohanes, 38 · Jayapura', side: 'left' },
 ];
 
 
 export default function Landing() {
+  const { t } = useT();
   const [loading, setLoading] = useState(true);
   const [hover, setHover] = useState<string | null>(null);
   const [flipped, setFlipped] = useState<number | null>(null);
@@ -73,15 +76,18 @@ export default function Landing() {
       {/* HERO */}
       <header className="hero">
         <div className="hero-copy">
-          <span className="eyebrow">Buat seller yang capek nebak</span>
+          <span className="eyebrow">{t('For sellers tired of guessing', 'Buat seller yang capek nebak')}</span>
           <h1 className="hero-title">
-            Jangan nebak.
+            {t('Less guessing,', 'Jangan nebak.')}
             <br />
-            Tanya dulu <span className="hl">1.000 pembeli.</span>
+            {t('', 'Tanya dulu ')}
+            <span className="hl">{t('more cashing.', '1.000 pembeli.')}</span>
           </h1>
           <p className="hero-sub">
-            Upload foto, caption, sama harga. Ribuan pembeli &ldquo;jadi-jadian&rdquo; dari Aceh sampai Papua kasih penilaian jujur,
-            sebelum kamu keluar duit buat iklan.
+            {t(
+              'Test your photo, caption, and price on 1,000 synthetic shoppers modeled on BPS population data, from Aceh to Papua, before you spend on ads.',
+              'Upload foto, caption, sama harga. Ribuan pembeli “jadi-jadian” dari Aceh sampai Papua kasih penilaian jujur, sebelum kamu keluar duit buat iklan.'
+            )}
           </p>
           <div className="hero-cta">
             <Link href="/uji" className="btn">
@@ -104,7 +110,7 @@ export default function Landing() {
           </div>
           {HERO_BUBBLES.map((b, i) => (
             <div key={i} className={`hero-bubble ${b.side}`} style={{ animationDelay: `${i * 0.9 + 0.4}s`, top: `${14 + i * 30}%` }}>
-              <p>&ldquo;{b.text}&rdquo;</p>
+              <p>&ldquo;{t(b.en, b.id)}&rdquo;</p>
               <span>{b.who}</span>
             </div>
           ))}
@@ -113,41 +119,61 @@ export default function Landing() {
 
       {/* MASALAH */}
       <section id="masalah" className="lsec">
-        <span className="eyebrow">Drama seller</span>
-        <h2 className="lh2">Posting, bakar iklan, terus… sepi.</h2>
+        <span className="eyebrow">{t('The seller struggle', 'Drama seller')}</span>
+        <h2 className="lh2">{t('Ad spend shouldn’t run on intuition.', 'Posting, bakar iklan, terus… sepi.')}</h2>
         <p className="lsub">
-          Foto yang mana? Caption apa? Harga berapa? Biasanya diputusin pakai feeling. Kalau feeling-nya meleset, saldo iklan yang
-          jadi korban.
+          {t(
+            'Which photo, which caption, what price? Most small sellers decide by intuition, and when it is wrong, the ad budget absorbs the cost.',
+            'Foto yang mana? Caption apa? Harga berapa? Biasanya diputusin pakai feeling. Kalau feeling-nya meleset, saldo iklan yang jadi korban.'
+          )}
         </p>
         <div className="grid3" style={{ marginTop: 24 }}>
-          <Stat big="25 juta" label="UMKM udah jualan online. Saingannya banyak banget." src="Kementerian UMKM, Nov 2025" />
-          <Stat big="s.d. 30%" label="omzet bisa kepotong biaya marketplace. Salah langkah dikit, tekor." src="Katadata, Mei 2026" />
-          <Stat big="Berminggu-minggu" label="lamanya riset pasar cara lama. Keburu trennya lewat." src="Survei & focus group" />
+          <Stat
+            big={t('25 million', '25 juta')}
+            label={t('MSMEs already sell online. The competition is huge.', 'UMKM udah jualan online. Saingannya banyak banget.')}
+            src={t('Ministry of MSMEs, Nov 2025', 'Kementerian UMKM, Nov 2025')}
+          />
+          <Stat
+            big={t('Platform fees', 'Biaya platform')}
+            label={t('can squeeze thin margins. One wrong move and you lose money.', 'bisa menggerus margin tipis. Salah langkah dikit, tekor.')}
+            src={t('Kemkomdigi press release, May 2026', 'Siaran pers Kemkomdigi, Mei 2026')}
+          />
+          <Stat
+            big={t('Weeks', 'Berminggu-minggu')}
+            label={t('for traditional market research. The trend is gone by then.', 'lamanya riset pasar cara lama. Keburu trennya lewat.')}
+            src={t('Surveys & focus groups', 'Survei & focus group')}
+          />
         </div>
         <div className="duel">
           <div className="post">
-            <div className="post-img" style={{ background: '#E8EDF7' }}>Foto gelap</div>
-            <p>&ldquo;Sambal enak, beli ya kak&rdquo;</p>
-            <span className="post-meta bad">0 terjual · iklan Rp500 rb habis</span>
+            <div className="post-img" style={{ background: '#E8EDF7' }}>{t('Dark photo', 'Foto gelap')}</div>
+            <p>&ldquo;{t('Tasty sambal, please buy', 'Sambal enak, beli ya kak')}&rdquo;</p>
+            <span className="post-meta bad">{t('0 sold · Rp500k ads gone', '0 terjual · iklan Rp500 rb habis')}</span>
           </div>
           <div className="duel-vs">vs</div>
           <div className="post">
-            <div className="post-img" style={{ background: '#FDF0D9' }}>Foto terang, close-up</div>
-            <p>&ldquo;3 sendok, nasi sebakul habis&rdquo;</p>
-            <span className="post-meta good">48 terjual · iklan sama</span>
+            <div className="post-img" style={{ background: '#FDF0D9' }}>{t('Bright close-up photo', 'Foto terang, close-up')}</div>
+            <p>&ldquo;{t('3 spoons, a whole pot of rice gone', '3 sendok, nasi sebakul habis')}&rdquo;</p>
+            <span className="post-meta good">{t('48 sold · same ads', '48 terjual · iklan sama')}</span>
           </div>
         </div>
-        <p className="small" style={{ textAlign: 'center' }}>Ilustrasi. Bedanya sering cuma di foto dan satu kalimat.</p>
-        <blockquote className="quote">Lebih baik ditolak 1.000 pembeli palsu daripada 1 pembeli asli.</blockquote>
+        <p className="small" style={{ textAlign: 'center' }}>
+          {t('Illustration. Often the only difference is the photo and one sentence.', 'Ilustrasi. Bedanya sering cuma di foto dan satu kalimat.')}
+        </p>
+        <blockquote className="quote">
+          {t('Get rejected by 1,000 fake shoppers, not one real one.', 'Lebih baik ditolak 1.000 pembeli palsu daripada 1 pembeli asli.')}
+        </blockquote>
       </section>
 
       {/* WARGA SINTETIS */}
       <section id="warga" className="lsec alt">
-        <span className="eyebrow">Kenalan dulu</span>
-        <h2 className="lh2">Ini warga kami. Orangnya nggak nyata, datanya nyata.</h2>
+        <span className="eyebrow">{t('Meet them', 'Kenalan dulu')}</span>
+        <h2 className="lh2">{t('Synthetic shoppers. Real data.', 'Ini warga kami. Orangnya nggak nyata, datanya nyata.')}</h2>
         <p className="lsub">
-          Tiap pembeli punya umur, kota, sama isi dompet sendiri. Komposisinya ngikutin data BPS, lalu AI yang memerankan mereka.
-          Klik kartunya buat kenalan lebih jauh.
+          {t(
+            'Each shopper has an age, city, and income level. The panel composition follows BPS data, and a language model simulates each response. Tap a card to see a profile.',
+            'Tiap pembeli punya umur, kota, sama isi dompet sendiri. Komposisinya ngikutin data BPS, lalu AI yang memerankan mereka. Klik kartunya buat kenalan lebih jauh.'
+          )}
         </p>
         <div className="persona-grid">
           {featured.map((p, i) => {
@@ -161,18 +187,20 @@ export default function Landing() {
                       {p.name}, {p.age}
                     </strong>
                     <span>
-                      {p.occupation} · {p.city}
+                      {occLabel(p.occupation)} · {p.city}
                     </span>
-                    <span className="tag">{r.name}</span>
+                    <span className="tag">{regionName(r)}</span>
                   </div>
                   <div className="pcard-face back">
                     <dl>
-                      <dt>Pendapatan</dt>
-                      <dd style={{ textTransform: 'capitalize' }}>{p.incomeTier}</dd>
-                      <dt>Belanja/kapita</dt>
-                      <dd>{formatRupiah(r.spendingPerCapita)}/bln</dd>
-                      <dt>Kebiasaan</dt>
-                      <dd>{r.flavor}</dd>
+                      <dt>{t('Income', 'Pendapatan')}</dt>
+                      <dd style={{ textTransform: 'capitalize' }}>{tierLabel(p.incomeTier)}</dd>
+                      <dt>{t('Spending/capita', 'Belanja/kapita')}</dt>
+                      <dd>
+                        {formatRupiah(r.spendingPerCapita)}/{t('mo', 'bln')}
+                      </dd>
+                      <dt>{t('Habits', 'Kebiasaan')}</dt>
+                      <dd>{flavorOf(r)}</dd>
                     </dl>
                   </div>
                 </div>
@@ -181,10 +209,11 @@ export default function Landing() {
           })}
         </div>
         <div className="sources">
-          <span>Racikannya dari:</span>
-          <span className="src">BPS · Penduduk menurut umur & jenis kelamin 2026</span>
-          <span className="src">BPS · Susenas pengeluaran per provinsi</span>
-          <span className="src">BPS · Statistik E-Commerce</span>
+          <span>{t('Built from:', 'Racikannya dari:')}</span>
+          <span className="src">{t('BPS · Population by age & sex 2026', 'BPS · Penduduk menurut umur & jenis kelamin 2026')}</span>
+          <span className="src">{t('BPS · Susenas spending by province', 'BPS · Susenas pengeluaran per provinsi')}</span>
+          <span className="src">{t('BPS · E-Commerce Statistics', 'BPS · Statistik E-Commerce')}</span>
+          <span className="src">{t('APJII · Internet Survey 2025', 'APJII · Survei Internet 2025')}</span>
           <Link href="/crowd" className="btn ghost sm" style={{ marginLeft: 'auto' }}>
             Meet the crowd
           </Link>
@@ -193,17 +222,19 @@ export default function Landing() {
 
       {/* SEBARAN */}
       <section id="sebaran" className="lsec">
-        <span className="eyebrow">Peta pembeli</span>
-        <h2 className="lh2">Dari Aceh sampai Papua, semua ikut nilai.</h2>
-        <p className="lsub">Paling banyak dari Jawa, sama kayak dunia nyata. Arahkan kursor ke peta buat intip isinya.</p>
+        <span className="eyebrow">{t('Shopper map', 'Peta pembeli')}</span>
+        <h2 className="lh2">{t('From Aceh to Papua, everyone gets a vote.', 'Dari Aceh sampai Papua, semua ikut nilai.')}</h2>
+        <p className="lsub">
+          {t('Most live in Java, just like real life. Hover over the map to peek inside.', 'Paling banyak dari Jawa, sama kayak dunia nyata. Arahkan kursor ke peta buat intip isinya.')}
+        </p>
         <div className="row" style={{ marginTop: 20 }}>
           <div className="card" style={{ flex: '999 1 560px', minWidth: 0, alignSelf: 'flex-start' }}>
-            <IndonesiaMap fills={mapFills} onHover={(h) => setHover(h?.region ?? null)} ariaLabel="Peta sebaran panel pembeli per wilayah" />
+            <IndonesiaMap fills={mapFills} onHover={(h) => setHover(h?.region ?? null)} ariaLabel={t('Map of the shopper panel by region', 'Peta sebaran panel pembeli per wilayah')} />
             <div className="legend">
-              <span><span className="sw" style={{ background: '#B45309' }} />Paling banyak</span>
+              <span><span className="sw" style={{ background: '#B45309' }} />{t('Most', 'Paling banyak')}</span>
               <span><span className="sw" style={{ background: '#E8A55A' }} /></span>
               <span><span className="sw" style={{ background: '#F3CD95' }} /></span>
-              <span><span className="sw" style={{ background: '#F8E3C2' }} />Paling sedikit</span>
+              <span><span className="sw" style={{ background: '#F8E3C2' }} />{t('Fewest', 'Paling sedikit')}</span>
             </div>
           </div>
           <aside className="side">
@@ -211,25 +242,27 @@ export default function Landing() {
               {hovered ? (
                 <>
                   <span className="small" style={{ color: '#D6D3D1', fontWeight: 700 }}>
-                    {hovered.provinces.length} provinsi
+                    {hovered.provinces.length} {t('provinces', 'provinsi')}
                   </span>
-                  <strong style={{ fontSize: 26 }}>{hovered.name}</strong>
+                  <strong style={{ fontSize: 26 }}>{regionName(hovered)}</strong>
                   <span style={{ color: '#E7E5E4', fontSize: 14 }}>
-                    {perRegion[hovered.id] ?? 0} dari 1.000 pembeli · ±{regionPopulation(hovered).toFixed(0)} juta penduduk ·
-                    belanja {formatRupiah(hovered.spendingPerCapita)}/bln
+                    {t(
+                      `${perRegion[hovered.id] ?? 0} of 1,000 shoppers · ~${regionPopulation(hovered).toFixed(0)} million people · spends ${formatRupiah(hovered.spendingPerCapita)}/mo`,
+                      `${perRegion[hovered.id] ?? 0} dari 1.000 pembeli · ±${regionPopulation(hovered).toFixed(0)} juta penduduk · belanja ${formatRupiah(hovered.spendingPerCapita)}/bln`
+                    )}
                   </span>
                 </>
               ) : (
                 <>
-                  <strong style={{ fontSize: 22 }}>Coba arahkan ke peta</strong>
-                  <span style={{ color: '#E7E5E4', fontSize: 14 }}>biar kelihatan siapa aja yang ikut menilai.</span>
+                  <strong style={{ fontSize: 22 }}>{t('Hover over the map', 'Coba arahkan ke peta')}</strong>
+                  <span style={{ color: '#E7E5E4', fontSize: 14 }}>{t('to see who is in the panel.', 'biar kelihatan siapa aja yang ikut menilai.')}</span>
                 </>
               )}
             </div>
             <div className="card">
               {REGIONS.map((r) => (
                 <div key={r.id} className="rrow" onMouseEnter={() => setHover(r.id)} onMouseLeave={() => setHover(null)}>
-                  <span>{r.name}</span>
+                  <span>{regionName(r)}</span>
                   <strong>{perRegion[r.id] ?? 0}</strong>
                 </div>
               ))}
@@ -240,19 +273,21 @@ export default function Landing() {
 
       {/* CARA KERJA */}
       <section id="cara" className="lsec alt">
-        <span className="eyebrow">Cara main</span>
-        <h2 className="lh2">Ikutin cerita Bu Rini. Kelar sebelum kopimu dingin.</h2>
-        <p className="lsub">Scroll pelan-pelan, kartu di kanan ikut berubah.</p>
+        <span className="eyebrow">{t('How it works', 'Cara main')}</span>
+        <h2 className="lh2">{t('Follow Bu Rini. Done before your coffee gets cold.', 'Ikutin cerita Bu Rini. Kelar sebelum kopimu dingin.')}</h2>
+        <p className="lsub">{t('Scroll slowly. The card on the right changes with you.', 'Scroll pelan-pelan, kartu di kanan ikut berubah.')}</p>
         <HowStory />
       </section>
 
       {/* CRITIC */}
       <section className="lsec">
         <span className="eyebrow">Critic Agent</span>
-        <h2 className="lh2">Nggak cuma nilai. Dia juga benerin.</h2>
+        <h2 className="lh2">{t('From feedback to a better version.', 'Nggak cuma nilai. Dia juga benerin.')}</h2>
         <p className="lsub">
-          Setelah warga menilai, Critic baca semua komentar, cek klaim yang berisiko, lalu nulis Versi C yang lebih kuat. Satu klik
-          buat tes ulang.
+          {t(
+            'After the crowd votes, the Critic reads every comment, flags risky claims, and writes a stronger Version C. One click to retest.',
+            'Setelah warga menilai, Critic baca semua komentar, cek klaim yang berisiko, lalu nulis Versi C yang lebih kuat. Satu klik buat tes ulang.'
+          )}
         </p>
         <Link href="/critic" className="btn ghost" style={{ marginTop: 20 }}>
           See the Critic
@@ -261,25 +296,28 @@ export default function Landing() {
 
       {/* JUJUR */}
       <section id="jujur" className="lsec">
-        <span className="eyebrow">Jujur-jujuran</span>
-        <h2 className="lh2">Ini simulasi, bukan dukun.</h2>
+        <span className="eyebrow">{t('Honest talk', 'Jujur-jujuran')}</span>
+        <h2 className="lh2">{t('A simulation, with stated uncertainty.', 'Ini simulasi, bukan dukun.')}</h2>
         <div className="grid3" style={{ marginTop: 24 }}>
           <div className="card">
-            <h3 className="h2">Ada skor yakin</h3>
+            <h3 className="h2">{t('Confidence score', 'Ada skor yakin')}</h3>
             <p className="small" style={{ fontSize: 14, lineHeight: 1.5 }}>
-              Tiap hasil dikasih tahu seberapa yakin kami. Kalau selisihnya tipis, kami bilang tipis.
+              {t('Every result comes with a bootstrap confidence score. If the margin is small, we report it.', 'Tiap hasil dikasih tahu seberapa yakin kami. Kalau selisihnya tipis, kami bilang tipis.')}
             </p>
           </div>
           <div className="card">
-            <h3 className="h2">Makin dipakai, makin pinter</h3>
+            <h3 className="h2">{t('Gets smarter with use', 'Makin dipakai, makin pinter')}</h3>
             <p className="small" style={{ fontSize: 14, lineHeight: 1.5 }}>
-              Sambungin data penjualan tokomu, simulasinya belajar dari pembelimu sendiri.
+              {t('Connect your store sales data and the simulation learns from your own buyers.', 'Sambungin data penjualan tokomu, simulasinya belajar dari pembelimu sendiri.')}
             </p>
           </div>
           <div className="card">
-            <h3 className="h2">Datanya bisa dicek</h3>
+            <h3 className="h2">{t('Checkable data', 'Datanya bisa dicek')}</h3>
             <p className="small" style={{ fontSize: 14, lineHeight: 1.5 }}>
-              Komposisi pembeli dari tabel BPS, bukan ngarang. Status data sekarang: {META.status.toLowerCase()}.
+              {t(
+                'The shopper mix comes from BPS tables, not guesswork. Current data status: provisional estimates.',
+                `Komposisi pembeli dari tabel BPS, bukan ngarang. Status data sekarang: ${META.status.toLowerCase()}.`
+              )}
             </p>
           </div>
         </div>
@@ -288,15 +326,15 @@ export default function Landing() {
       {/* CTA */}
       <section className="lcta">
         <h2>
-          Boncos itu mahal.
+          {t('Bad ads are expensive.', 'Boncos itu mahal.')}
           <br />
-          Nanya 1.000 pembeli itu murah.
+          {t('Asking is free.', 'Nanya 1.000 pembeli itu murah.')}
         </h2>
         <Link href="/uji" className="btn" style={{ background: '#F59E0B', borderColor: '#F59E0B', color: '#1C1917' }}>
           Test my content now
           <Arrow />
         </Link>
-        <span>Gratis. Nggak perlu daftar.</span>
+        <span>{t('Free. No sign-up.', 'Gratis. Nggak perlu daftar.')}</span>
       </section>
 
       <SiteFooter />
@@ -313,11 +351,14 @@ function Arrow() {
 }
 
 function Stat({ big, label, src }: { big: string; label: string; src: string }) {
+  const { t } = useT();
   return (
     <div className="card">
       <strong style={{ fontSize: 36, letterSpacing: '-0.02em' }}>{big}</strong>
       <span style={{ fontSize: 15, lineHeight: 1.45 }}>{label}</span>
-      <span className="small">Sumber: {src}</span>
+      <span className="small">
+        {t('Source', 'Sumber')}: {src}
+      </span>
     </div>
   );
 }

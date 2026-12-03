@@ -1,9 +1,42 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useT } from '@/lib/i18n';
 
 /** Cerita 5 langkah Bu Rini (seller fiktif). Kartu kanan menempel dan berganti saat di-scroll. */
-const STEPS = [
+const STEPS_EN = [
+  {
+    tag: 'Upload',
+    title: "Bu Rini can't pick a caption",
+    body: "Bu Rini sells shallot sambal in Bandung. She has two captions and two prices, but doesn't know which will sell. She uploads both: photos, flyers, or videos all work.",
+    stamp: 'Ready to test',
+  },
+  {
+    tag: 'Arena',
+    title: '1,000 shoppers weigh in',
+    body: 'Shoppers from Aceh to Papua see the content in today\'s context: right before 12.12, end of the month. Some click, some scroll past, some check out.',
+    stamp: 'Rated by 1,000 shoppers',
+  },
+  {
+    tag: 'Results',
+    title: 'Version B wins 2.1×',
+    body: 'And we see why: caption B makes people imagine the taste. But in Sulawesi, version A is actually preferred.',
+    stamp: 'Winner: B',
+  },
+  {
+    tag: 'Critic',
+    title: 'The Critic steps in',
+    body: 'The Critic agent reads every comment, checks risky claims, gives honest notes, then writes a new version right away: Version C.',
+    stamp: 'Revised by Critic',
+  },
+  {
+    tag: 'Retest',
+    title: 'Version C climbs another 1.6×',
+    body: 'Bu Rini retests. Version C wins in almost every region. Only now does she spend on ads, and the money lands where it should.',
+    stamp: 'Passed · ready for ads',
+  },
+];
+const STEPS_ID = [
   {
     tag: 'Upload',
     title: 'Bu Rini bingung pilih caption',
@@ -37,6 +70,8 @@ const STEPS = [
 ];
 
 export default function HowStory() {
+  const { lang } = useT();
+  const STEPS = lang === 'id' ? STEPS_ID : STEPS_EN;
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -85,14 +120,15 @@ export default function HowStory() {
 }
 
 function StoryCard({ i }: { i: number }) {
+  const { t } = useT();
   if (i === 0)
     return (
       <>
-        <div className="sc-label">KARTU UJI · NO. 012</div>
-        <Row k="Produk" v="Sambal bawang 150 g" />
-        <Row k={<span style={{ color: '#1E3A8A' }}>Versi A</span>} v={'"Pedasnya nampol!" · Rp25.000'} />
-        <Row k={<span style={{ color: '#92400E' }}>Versi B</span>} v={'"Nasi sebakul habis" · Rp29.000'} />
-        <Row k="Target" v="Seluruh Indonesia · 18–34" />
+        <div className="sc-label">{t('TEST CARD · NO. 012', 'KARTU UJI · NO. 012')}</div>
+        <Row k={t('Product', 'Produk')} v={t('Shallot sambal 150 g', 'Sambal bawang 150 g')} />
+        <Row k={<span style={{ color: '#1E3A8A' }}>{t('Version A', 'Versi A')}</span>} v={t('"Seriously spicy!" · Rp25,000', '"Pedasnya nampol!" · Rp25.000')} />
+        <Row k={<span style={{ color: '#92400E' }}>{t('Version B', 'Versi B')}</span>} v={t('"A whole pot of rice, gone" · Rp29,000', '"Nasi sebakul habis" · Rp29.000')} />
+        <Row k="Target" v={t('All Indonesia · 18–34', 'Seluruh Indonesia · 18–34')} />
         <Row k="Seller" v={<span className="sign">Rini</span>} />
       </>
     );
@@ -106,48 +142,51 @@ function StoryCard({ i }: { i: number }) {
           ))}
         </div>
         <div className="sc-quote">
-          &ldquo;29 ribu? Gajian masih 5 hari lagi…&rdquo; <span>Rina, Surabaya</span>
+          &ldquo;{t('29k? Payday is still 5 days away…', '29 ribu? Gajian masih 5 hari lagi…')}&rdquo; <span>Rina, Surabaya</span>
         </div>
         <div className="sc-quote">
-          &ldquo;Fotonya gelap, aku skip.&rdquo; <span>Dimas, Medan</span>
+          &ldquo;{t('Photo is too dark, skipping.', 'Fotonya gelap, aku skip.')}&rdquo; <span>Dimas, Medan</span>
         </div>
       </>
     );
   if (i === 2)
     return (
       <>
-        <div className="sc-label">HASIL</div>
+        <div className="sc-label">{t('RESULTS', 'HASIL')}</div>
         <div style={{ fontSize: 40, fontWeight: 800, letterSpacing: '-0.02em' }}>
-          2,1× <span style={{ fontSize: 18 }}>lebih laku</span>
+          {t('2.1×', '2,1×')} <span style={{ fontSize: 18 }}>{t('more sales', 'lebih laku')}</span>
         </div>
-        <Bar label="Beli B" w={87} c="#F59E0B" v="8,7%" />
-        <Bar label="Beli A" w={41} c="#93A5D9" v="4,1%" />
-        <Row k="Jawa" v={<span style={{ color: '#92400E', fontWeight: 700 }}>B menang</span>} />
-        <Row k="Sulawesi" v={<span style={{ color: '#1E3A8A', fontWeight: 700 }}>A menang</span>} />
+        <Bar label={t('Buy B', 'Beli B')} w={87} c="#F59E0B" v={t('8.7%', '8,7%')} />
+        <Bar label={t('Buy A', 'Beli A')} w={41} c="#93A5D9" v={t('4.1%', '4,1%')} />
+        <Row k={t('Java', 'Jawa')} v={<span style={{ color: '#92400E', fontWeight: 700 }}>{t('B wins', 'B menang')}</span>} />
+        <Row k="Sulawesi" v={<span style={{ color: '#1E3A8A', fontWeight: 700 }}>{t('A wins', 'A menang')}</span>} />
       </>
     );
   if (i === 3)
     return (
       <>
-        <div className="sc-label">CATATAN CRITIC</div>
+        <div className="sc-label">{t('CRITIC NOTES', 'CATATAN CRITIC')}</div>
         <ol className="sc-notes">
-          <li>Fotomu gelap, 40% Gen Z langsung skip.</li>
-          <li>&ldquo;Nasi sebakul habis&rdquo; itu kuat, pertahankan.</li>
-          <li>Rp29 rb kemahalan buat luar Jawa, coba Rp27 rb.</li>
+          <li>{t('Your photo is dark; 40% of Gen Z skip right away.', 'Fotomu gelap, 40% Gen Z langsung skip.')}</li>
+          <li>{t('"A whole pot of rice, gone" is strong. Keep it.', '“Nasi sebakul habis” itu kuat, pertahankan.')}</li>
+          <li>{t('Rp29k is too pricey outside Java. Try Rp27k.', 'Rp29 rb kemahalan buat luar Jawa, coba Rp27 rb.')}</li>
         </ol>
         <div className="sc-c">
-          <strong>Versi C (baru)</strong>
-          &ldquo;3 sendok, nasi sebakul habis. Tanpa pengawet, pedasnya nampol.&rdquo; · Rp27.000 · foto close-up terang
+          <strong>{t('Version C (new)', 'Versi C (baru)')}</strong>
+          {t(
+            '“3 spoons, a whole pot of rice gone. No preservatives, seriously spicy.” · Rp27,000 · bright close-up photo',
+            '“3 sendok, nasi sebakul habis. Tanpa pengawet, pedasnya nampol.” · Rp27.000 · foto close-up terang'
+          )}
         </div>
       </>
     );
   return (
     <>
-      <div className="sc-label">PERBANDINGAN</div>
-      <Bar label="Versi A" w={41} c="#93A5D9" v="4,1%" />
-      <Bar label="Versi B" w={62} c="#F59E0B" v="8,7%" />
-      <Bar label="Versi C" w={100} c="#BE185D" v="13,9%" />
-      <span className="small">Angka contoh untuk cerita.</span>
+      <div className="sc-label">{t('COMPARISON', 'PERBANDINGAN')}</div>
+      <Bar label={t('Ver. A', 'Versi A')} w={41} c="#93A5D9" v={t('4.1%', '4,1%')} />
+      <Bar label={t('Ver. B', 'Versi B')} w={62} c="#F59E0B" v={t('8.7%', '8,7%')} />
+      <Bar label={t('Ver. C', 'Versi C')} w={100} c="#BE185D" v={t('13.9%', '13,9%')} />
+      <span className="small">{t('Example numbers for the story.', 'Angka contoh untuk cerita.')}</span>
     </>
   );
 }

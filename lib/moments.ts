@@ -1,3 +1,4 @@
+import { getLang } from './lang';
 /**
  * Momen nyata yang memengaruhi keputusan beli.
  * Dideteksi dari tanggal (kalender), lalu dikirim ke AI sebagai konteks dan dipakai mode offline.
@@ -5,7 +6,9 @@
 export interface Moment {
   id: string;
   label: string;
+  labelEn: string;
   desc: string;
+  descEn: string;
   /** Dorongan untuk menunda beli / scroll lewat (0–1). */
   delay: number;
   /** Seberapa kuat kata promo/diskon menarik (0–1). */
@@ -23,6 +26,8 @@ export const MOMENTS: Moment[] = [
     id: 'harbolnas',
     label: 'Menjelang 12.12',
     desc: 'Banyak yang menahan belanja sampai Harbolnas, dan lebih peka promo.',
+    labelEn: 'Lead-up to 12.12',
+    descEn: 'Many hold off shopping until Harbolnas and are more promo-sensitive.',
     delay: 0.25,
     promoPull: 0.35,
     priceSensitivity: 0.1,
@@ -33,6 +38,8 @@ export const MOMENTS: Moment[] = [
     id: 'tanggal_tua',
     label: 'Tanggal tua',
     desc: 'Dompet menipis, orang lebih pelit dan banyak pikir.',
+    labelEn: 'End of the month',
+    descEn: 'Wallets are thin; people are stingier and think longer.',
     delay: 0.15,
     promoPull: 0.2,
     priceSensitivity: 0.3,
@@ -43,6 +50,8 @@ export const MOMENTS: Moment[] = [
     id: 'gajian',
     label: 'Habis gajian',
     desc: 'Saldo baru masuk, orang lebih royal dan cepat checkout.',
+    labelEn: 'Just after payday',
+    descEn: 'Fresh balance; people spend more freely and check out faster.',
     delay: -0.15,
     promoPull: 0,
     priceSensitivity: -0.15,
@@ -53,6 +62,8 @@ export const MOMENTS: Moment[] = [
     id: 'natal',
     label: 'Natal & tahun baru',
     desc: 'Belanja bahan masak dan hampers naik, terutama di Sulawesi Utara, NTT, Maluku, dan Papua.',
+    labelEn: 'Christmas & New Year',
+    descEn: 'Spending on cooking ingredients and hampers rises, especially in North Sulawesi, NTT, Maluku, and Papua.',
     delay: 0,
     promoPull: 0.1,
     priceSensitivity: -0.05,
@@ -63,6 +74,8 @@ export const MOMENTS: Moment[] = [
     id: 'musim_hujan',
     label: 'Musim hujan',
     desc: 'Pembeli di luar Jawa khawatir paket telat dan ongkir naik.',
+    labelEn: 'Rainy season',
+    descEn: 'Shoppers outside Java worry about late parcels and higher shipping.',
     delay: 0.08,
     promoPull: 0.05,
     priceSensitivity: 0.05,
@@ -90,6 +103,7 @@ export function detectMoments(date = new Date()): string[] {
 
 export function momentContext(ids: string[]): string {
   const list = ids.map(momentById).filter((x): x is Moment => Boolean(x));
-  if (!list.length) return 'Tidak ada momen khusus.';
-  return list.map((x) => `- ${x.label}: ${x.desc}`).join('\n');
+  const en = getLang() === 'en';
+  if (!list.length) return en ? 'No special moments.' : 'Tidak ada momen khusus.';
+  return list.map((x) => (en ? `- ${x.labelEn}: ${x.descEn}` : `- ${x.label}: ${x.desc}`)).join('\n');
 }

@@ -4,6 +4,7 @@
  * - PDF pamflet: halaman pertama dirender jadi gambar (pdf.js lokal).
  * - Video: diambil 6 potongan gambar merata dari awal sampai akhir (maks 60 detik dianalisis).
  */
+import { tr } from './lang';
 import { resizeImage } from './image';
 import type { ContentVersion } from './types';
 
@@ -27,7 +28,7 @@ export async function processFile(file: File): Promise<MediaPatch> {
     const image = await resizeImage(file);
     return { kind: 'photo', image, frames: undefined, durationSec: undefined, fileName: file.name };
   }
-  throw new Error('Format belum didukung. Pakai foto (JPG/PNG), PDF, atau video (MP4/MOV).');
+  throw new Error(tr('Format not supported yet. Use a photo (JPG/PNG), PDF, or video (MP4/MOV).', 'Format belum didukung. Pakai foto (JPG/PNG), PDF, atau video (MP4/MOV).'));
 }
 
 function loadScript(src: string): Promise<void> {
@@ -36,7 +37,7 @@ function loadScript(src: string): Promise<void> {
     const s = document.createElement('script');
     s.src = src;
     s.onload = () => resolve();
-    s.onerror = () => reject(new Error('Gagal memuat pembaca PDF.'));
+    s.onerror = () => reject(new Error(tr('Failed to load the PDF reader.', 'Gagal memuat pembaca PDF.')));
     document.head.appendChild(s);
   });
 }
@@ -89,10 +90,10 @@ function extractFrames(file: File, count: number): Promise<{ frames: string[]; d
       URL.revokeObjectURL(url);
       reject(new Error(msg));
     };
-    video.onerror = () => fail('Video tidak bisa dibaca browser. Coba format MP4 (H.264).');
+    video.onerror = () => fail(tr("The browser can't read this video. Try MP4 (H.264).", 'Video tidak bisa dibaca browser. Coba format MP4 (H.264).'));
     video.onloadedmetadata = () => {
       const d = Math.min(video.duration || 0, 60);
-      if (!d || !isFinite(d)) return fail('Durasi video tidak terbaca.');
+      if (!d || !isFinite(d)) return fail(tr("Couldn't read the video duration.", 'Durasi video tidak terbaca.'));
       // Frame pertama di 0,3 detik (kesan pertama), sisanya merata.
       times = Array.from({ length: count }, (_, k) => (k === 0 ? Math.min(0.3, d / 10) : (d * k) / count));
       const scale = Math.min(1, 480 / Math.max(video.videoWidth, video.videoHeight));
@@ -102,7 +103,7 @@ function extractFrames(file: File, count: number): Promise<{ frames: string[]; d
     };
     video.onseeked = () => {
       const ctx = canvas.getContext('2d');
-      if (!ctx) return fail('Canvas tidak tersedia.');
+      if (!ctx) return fail(tr('Canvas not available.', 'Canvas tidak tersedia.'));
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
       frames.push(canvas.toDataURL('image/jpeg', 0.78));
       i++;

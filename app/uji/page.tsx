@@ -14,15 +14,25 @@ import { AGE_BANDS, REGIONS } from '@/lib/data';
 import { detectMoments, momentById } from '@/lib/moments';
 import { buildPanel, samplePersonas } from '@/lib/personas';
 import { predictReviews } from '@/lib/strategy';
+import { useT } from '@/lib/i18n';
+import { regionName } from '@/lib/labels';
 import type { Assignment, Cluster, ClusterResult, ContentVersion, Critique, Persona, Stats, Summary, Target } from '@/lib/types';
 
 type Step = 'upload' | 'arena' | 'result' | 'map' | 'lab';
 const CONCURRENCY = 4;
 
-const DEMO_VERSIONS: ContentVersion[] = [
-  { id: 'A', kind: 'photo', caption: 'Sambal bawang homemade, pedasnya nampol!', price: 25000 },
-  { id: 'B', kind: 'photo', caption: '3 sendok, nasi sebakul habis. Sambal bawang asli tanpa pengawet.', price: 29000 },
-];
+const DEMO = {
+  id: [
+    { id: 'A', kind: 'photo', caption: 'Sambal bawang homemade, pedasnya nampol!', price: 25000 },
+    { id: 'B', kind: 'photo', caption: '3 sendok, nasi sebakul habis. Sambal bawang asli tanpa pengawet.', price: 29000 },
+  ] as ContentVersion[],
+  en: [
+    { id: 'A', kind: 'photo', caption: 'Homemade shallot sambal, seriously spicy!', price: 25000 },
+    { id: 'B', kind: 'photo', caption: '3 spoons and a whole pot of rice is gone. Real shallot sambal, no preservatives.', price: 29000 },
+  ] as ContentVersion[],
+};
+const isDemo = (vs: ContentVersion[]) =>
+  vs.length === 2 && !vs.some((v) => v.image) && [DEMO.id, DEMO.en].some((d) => d.every((x, i) => x.caption === vs[i].caption && x.price === vs[i].price));
 
 const STEPS: { id: Step; label: string }[] = [
   { id: 'upload', label: '1 Upload' },
@@ -31,9 +41,10 @@ const STEPS: { id: Step; label: string }[] = [
 ];
 
 export default function UjiPage() {
+  const { t, lang } = useT();
   const [step, setStep] = useState<Step>('upload');
   const [provider, setProvider] = useState('mock');
-  const [versions, setVersions] = useState<ContentVersion[]>(DEMO_VERSIONS);
+  const [versions, setVersions] = useState<ContentVersion[]>(DEMO.en);
   const [target, setTarget] = useState<Target>({ regionIds: [], ageBands: [], total: 1000, moments: [] });
   const [personas, setPersonas] = useState<Persona[]>([]);
   const [clusters, setClusters] = useState<Cluster[]>([]);
@@ -47,15 +58,27 @@ export default function UjiPage() {
   const runId = useRef(0);
   const seed = useRef(2026);
 
+  // Swap the sample captions when the language changes, but never touch the seller's own content.
+  useEffect(() => {
+    setVersions((vs) => (isDemo(vs) ? DEMO[lang] : vs));
+  }, [lang]);
+
   useEffect(() => {
     getProvider().then(setProvider);
     setTarget((t) => ({ ...t, moments: detectMoments() }));
   }, []);
 
   const targetLabel = [
-    target.regionIds.length ? target.regionIds.map((id) => REGIONS.find((r) => r.id === id)?.name).join(' + ') : 'Seluruh Indonesia',
-    target.ageBands.length ? `usia ${target.ageBands.map((id) => AGE_BANDS.find((b) => b.id === id)?.label).join(', ')}` : 'semua usia',
-    ...target.moments.map((m) => momentById(m)?.label ?? m),
+    target.regionIds.length
+      ? target.regionIds.map((id) => regionName(REGIONS.find((r) => r.id === id) ?? { id, name: id })).join(' + ')
+      : t('All Indonesia', 'Seluruh Indonesia'),
+    target.ageBands.length
+      ? `${t('age', 'usia')} ${target.ageBands.map((id) => AGE_BANDS.find((b) => b.id === id)?.label).join(', ')}`
+      : t('all ages', 'semua usia'),
+    ...target.moments.map((m) => {
+      const x = momentById(m);
+      return x ? t(x.labelEn, x.label) : m;
+    }),
   ].join(' · ');
 
   const run = useCallback(
@@ -148,14 +171,14 @@ export default function UjiPage() {
     <>
       <SiteNav active="arena" />
       <div className="subbar">
-        <nav aria-label="Langkah" className="steps">
+        <nav aria-label={t('Steps', 'Langkah')} className="steps">
           {STEPS.map((s) => (
             <span key={s.id} className={`step ${s.id === activeStep ? 'on' : ''}`} aria-current={s.id === activeStep ? 'step' : undefined}>
               {s.label}
             </span>
           ))}
         </nav>
-        <span className={`mode ${provider !== 'mock' ? 'ai' : ''}`} title="Sumber simulasi">
+        <span className={`mode ${provider !== 'mock' ? 'ai' : ''}`} title={t('Simulation source', 'Sumber simulasi')}>
           {provider === 'mock' ? 'Offline mode' : `AI: ${provider}`}
         </span>
       </div>
@@ -203,6 +226,7 @@ export default function UjiPage() {
           clusters={clusters}
           personas={personas}
           assignments={assignments}
+          results={results}
           moments={target.moments}
           onBack={() => setStep('result')}
         />

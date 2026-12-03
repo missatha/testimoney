@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
+import { setLang, type Lang } from '@/lib/lang';
 import { checkClaims } from '@/lib/claims';
 import { activeProvider, callLlm, extractJson } from '@/lib/llm';
 import { mockCritique } from '@/lib/mock';
-import { SYSTEM_CRITIC, criticPrompt, imagesOf } from '@/lib/prompts';
+import { SYSTEM_CRITIC, langRule, criticPrompt, imagesOf } from '@/lib/prompts';
 import type { ContentVersion, Critique, Stats } from '@/lib/types';
 
 export const runtime = 'nodejs';
@@ -17,15 +18,17 @@ interface Body {
 }
 
 export async function POST(req: Request) {
-  const { stats, versions, reasons, comments, moments = [] } = (await req.json()) as Body;
+  const { stats, versions, reasons, comments, moments = [], lang = 'en' } = (await req.json()) as Body & { lang?: Lang };
+  setLang(lang);
   if (activeProvider() === 'mock') return NextResponse.json(mockCritique(stats, versions));
   try {
     const text = await callLlm({
-      system: SYSTEM_CRITIC,
+      system: SYSTEM_CRITIC + langRule(),
       text: criticPrompt(stats, versions, reasons, comments, moments),
       images: versions.flatMap(imagesOf),
       maxTokens: 800,
     });
+    setLang(lang);
     const raw = extractJson<{ notes: string[]; versionC: Critique['versionC'] }>(text);
     const fallback = mockCritique(stats, versions);
     const critique: Critique = {
@@ -41,6 +44,7 @@ export async function POST(req: Request) {
     };
     return NextResponse.json(critique);
   } catch (err) {
+    setLang(lang);
     console.error('[critic] AI gagal, pakai mode offline:', err);
     return NextResponse.json(mockCritique(stats, versions));
   }

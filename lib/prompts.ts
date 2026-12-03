@@ -1,6 +1,14 @@
 import { formatRupiah } from './data';
+import { getLang } from './lang';
 import { momentContext } from './moments';
 import type { Assignment, Cluster, ContentVersion, Persona, Stats } from './types';
+
+/** Output-language rule appended to every system prompt. The context stays in Indonesian; only the output language changes. */
+export function langRule(): string {
+  return getLang() === 'en'
+    ? `\n\nOUTPUT LANGUAGE (overrides the style note above): write every free-text value (reasons, thoughts, comments, headline, suggestions, notes, visualTip, chat replies) in natural, casual English. The shoppers are still Indonesian, so keep their names, cities, and local references. For versionC.caption, use the same language as the original captions. JSON keys stay as specified.`
+    : '';
+}
 
 const STYLE = `Gaya bahasa: Indonesia sehari-hari yang santai dan natural, seperti ngobrol (bukan bahasa laporan).
 Jangan kaku, jangan pakai tanda pisah panjang (—).`;

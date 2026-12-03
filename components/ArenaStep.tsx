@@ -3,6 +3,8 @@
 import type { Assignment, ClusterResult, ContentVersion, Persona } from '@/lib/types';
 import { SKIP_COLOR, VERSION_COLOR, VERSION_INK, choiceLabel } from '@/lib/ui';
 import { Face } from './Faces';
+import { num, useT } from '@/lib/i18n';
+import { occLabel } from '@/lib/labels';
 
 interface Props {
   personas: Persona[];
@@ -18,6 +20,7 @@ interface Props {
 const ICONS = 180;
 
 export default function ArenaStep({ personas, assignments, results, versions, targetLabel, ready, onResult, onPersona }: Props) {
+  const { t } = useT();
   const total = personas.length;
   const judged = assignments.size;
   const perIcon = Math.max(1, Math.ceil(total / ICONS));
@@ -46,11 +49,11 @@ export default function ArenaStep({ personas, assignments, results, versions, ta
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
           <div className="stack" style={{ gap: 4, width: 'auto' }}>
             <h1 className="h1" style={{ fontSize: 30 }} aria-live="polite">
-              {judged.toLocaleString('id-ID')} dari {total.toLocaleString('id-ID')} warga sudah menilai
+              {t(`${num(judged)} of ${num(total)} shoppers have voted`, `${num(judged)} dari ${num(total)} warga sudah menilai`)}
             </h1>
             <p className="small">{targetLabel}</p>
           </div>
-          {!ready && <span className="small" style={{ fontWeight: 700 }}>lagi pada mikir…</span>}
+          {!ready && <span className="small" style={{ fontWeight: 700 }}>{t('thinking…', 'lagi pada mikir…')}</span>}
         </div>
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={judged}>
           <div style={{ width: `${(judged / Math.max(1, total)) * 100}%` }} />
@@ -65,7 +68,7 @@ export default function ArenaStep({ personas, assignments, results, versions, ta
                   key={p.id}
                   className="face-btn"
                   onClick={() => onPersona(p.id)}
-                  aria-label={`${p.name}, ${p.age} tahun, ${p.city}${a ? `, ${choiceLabel(a.choice)}${a.bought ? ', membeli' : ''}` : ''}`}
+                  aria-label={`${p.name}, ${p.age} ${t('years old', 'tahun')}, ${p.city}${a ? `, ${choiceLabel(a.choice)}${a.bought ? t(', bought', ', membeli') : ''}` : ''}`}
                 >
                   <Face assignment={a} />
                 </button>
@@ -76,16 +79,16 @@ export default function ArenaStep({ personas, assignments, results, versions, ta
             {versions.map((v) => (
               <span key={v.id}>
                 <span className="dot" style={{ background: VERSION_COLOR[v.id] }} />
-                Pilih {v.id}
+                {t('Picks', 'Pilih')} {v.id}
               </span>
             ))}
             <span>
               <span className="dot" style={{ background: SKIP_COLOR }} />
-              Lewati
+              {t('Skip', 'Lewati')}
             </span>
-            <span>Senyum lebar = beli</span>
+            <span>{t('Big smile = bought', 'Senyum lebar = beli')}</span>
             <span className="small" style={{ fontWeight: 600 }}>
-              1 wajah = {perIcon} warga · klik buat kenalan
+              {t(`1 face = ${perIcon} shoppers · click to meet them`, `1 wajah = ${perIcon} warga · klik buat kenalan`)}
             </span>
           </div>
         </div>
@@ -94,27 +97,27 @@ export default function ArenaStep({ personas, assignments, results, versions, ta
           {counts.map((c) => (
             <div key={c.id} className="score" style={{ borderColor: VERSION_COLOR[c.id] }}>
               <span className="vtag" style={{ color: VERSION_INK[c.id] }}>
-                VERSI {c.id}
+                {t('VERSION', 'VERSI')} {c.id}
               </span>
-              <span className="n">{c.chosen.toLocaleString('id-ID')}</span>
+              <span className="n">{num(c.chosen)}</span>
               <span className="small">
-                memilih {c.id} · {c.bought.toLocaleString('id-ID')} beli
+                {t(`chose ${c.id} · ${num(c.bought)} bought`, `memilih ${c.id} · ${num(c.bought)} beli`)}
               </span>
             </div>
           ))}
           <div className="score">
             <span className="vtag" style={{ color: '#57534E' }}>
-              LEWATI
+              {t('SKIP', 'LEWATI')}
             </span>
-            <span className="n">{skipped.toLocaleString('id-ID')}</span>
-            <span className="small">scroll lewat</span>
+            <span className="n">{num(skipped)}</span>
+            <span className="small">{t('scrolled past', 'scroll lewat')}</span>
           </div>
         </div>
       </section>
 
       <aside className="side">
-        <h2 className="h2">Isi kepala warga</h2>
-        {comments.length === 0 && <p className="small">Bentar, warga pertama lagi lihat-lihat…</p>}
+        <h2 className="h2">{t("Inside shoppers' heads", 'Isi kepala warga')}</h2>
+        {comments.length === 0 && <p className="small">{t('Hold on, the first shoppers are looking…', 'Bentar, warga pertama lagi lihat-lihat…')}</p>}
         {comments.map((c) => {
           const p = byId.get(c.personaId);
           if (!p) return null;
@@ -124,15 +127,15 @@ export default function ArenaStep({ personas, assignments, results, versions, ta
               <div className="mind-head">
                 <Face assignment={assignments.get(p.id)} size={30} />
                 <span className="who" style={{ color: ink }}>
-                  {p.name}, {p.age} · {p.occupation} · {p.city}
+                  {p.name}, {p.age} · {occLabel(p.occupation)} · {p.city}
                 </span>
               </div>
               {c.thoughts && (
                 <ol className="thoughts">
-                  {c.thoughts.map((t, i) => (
+                  {c.thoughts.map((x, i) => (
                     <li key={i} style={{ animationDelay: `${i * 0.45}s` }}>
-                      <span>{['Lihat', 'Timbang', 'Putuskan'][i]}</span>
-                      {t}
+                      <span>{[t('See', 'Lihat'), t('Weigh', 'Timbang'), t('Decide', 'Putuskan')][i]}</span>
+                      {x}
                     </li>
                   ))}
                 </ol>
@@ -144,7 +147,7 @@ export default function ArenaStep({ personas, assignments, results, versions, ta
           );
         })}
         <button className="btn" onClick={onResult} disabled={!ready}>
-          {ready ? 'See results' : 'Lagi ngitung…'}
+          {ready ? 'See results' : t('Crunching…', 'Lagi ngitung…')}
           {ready && (
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
@@ -152,7 +155,7 @@ export default function ArenaStep({ personas, assignments, results, versions, ta
           )}
         </button>
         <p className="small" style={{ textAlign: 'center' }}>
-          Ini simulasi, bukan dukun. Pakai buat bantu mutusin.
+          {t('Simulation results are decision support, not sales forecasts.', 'Ini simulasi, bukan dukun. Pakai buat bantu mutusin.')}
         </p>
       </aside>
     </div>

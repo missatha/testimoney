@@ -3,6 +3,8 @@
 import { formatRupiah } from '@/lib/data';
 import type { ContentVersion, Critique, Stats, Summary } from '@/lib/types';
 import { VERSION_COLOR, VERSION_INK, VERSION_LIGHT, pct } from '@/lib/ui';
+import { num, useT } from '@/lib/i18n';
+import { regionName } from '@/lib/labels';
 
 interface Props {
   stats: Stats;
@@ -22,13 +24,20 @@ interface Props {
 
 export default function ResultStep(props: Props) {
   const { stats, summary, versions, targetLabel, critique, criticBusy, onCritic, onRetestC, onMap, onLab, reviews, onRestart, onRerun } = props;
+  const { t } = useT();
   const w = stats.winner;
   const maxBuy = Math.max(...stats.versions.map((v) => v.buyRate), 0.0001);
   const maxChoose = Math.max(...stats.versions.map((v) => v.chooseRate), 0.0001);
   const winnerVersion = versions.find((v) => v.id === w)!;
   const regions = [...stats.regions].sort((a, b) => b.total - a.total);
   const conf = stats.confidence;
-  const level = !conf ? 'Sedang' : conf.winRate >= 0.9 ? 'Tinggi' : conf.winRate >= 0.7 ? 'Sedang' : 'Rendah';
+  const level = !conf
+    ? t('Medium', 'Sedang')
+    : conf.winRate >= 0.9
+      ? t('High', 'Tinggi')
+      : conf.winRate >= 0.7
+        ? t('Medium', 'Sedang')
+        : t('Low', 'Rendah');
   const ringDeg = Math.round((conf?.winRate ?? 0.5) * 360);
   const cWon = versions.find((v) => v.id === 'C')?.byCritic && w === 'C';
 
@@ -39,23 +48,25 @@ export default function ResultStep(props: Props) {
           <section className="card dark" style={{ flex: '3 1 520px', minWidth: 0, padding: 26, flexDirection: 'row', flexWrap: 'wrap', gap: 28, alignItems: 'center' }}>
             <div className="stack" style={{ flex: '1 1 240px', gap: 10, width: 'auto' }}>
               <span className="pill" style={{ background: VERSION_COLOR[w], color: w === 'B' ? '#1C1917' : '#fff' }}>
-                PEMENANG · VERSI {w}
-                {cWon ? ' · RACIKAN CRITIC' : ''}
+                {t('WINNER · VERSION', 'PEMENANG · VERSI')} {w}
+                {cWon ? t(' · BY CRITIC', ' · RACIKAN CRITIC') : ''}
               </span>
               <div className="big">
-                {stats.multiplier.toFixed(1).replace('.', ',')}
-                <small>× lebih laku</small>
+                {num(stats.multiplier, 1)}
+                <small>{t('× more sales', '× lebih laku')}</small>
               </div>
               <p style={{ fontSize: 15, lineHeight: 1.5, color: '#E7E5E4' }}>{summary.headline}</p>
               <p style={{ fontSize: 12, color: '#A8A29E' }}>
-                {stats.total.toLocaleString('id-ID')} warga sintetis · {targetLabel}
-                {summary.source === 'mock' ? ' · mode offline' : ''}
+                {num(stats.total)} {t('synthetic shoppers', 'warga sintetis')} · {targetLabel}
+                {summary.source === 'mock' ? t(' · offline mode', ' · mode offline') : ''}
               </p>
             </div>
             <div className="stack" style={{ flex: '1 1 220px', gap: 12, width: 'auto' }}>
               {stats.versions.map((v) => (
                 <div className="bar" key={`b${v.id}`}>
-                  <span style={{ width: 56, fontWeight: 800 }}>Beli {v.id}</span>
+                  <span style={{ width: 56, fontWeight: 800 }}>
+                    {t('Buy', 'Beli')} {v.id}
+                  </span>
                   <div className="track">
                     <div className="fill" style={{ width: `${(v.buyRate / maxBuy) * 100}%`, background: v.id === w ? VERSION_COLOR[v.id] : VERSION_LIGHT[v.id] }} />
                   </div>
@@ -64,7 +75,9 @@ export default function ResultStep(props: Props) {
               ))}
               {stats.versions.map((v) => (
                 <div className="bar" key={`k${v.id}`}>
-                  <span style={{ width: 56, fontWeight: 800 }}>Pilih {v.id}</span>
+                  <span style={{ width: 56, fontWeight: 800 }}>
+                    {t('Pick', 'Pilih')} {v.id}
+                  </span>
                   <div className="track">
                     <div className="fill" style={{ width: `${(v.chooseRate / maxChoose) * 100}%`, background: v.id === w ? VERSION_COLOR[v.id] : VERSION_LIGHT[v.id] }} />
                   </div>
@@ -75,7 +88,7 @@ export default function ResultStep(props: Props) {
           </section>
           <section className="card" style={{ flex: '2 1 320px', minWidth: 0, padding: 22 }}>
             <h2 className="h2" style={{ fontSize: 17 }}>
-              Kenapa {w} menang
+              {t(`Why ${w} won`, `Kenapa ${w} menang`)}
             </h2>
             {summary.reasons.map((r, i) => (
               <div className="num" key={i}>
@@ -84,7 +97,7 @@ export default function ResultStep(props: Props) {
               </div>
             ))}
             <p className="small">
-              Konten pemenang: &ldquo;{winnerVersion.caption}&rdquo; · {formatRupiah(winnerVersion.price)}
+              {t('Winning content', 'Konten pemenang')}: &ldquo;{winnerVersion.caption}&rdquo; · {formatRupiah(winnerVersion.price)}
             </p>
           </section>
         </div>
@@ -102,11 +115,11 @@ export default function ResultStep(props: Props) {
               <h2 className="h2" style={{ fontSize: 18 }}>
                 Critic Agent
               </h2>
-              <span className="small">Baca semua komentar warga, kasih kritik jujur, lalu racik Versi C.</span>
+              <span className="small">{t('Reads every shopper comment, gives honest critique, then writes Version C.', 'Baca semua komentar warga, kasih kritik jujur, lalu racik Versi C.')}</span>
             </div>
             {!critique && (
               <button className="btn sm" onClick={onCritic} disabled={criticBusy} style={{ background: '#F59E0B', borderColor: '#F59E0B', color: '#1C1917' }}>
-                {criticBusy ? 'Critic lagi baca…' : 'Ask the Critic'}
+                {criticBusy ? t('Critic is reading…', 'Critic lagi baca…') : 'Ask the Critic'}
               </button>
             )}
           </div>
@@ -114,7 +127,7 @@ export default function ResultStep(props: Props) {
             <div className="critic-body">
               <div className="stack" style={{ gap: 10, flex: '1 1 320px' }}>
                 <h3 className="h2" style={{ fontSize: 15 }}>
-                  Catatan Critic
+                  {t('Critic notes', 'Catatan Critic')}
                 </h3>
                 <ol className="critic-notes">
                   {critique.notes.map((n, i) => (
@@ -123,33 +136,40 @@ export default function ResultStep(props: Props) {
                 </ol>
                 {critique.risks.length > 0 ? (
                   <div className="risk">
-                    <strong>Klaim berisiko</strong>
+                    <strong>{t('Risky claims', 'Klaim berisiko')}</strong>
                     {critique.risks.map((r, i) => (
                       <p key={i}>
-                        Versi {r.versionId}: &ldquo;{r.phrase}&rdquo;. {r.note}
+                        {t('Version', 'Versi')} {r.versionId}: &ldquo;{r.phrase}&rdquo;. {r.note}
                       </p>
                     ))}
                   </div>
                 ) : (
-                  <p className="small">Cek klaim: aman, nggak ada klaim berisiko (halal, BPOM, menyembuhkan, dll).</p>
+                  <p className="small">
+                    {t('Claim check: clear, no risky claims (halal, BPOM, cures, etc.).', 'Cek klaim: aman, nggak ada klaim berisiko (halal, BPOM, menyembuhkan, dll).')}
+                  </p>
                 )}
               </div>
               <div className="versionc">
                 <span className="vtag" style={{ color: VERSION_INK.C }}>
-                  VERSI C · RACIKAN CRITIC
+                  {t('VERSION C · BY CRITIC', 'VERSI C · RACIKAN CRITIC')}
                 </span>
                 <p style={{ fontSize: 16, lineHeight: 1.45, fontWeight: 600 }}>&ldquo;{critique.versionC.caption}&rdquo;</p>
                 <div className="rrow">
-                  <span>Harga</span>
+                  <span>{t('Price', 'Harga')}</span>
                   <strong>{formatRupiah(critique.versionC.price)}</strong>
                 </div>
                 <p className="small" style={{ lineHeight: 1.45 }}>
-                  Arahan visual: {critique.versionC.visualTip}
+                  {t('Visual direction', 'Arahan visual')}: {critique.versionC.visualTip}
                 </p>
                 <button className="btn sm" onClick={onRetestC}>
                   Retest with Version C
                 </button>
-                <span className="small">Visual sementara pakai punya Versi {w}. Ganti di langkah Upload kalau sudah ada foto baru.</span>
+                <span className="small">
+                  {t(
+                    `Uses Version ${w}'s visual for now. Swap it in the Upload step once you have a new photo.`,
+                    `Visual sementara pakai punya Versi ${w}. Ganti di langkah Upload kalau sudah ada foto baru.`
+                  )}
+                </span>
               </div>
             </div>
           )}
@@ -160,9 +180,11 @@ export default function ResultStep(props: Props) {
             <span className="eyebrow" style={{ color: '#FBD38D', marginBottom: 0 }}>
               Strategy Lab
             </span>
-            <h2 style={{ fontSize: 22, fontWeight: 800 }}>Udah tahu kontennya. Sekarang: harga, kompetitor, budget iklan.</h2>
+            <h2 style={{ fontSize: 22, fontWeight: 800 }}>
+              {t('You know the content. Now: price, competitors, ad budget.', 'Udah tahu kontennya. Sekarang: harga, kompetitor, budget iklan.')}
+            </h2>
             <span style={{ color: '#D6D3D1', fontSize: 14 }}>
-              Dynamic pricing · Competitor war · Viral & launch · Regional · Crisis · Trend radar · Autopilot
+              Dynamic pricing · Competitor war · Viral & launch · Regional · Crisis · Packaging · Trend radar · Autopilot
             </span>
           </div>
           <button className="btn cta-amber" onClick={onLab}>
@@ -172,7 +194,7 @@ export default function ResultStep(props: Props) {
 
         <div className="grid2">
           <section className="card">
-            <h2 className="h2">Prediksi ulasan: yang bakal dipuji</h2>
+            <h2 className="h2">{t('Predicted reviews: what people will praise', 'Prediksi ulasan: yang bakal dipuji')}</h2>
             {reviews.praise.map((r, i) => (
               <div key={i} className="review good">
                 <p>&ldquo;{r.text}&rdquo;</p>
@@ -181,7 +203,7 @@ export default function ResultStep(props: Props) {
             ))}
           </section>
           <section className="card">
-            <h2 className="h2">Prediksi ulasan: keberatan pembeli</h2>
+            <h2 className="h2">{t('Predicted reviews: buyer objections', 'Prediksi ulasan: keberatan pembeli')}</h2>
             {reviews.objections.length ? (
               reviews.objections.map((r, i) => (
                 <div key={i} className="review bad">
@@ -190,7 +212,7 @@ export default function ResultStep(props: Props) {
                 </div>
               ))
             ) : (
-              <p className="small">Belum ada keberatan yang menonjol.</p>
+              <p className="small">{t('No standout objections yet.', 'Belum ada keberatan yang menonjol.')}</p>
             )}
           </section>
         </div>
@@ -198,22 +220,22 @@ export default function ResultStep(props: Props) {
         <div className="grid3">
           <section className="card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-              <h2 className="h2">Tiap daerah</h2>
+              <h2 className="h2">{t('By region', 'Tiap daerah')}</h2>
               <button className="linkbtn" style={{ color: '#92400E' }} onClick={onMap}>
                 Open map
               </button>
             </div>
             {regions.map((r) => (
               <div className="rrow" key={r.regionId}>
-                <span>{r.regionName}</span>
+                <span>{regionName({ id: r.regionId, name: r.regionName })}</span>
                 <span style={{ fontWeight: 800, color: r.winner === 'seri' ? '#57534E' : VERSION_INK[r.winner] }}>
-                  {r.winner === 'seri' ? 'Seri' : `${r.winner} · ${pct(r.winnerShare, 0)}`}
+                  {r.winner === 'seri' ? t('Tie', 'Seri') : `${r.winner} · ${pct(r.winnerShare, 0)}`}
                 </span>
               </div>
             ))}
           </section>
           <section className="card">
-            <h2 className="h2">Biar makin laku</h2>
+            <h2 className="h2">{t('To sell even more', 'Biar makin laku')}</h2>
             {summary.suggestions.map((s, i) => (
               <div className="sugg" key={i}>
                 {s}
@@ -221,7 +243,7 @@ export default function ResultStep(props: Props) {
             ))}
           </section>
           <section className="card" style={{ gap: 14 }}>
-            <h2 className="h2">Seberapa yakin kami?</h2>
+            <h2 className="h2">{t('How sure are we?', 'Seberapa yakin kami?')}</h2>
             <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
               <div className="ring2" style={{ background: `conic-gradient(#1C1917 ${ringDeg}deg, #E7E0D6 0)` }} aria-hidden="true">
                 <span>{conf ? Math.round(conf.winRate * 100) : '–'}%</span>
@@ -230,12 +252,15 @@ export default function ResultStep(props: Props) {
                 <strong style={{ fontSize: 18 }}>{level}</strong>
                 <span className="small" style={{ lineHeight: 1.45 }}>
                   {conf
-                    ? `Diacak ulang 300×, Versi ${w} tetap menang ${Math.round(conf.winRate * 100)}% kali. Tingkat belinya kira-kira ${pct(conf.low)}–${pct(conf.high)}.`
-                    : 'Belum dihitung.'}
+                    ? t(
+                        `Resampled 300×, Version ${w} still wins ${Math.round(conf.winRate * 100)}% of the time. Its purchase rate is roughly ${pct(conf.low)}–${pct(conf.high)}.`,
+                        `Diacak ulang 300×, Versi ${w} tetap menang ${Math.round(conf.winRate * 100)}% kali. Tingkat belinya kira-kira ${pct(conf.low)}–${pct(conf.high)}.`
+                      )
+                    : t('Not calculated yet.', 'Belum dihitung.')}
                 </span>
               </div>
             </div>
-            <span className="small">Belum belajar dari data penjualanmu.</span>
+            <span className="small">{t("Hasn't learned from your sales data yet.", 'Belum belajar dari data penjualanmu.')}</span>
             <button className="btn ghost sm" onClick={onRerun}>
               Rerun with new crowd
             </button>

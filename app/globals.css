@@ -382,3 +382,10 @@ html { scroll-behavior: smooth; }
 .phase-puncak .phase { background: #B45309; color: #fff; }
 .phase-menjelang-puncak .phase { background: #F59E0B; color: #1C1917; }
 .phase-mulai-naik .phase { background: #FDF0D9; color: #92400E; }
+
+/* Language toggle */
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.langtoggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--card); }
+.langtoggle button { border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; padding: 5px 10px; border-radius: 999px; color: var(--ink-2); cursor: pointer; }
+.langtoggle button.on { background: var(--ink); color: #fff; }
+.langtoggle button:focus-visible { outline: 2px solid #B45309; outline-offset: 1px; }

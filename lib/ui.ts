@@ -1,4 +1,5 @@
 import type { Choice, VersionId } from './types';
+import { num, tr } from './lang';
 
 export const VERSION_COLOR: Record<VersionId, string> = { A: '#1E3A8A', B: '#F59E0B', C: '#BE185D' };
 export const VERSION_LIGHT: Record<VersionId, string> = { A: '#93A5D9', B: '#FBD38D', C: '#F0A5C8' };
@@ -14,9 +15,9 @@ export function choiceColor(c: Choice | undefined): string {
 }
 
 export function choiceLabel(c: Choice): string {
-  return c === 'skip' ? 'lewati' : `pilih ${c}`;
+  return c === 'skip' ? tr('skip', 'lewati') : tr(`picks ${c}`, `pilih ${c}`);
 }
 
 export function pct(x: number, digits = 1): string {
-  return `${(x * 100).toFixed(digits).replace('.', ',')}%`;
+  return `${num(x * 100, digits)}%`;
 }

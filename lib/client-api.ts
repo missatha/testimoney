@@ -3,13 +3,14 @@
  * Di GitHub Pages (STATIC) semua langsung memakai mode offline karena tidak ada server.
  */
 import { sanitizeResult } from './aggregate';
+import { getLang } from './lang';
 import { mockAsk, mockCluster, mockCritique, mockSummary } from './mock';
 import type { Assignment, Cluster, ClusterResult, ContentVersion, Critique, Persona, Stats, Summary } from './types';
 
 export const STATIC = process.env.NEXT_PUBLIC_STATIC === '1';
 
 async function post<T>(url: string, body: unknown): Promise<T> {
-  const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...(body as object), lang: getLang() }) });
   if (!res.ok) throw new Error(await res.text());
   return res.json() as Promise<T>;
 }

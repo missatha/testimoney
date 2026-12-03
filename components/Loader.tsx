@@ -1,8 +1,18 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useT } from '@/lib/i18n';
 
-const LINES = [
+const LINES_EN = [
+  'Counting the ad money you almost burned…',
+  'Turning "this will probably sell" into rupiah…',
+  'Separating serious buyers from the "just asking, sis" crowd…',
+  'Exchanging guesses for testimonials. Today\'s rate: 1 : 1,000.',
+  'Pulling your ad budget back from the edge…',
+  'Activating the "that much? I\'d rather buy meatballs" radar…',
+  'Cashing testimonials into profit…',
+];
+const LINES_ID = [
   'Menghitung uang iklan yang hampir kamu bakar…',
   'Mengubah "kayaknya bakal laku" jadi angka rupiah…',
   'Memisahkan pembeli serius dari yang cuma "nanya doang kak"…',
@@ -11,7 +21,7 @@ const LINES = [
   'Mengaktifkan radar "segini? mending buat beli bakso"…',
   'Mencairkan testimoni jadi cuan…',
 ];
-const FINAL = 'Testimoni dulu, cuan kemudian.';
+
 /** Warna warga = palet Testimoney (navy, amber, biru muda, abu batu, arang). */
 const PALETTE = ['#1E3A8A', '#F59E0B', '#93A5D9', '#A8A29E', '#1C1917', '#B45309'];
 const COLS = 16;
@@ -26,6 +36,9 @@ function pos(i: number) {
 }
 
 export default function Loader({ onDone }: { onDone: () => void }) {
+  const { t, lang } = useT();
+  const LINES = lang === 'id' ? LINES_ID : LINES_EN;
+  const FINAL = t('Less guessing, more cashing.', 'Testimoni dulu, cuan kemudian.');
   const [pct, setPct] = useState(0);
   const [phase, setPhase] = useState<'count' | 'merge' | 'coin' | 'out'>('count');
   const order = useMemo(() => {
@@ -111,10 +124,10 @@ export default function Loader({ onDone }: { onDone: () => void }) {
           </text>
         </g>
       </svg>
-      <div className="loader-pct">{phase === 'count' ? `${pct}%` : 'Siap!'}</div>
+      <div className="loader-pct">{phase === 'count' ? `${pct}%` : t('Ready!', 'Siap!')}</div>
       <p className="loader-line">{line}</p>
       <button className="loader-skip" onClick={onDone}>
-        Lewati
+        {t('Skip', 'Lewati')}
       </button>
     </div>
   );

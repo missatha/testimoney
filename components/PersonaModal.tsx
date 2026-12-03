@@ -6,6 +6,8 @@ import { formatRupiah, regionById } from '@/lib/data';
 import type { Assignment, ClusterResult, ContentVersion, Persona } from '@/lib/types';
 import { VERSION_INK, choiceLabel } from '@/lib/ui';
 import { Portrait } from './Faces';
+import { useT } from '@/lib/i18n';
+import { occLabel, regionName, tierLabel } from '@/lib/labels';
 
 interface Props {
   persona: Persona;
@@ -19,6 +21,7 @@ interface Props {
 type Msg = { role: 'user' | 'persona'; text: string };
 
 export default function PersonaModal({ persona: p, assignment: a, result, versions, moments = [], onClose }: Props) {
+  const { t } = useT();
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
@@ -40,9 +43,11 @@ export default function PersonaModal({ persona: p, assignment: a, result, versio
     comment?.thoughts ??
     (a
       ? [
-          a.choice === 'skip' ? 'Lihat sekilas, belum ada yang nyangkut.' : `Versi ${a.choice} yang paling narik perhatian.`,
-          reason ?? (p.incomeTier === 'rendah' ? 'Harus hemat bulan ini.' : 'Harga masih masuk akal.'),
-          a.choice === 'skip' ? 'Skip dulu.' : a.bought ? 'Oke, checkout.' : 'Simpan dulu, mikir lagi.',
+          a.choice === 'skip'
+            ? t('Took a quick look, nothing stuck.', 'Lihat sekilas, belum ada yang nyangkut.')
+            : t(`Version ${a.choice} caught my eye the most.`, `Versi ${a.choice} yang paling narik perhatian.`),
+          reason ?? (p.incomeTier === 'rendah' ? t('Need to save this month.', 'Harus hemat bulan ini.') : t('The price still makes sense.', 'Harga masih masuk akal.')),
+          a.choice === 'skip' ? t('Skip for now.', 'Skip dulu.') : a.bought ? t('Okay, checking out.', 'Oke, checkout.') : t('Saving it, will think again.', 'Simpan dulu, mikir lagi.'),
         ]
       : undefined);
 
@@ -67,38 +72,41 @@ export default function PersonaModal({ persona: p, assignment: a, result, versio
               {p.name}, {p.age}
             </h2>
             <span className="small" style={{ fontSize: 14 }}>
-              {p.occupation} · {p.city}, {p.province}
+              {occLabel(p.occupation)} · {p.city}, {p.province}
             </span>
             {a && (
               <span className="pill" style={{ marginTop: 6, background: '#F4EDE3', color: a.choice === 'skip' ? '#57534E' : VERSION_INK[a.choice] }}>
                 {choiceLabel(a.choice)}
-                {a.bought ? ' · membeli' : ''}
+                {a.bought ? t(' · bought', ' · membeli') : ''}
               </span>
             )}
           </div>
         </div>
 
         <dl className="kv">
-          <dt>Jenis kelamin</dt>
-          <dd>{p.gender === 'L' ? 'Laki-laki' : 'Perempuan'}</dd>
-          <dt>Wilayah</dt>
-          <dd>{region.name}</dd>
-          <dt>Pendapatan</dt>
-          <dd style={{ textTransform: 'capitalize' }}>{p.incomeTier}</dd>
-          <dt>Belanja/kapita</dt>
-          <dd>{formatRupiah(region.spendingPerCapita)}/bln (wilayah)</dd>
+          <dt>{t('Gender', 'Jenis kelamin')}</dt>
+          <dd>{p.gender === 'L' ? t('Male', 'Laki-laki') : t('Female', 'Perempuan')}</dd>
+          <dt>{t('Region', 'Wilayah')}</dt>
+          <dd>{regionName(region)}</dd>
+          <dt>{t('Income', 'Pendapatan')}</dt>
+          <dd style={{ textTransform: 'capitalize' }}>{tierLabel(p.incomeTier)}</dd>
+          <dt>{t('Spending/capita', 'Belanja/kapita')}</dt>
+          <dd>
+            {formatRupiah(region.spendingPerCapita)}
+            {t('/mo (region)', '/bln (wilayah)')}
+          </dd>
         </dl>
 
         {thoughts && (
           <div className="stack" style={{ gap: 8 }}>
             <h3 className="h2" style={{ fontSize: 15 }}>
-              Isi kepalanya
+              {t('What they were thinking', 'Isi kepalanya')}
             </h3>
             <ol className="thoughts lg">
-              {thoughts.map((t, i) => (
+              {thoughts.map((x, i) => (
                 <li key={i} style={{ animationDelay: `${i * 0.35}s` }}>
-                  <span>{['Lihat', 'Timbang', 'Putuskan'][i]}</span>
-                  {t}
+                  <span>{[t('See', 'Lihat'), t('Weigh', 'Timbang'), t('Decide', 'Putuskan')][i]}</span>
+                  {x}
                 </li>
               ))}
             </ol>
@@ -114,7 +122,11 @@ export default function PersonaModal({ persona: p, assignment: a, result, versio
             <div className="chat">
               {msgs.length === 0 && (
                 <div className="chips">
-                  {['Kenapa nggak jadi beli?', 'Harga berapa yang pas buat kamu?', 'Apa yang bikin kamu berhenti scroll?'].map((s) => (
+                  {[
+                    t("Why didn't you buy?", 'Kenapa nggak jadi beli?'),
+                    t('What price feels right to you?', 'Harga berapa yang pas buat kamu?'),
+                    t('What makes you stop scrolling?', 'Apa yang bikin kamu berhenti scroll?'),
+                  ].map((s) => (
                     <button key={s} className="chip" onClick={() => send(s)}>
                       {s}
                     </button>
@@ -126,7 +138,7 @@ export default function PersonaModal({ persona: p, assignment: a, result, versio
                   {m.text}
                 </div>
               ))}
-              {busy && <div className="msg persona typing">{p.name} lagi ngetik…</div>}
+              {busy && <div className="msg persona typing">{p.name} {t('is typing…', 'lagi ngetik…')}</div>}
               <div ref={endRef} />
             </div>
             <form
@@ -137,9 +149,9 @@ export default function PersonaModal({ persona: p, assignment: a, result, versio
               }}
             >
               <label htmlFor="askq" className="sr">
-                Pertanyaan untuk {p.name}
+                {t('Question for', 'Pertanyaan untuk')} {p.name}
               </label>
-              <input id="askq" className="field" placeholder={`Tanya ${p.name} apa aja…`} value={q} onChange={(e) => setQ(e.target.value)} />
+              <input id="askq" className="field" placeholder={t(`Ask ${p.name} anything…`, `Tanya ${p.name} apa aja…`)} value={q} onChange={(e) => setQ(e.target.value)} />
               <button className="btn sm" type="submit" disabled={busy || !q.trim()}>
                 Ask
               </button>
@@ -147,7 +159,7 @@ export default function PersonaModal({ persona: p, assignment: a, result, versio
           </div>
         )}
 
-        <p className="small">Warga sintetis, diracik dari data demografi. Bukan orang sungguhan.</p>
+        <p className="small">{t('Synthetic shopper built from demographic data. Not a real person.', 'Warga sintetis, diracik dari data demografi. Bukan orang sungguhan.')}</p>
         <button className="btn ghost sm" onClick={onClose}>
           Close
         </button>
