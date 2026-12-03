@@ -44,6 +44,7 @@ export default function UjiPage() {
   const { t, lang } = useT();
   const [step, setStep] = useState<Step>('upload');
   const [provider, setProvider] = useState('mock');
+  const [aiError, setAiError] = useState<string | null>(null);
   const [versions, setVersions] = useState<ContentVersion[]>(DEMO.id);
   const [target, setTarget] = useState<Target>({ regionIds: [], ageBands: [], total: 1000, moments: [] });
   const [personas, setPersonas] = useState<Persona[]>([]);
@@ -84,6 +85,7 @@ export default function UjiPage() {
   const run = useCallback(
     async (vs: ContentVersion[] = versions) => {
       const myRun = ++runId.current;
+      setAiError(null);
       const ids = vs.map((v) => v.id);
       const panel = buildPanel(target, seed.current);
       setPersonas(panel.personas);
@@ -108,6 +110,7 @@ export default function UjiPage() {
           // Mode offline menjawab instan; beri jeda kecil supaya Arena tetap terasa hidup.
           if (result.source === 'mock') await new Promise((r) => setTimeout(r, Math.max(0, 500 - (Date.now() - started))));
           if (runId.current !== myRun) return;
+          if (result.aiError) setAiError(result.aiError);
           assignCluster(panel.personas, result, ids).forEach((a, k) => allAssign.set(k, a));
           allResults.push(result);
           setAssignments(new Map(allAssign));
@@ -170,6 +173,11 @@ export default function UjiPage() {
   return (
     <>
       <SiteNav active="arena" />
+      {aiError && provider !== 'mock' && (
+        <div className="ai-warn" role="status">
+          {t('The AI call failed, so this run used offline mode. Details:', 'Panggilan AI gagal, jadi tes ini memakai mode offline. Detail:')} <code>{aiError}</code>
+        </div>
+      )}
       <div className="subbar">
         <nav aria-label={t('Steps', 'Langkah')} className="steps">
           {STEPS.map((s) => (

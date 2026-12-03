@@ -71,6 +71,8 @@ export interface ClusterResult {
   reasons: Partial<Record<VersionId, string>>;
   comments: PersonaComment[];
   source: 'ai' | 'mock';
+  /** Set when the AI call failed and the server fell back to offline mode. */
+  aiError?: string;
 }
 
 export interface Assignment {

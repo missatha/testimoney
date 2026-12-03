@@ -64,6 +64,6 @@ export async function POST(req: Request) {
   } catch (err) {
     setLang(lang);
     console.error('[simulate] AI gagal, pakai mode offline:', err);
-    return NextResponse.json(mockCluster(cluster, samples, versions, moments));
+    return NextResponse.json({ ...mockCluster(cluster, samples, versions, moments), aiError: String(err instanceof Error ? err.message : err).slice(0, 240) });
   }
 }

@@ -96,10 +96,10 @@ export async function callLlm(req: LlmRequest): Promise<string> {
   }
 
   if (provider === 'gemini') {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     const res = await fetch(url, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY! },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: req.system }] },
         contents: [
@@ -114,7 +114,8 @@ export async function callLlm(req: LlmRequest): Promise<string> {
             ],
           },
         ],
-        generationConfig: { responseMimeType: 'application/json', maxOutputTokens: maxTokens },
+        // Flash models "think" by default and those tokens count toward maxOutputTokens; turn thinking off so the JSON is not cut off.
+        generationConfig: { responseMimeType: 'application/json', maxOutputTokens: Math.max(maxTokens, 4096), thinkingConfig: { thinkingBudget: 0 } },
       }),
     });
     if (!res.ok) throw new Error(`Gemini ${res.status}: ${await res.text()}`);
